@@ -1,0 +1,32 @@
+name: Core failing snapshot tests by dependency
+
+on:
+  push:
+    branches: [ci/a13-validation]
+    paths: ['harness/core-flaky.trigger']
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        flatten: ['1.6.15', '1.6.16']
+        bl: ['0.0.68', '0.0.69']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: pin/bus-lanes-pending-via-sites
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Test
+        run: |
+          sed -i 's#bus-lanes-solver/0.0.69.tgz#bus-lanes-solver/${{ matrix.bl }}.tgz#; s#"@flatten-js/core": "^1.6.2"#"@flatten-js/core": "${{ matrix.flatten }}"#' package.json
+          grep -n "flatten-js\|bus-lanes-solver" package.json
+          bun install > /dev/null 2>&1
+          grep '"version"' node_modules/@flatten-js/core/package.json
+          bun test tests/features/spice-analysis/ngspice-spice-analysis03-half-bridge-rectifier.test.tsx tests/repros/repro-pcb-pack-static-target-layer-collision-contrast.test.tsx 2>&1 | grep -E "\(pass\)|\(fail\)|does not match"
