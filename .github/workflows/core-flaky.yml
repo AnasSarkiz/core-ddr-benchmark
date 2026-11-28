@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.2
       - name: Test
         run: |
           sed -i 's#bus-lanes-solver/0.0.69.tgz#bus-lanes-solver/${{ matrix.bl }}.tgz#; s#"@flatten-js/core": "^1.6.2"#"@flatten-js/core": "${{ matrix.flatten }}"#' package.json
