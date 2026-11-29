@@ -1,0 +1,36 @@
+name: Pending pad escapes across Core bus phases
+
+on:
+  push:
+    branches: [ci/a13-validation]
+    paths: ['harness/bl-board-escapes.trigger']
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { board: h3, phases: 3 }
+          - { board: a64, phases: 5 }
+          - { board: stmp157, phases: 5 }
+          - { board: a13, phases: 5 }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/bus-lanes-solver
+          ref: main
+          path: bl
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - name: Escapes
+        run: |
+          cd bl && git log --oneline -1 && bun install > /dev/null 2>&1
+          cp ../harness-repo/harness/bl-exp/board-escapes.ts .
+          timeout 2000 bun board-escapes.ts ../harness-repo/harness/phase-inputs/boards/${{ matrix.board }} ${{ matrix.phases }} 2>&1 | grep -E "^ESC|rror" | cut -c1-260
