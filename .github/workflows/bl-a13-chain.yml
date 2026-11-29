@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [plain]
+        mode: ['3,4', '4,3']
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -34,15 +34,12 @@ jobs:
       - name: Bus phases
         run: |
           cd bl && bun install > /dev/null 2>&1
-          cp ../harness-repo/harness/bl-exp/a13-chain.ts .
-          timeout 1500 bun a13-chain.ts ../harness-repo/harness/phase-inputs/boards/a13 ${{ matrix.mode }} /tmp/remaining.json 2>&1 | grep -E "^CHAIN|rror" | cut -c1-300
+          cp ../harness-repo/harness/bl-exp/a13-order.ts .
+          timeout 2400 bun a13-order.ts ../harness-repo/harness/phase-inputs/boards/a13 ${{ matrix.mode }} /tmp/remaining.json 2>&1 | grep -E "^ORDER|rror" | cut -c1-300
       - name: Pipeline 9
         run: |
           [ -f /tmp/remaining.json ] || exit 0
           cd autorouter && bun install > /dev/null 2>&1
           cp ../harness-repo/harness/diag/phase-fail.ts .
-          timeout 1500 bun phase-fail.ts /tmp/remaining.json a13-${{ matrix.mode }} 1 > q.log 2>&1 || true
+          timeout 1500 bun phase-fail.ts /tmp/remaining.json a13-order 1 > q.log 2>&1 || true
           grep -E "^PHASE .*(solved=|error=)" q.log | cut -c1-300
-          gunzip -c ../harness-repo/harness/phase-inputs/boards/a13/phase-5-error.srj.json.gz > core.json
-          timeout 1500 bun phase-fail.ts core.json a13-core 1 > c.log 2>&1 || true
-          grep -E "^PHASE .*(solved=|error=)" c.log | cut -c1-300
