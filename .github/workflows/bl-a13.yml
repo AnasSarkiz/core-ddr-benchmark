@@ -9,6 +9,10 @@ jobs:
   run:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        patch: [none, a13-fix]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -24,5 +28,6 @@ jobs:
       - name: Run
         run: |
           cd bl && git log --oneline -1 && bun install > /dev/null 2>&1
+          [ "${{ matrix.patch }}" = none ] || git apply ../harness-repo/harness/bl-exp/${{ matrix.patch }}.patch
           cp ../harness-repo/harness/bl-exp/a13-phase4.ts .
           timeout 1500 bun a13-phase4.ts ../harness-repo/harness/phase-inputs/boards/a13 2>&1 | grep -E "^A13|rror" | cut -c1-900
