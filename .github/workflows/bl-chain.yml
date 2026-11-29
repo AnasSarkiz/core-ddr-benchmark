@@ -5,6 +5,9 @@ on:
     branches: [ci/a13-validation]
     paths: ['harness/bl-chain.trigger']
 
+permissions:
+  contents: write
+
 jobs:
   run:
     runs-on: ubuntu-24.04
@@ -13,8 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         variant: [asis]
-        patch: [fix]
-        ref: [main]
+        patch: [none]
+        ref: [v0.0.1165, main]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -47,3 +50,11 @@ jobs:
           cp ../harness-repo/harness/diag/phase-fail.ts .
           timeout 1500 bun phase-fail.ts /tmp/remaining.json bs-${{ matrix.variant }} 1 > q.log 2>&1 || true
           grep -E "^PHASE .*(solved=|error=)" q.log | cut -c1-300
+      - name: Publish remaining input
+        if: matrix.ref == 'main'
+        run: |
+          [ -f /tmp/remaining.json ] || exit 0
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          git checkout -q --orphan diag/bs-remaining; git rm -rq --cached .; git clean -fdq
+          gzip -c /tmp/remaining.json > remaining.srj.json.gz && git add remaining.srj.json.gz && git commit -qm out && git push -f -q origin HEAD
