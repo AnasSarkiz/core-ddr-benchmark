@@ -15,16 +15,20 @@ const load = (name: string): any => {
 }
 const base = load("phase-4-start.srj.json")
 // Optional experiment: reserve pad 77's last via site as a keepout.
-const input = process.argv[3] === "reserve"
+const mode = process.argv[3] ?? "plain"
+const dropped = [...mode.matchAll(/minus(\d+)/g)].map((m) => `source_net_${m[1]}`)
+const kept = { ...base, traces: base.traces.filter((t: any) => !dropped.includes(t.connection_name)) }
+console.log(`A13 mode=${mode} dropped=${dropped.join(",")} traces=${kept.traces.length}`)
+const input = mode.startsWith("reserve")
   ? {
-      ...base,
+      ...kept,
       obstacles: [
-        ...base.obstacles,
+        ...kept.obstacles,
         { type: "rect", layers: ["top", "inner1", "inner2", "bottom"], center: { x: -6.0, y: 2.26 }, width: 0.45, height: 0.45, connectedTo: [] },
         { type: "rect", layers: ["top"], center: { x: -5.8, y: 2.46 }, width: 0.3, height: 0.3, connectedTo: [] },
       ],
     }
-  : base
+  : kept
 const remaining = load("phase-5-error.srj.json")
 const solver: any = new BusLanesPipelineSolver(structuredClone(input))
 const phases: string[] = []

@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         patch: [none]
-        mode: [plain, reserve]
+        mode: [reserve-minus60, reserve-minus68, reserve-minus60-minus68]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
