@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         patch: [none]
-        mode: [sites]
+        mode: [reserve-site146]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -31,5 +31,4 @@ jobs:
           cd bl && git log --oneline -1 && bun install > /dev/null 2>&1
           [ "${{ matrix.patch }}" = none ] || git apply ../harness-repo/harness/bl-exp/${{ matrix.patch }}.patch
           cp ../harness-repo/harness/bl-exp/a13-phase4.ts .
-          cp ../harness-repo/harness/bl-exp/a13-sites.ts .
-          timeout 1500 bun a13-sites.ts ../harness-repo/harness/phase-inputs/boards/a13 2>&1 | grep -E "^SITES|rror" | cut -c1-1200
+          timeout 1500 bun a13-phase4.ts ../harness-repo/harness/phase-inputs/boards/a13 ${{ matrix.mode }} 2>&1 | grep -E "^A13|rror" | cut -c1-900

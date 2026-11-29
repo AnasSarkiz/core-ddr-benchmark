@@ -24,8 +24,14 @@ const input = mode.startsWith("reserve")
       ...kept,
       obstacles: [
         ...kept.obstacles,
-        { type: "rect", layers: ["top", "inner1", "inner2", "bottom"], center: { x: -6.0, y: 2.26 }, width: 0.45, height: 0.45, connectedTo: [] },
-        { type: "rect", layers: ["top"], center: { x: -5.8, y: 2.46 }, width: 0.3, height: 0.3, connectedTo: [] },
+        ...(mode.includes("site146")
+          ? [
+              { type: "rect", layers: ["top", "inner1", "inner2", "bottom"], center: { x: -6.0, y: 1.46 }, width: 0.45, height: 0.45, connectedTo: [] },
+            ]
+          : [
+              { type: "rect", layers: ["top", "inner1", "inner2", "bottom"], center: { x: -6.0, y: 2.26 }, width: 0.45, height: 0.45, connectedTo: [] },
+              { type: "rect", layers: ["top"], center: { x: -5.8, y: 2.46 }, width: 0.3, height: 0.3, connectedTo: [] },
+            ]),
       ],
     }
   : kept
