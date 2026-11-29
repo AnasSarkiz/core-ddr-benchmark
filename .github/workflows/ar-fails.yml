@@ -15,9 +15,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        input: [butterstick-matching-remaining-069]
+        input: [h3-remaining-0069, a64-remaining-0069, stmp157-remaining-0069, a13-remaining-0069]
         effort: [1]
-        ref: [main, refs/pull/3906/head, refs/pull/4168/head, refs/pull/4158/head]
+        ref: [main]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
