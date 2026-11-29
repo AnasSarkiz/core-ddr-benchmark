@@ -13,7 +13,18 @@ const load = (name: string): any => {
   const raw = JSON.parse(gunzipSync(readFileSync(`${dir}/${name}.gz`)).toString())
   return raw.simpleRouteJson ?? raw
 }
-const input = load("phase-4-start.srj.json")
+const base = load("phase-4-start.srj.json")
+// Optional experiment: reserve pad 77's last via site as a keepout.
+const input = process.argv[3] === "reserve"
+  ? {
+      ...base,
+      obstacles: [
+        ...base.obstacles,
+        { type: "rect", layers: ["top", "inner1", "inner2", "bottom"], center: { x: -6.0, y: 2.26 }, width: 0.45, height: 0.45, connectedTo: [] },
+        { type: "rect", layers: ["top"], center: { x: -5.8, y: 2.46 }, width: 0.3, height: 0.3, connectedTo: [] },
+      ],
+    }
+  : base
 const remaining = load("phase-5-error.srj.json")
 const solver: any = new BusLanesPipelineSolver(structuredClone(input))
 const phases: string[] = []
@@ -31,7 +42,7 @@ const t75 = traces.find((t: any) => t.connection_name === "source_net_75")
 console.log(`A13 net75 ${JSON.stringify(t75.route.map((p: any) => [+p.x.toFixed(2), +p.y.toFixed(2), p.layer ?? p.route_type]))}`)
 const conn = remaining.connections.find((c: any) => c.name === "source_net_77")
 for (const [name, ts] of [["before", input.traces], ["after", traces]] as const)
-  console.log(`A13 pad77 ${name} ${getPadEscape({ input: { ...input, traces: ts, connections: [conn] }, connection: conn, end: 0, viaTargetLayer: "bottom" })}`)
+  console.log(`A13 pad77 ${name} ${getPadEscape({ input: { ...base, traces: ts, connections: [conn] }, connection: conn, end: 0, viaTargetLayer: "bottom" })}`)
 const search = pendingPackageExits(input, fixedCopper(input))
 let step = search.next()
 while (!step.done) step = search.next()
