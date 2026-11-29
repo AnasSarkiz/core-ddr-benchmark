@@ -1,0 +1,30 @@
+name: Core dependency drift
+
+on:
+  push:
+    branches: [ci/a13-validation]
+    paths: ['harness/core-drift.trigger']
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: main
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Inspect
+        run: |
+          bun install > /dev/null 2>&1
+          for f in $(find node_modules -path '*@flatten-js/core/package.json' -not -path '*/test/*'); do echo "FLAT $f $(node -p "require('./$f').version")"; done
+          grep -rl '"@flatten-js/core"' node_modules/*/package.json node_modules/@*/*/package.json 2>/dev/null | while read p; do echo "DEPENDS $p $(node -p "const j=require('./$p');(j.dependencies||{})['@flatten-js/core']||(j.peerDependencies||{})['@flatten-js/core']||''")"; done
+          bun test tests/repros/repro-pcb-pack-static-target-layer-collision-contrast.test.tsx 2>&1 | grep -E "\(pass\)|\(fail\)"
+          ls -la --time-style=full-iso node_modules/.bun 2>/dev/null | head -2
+          find node_modules -maxdepth 3 -name package.json -newer package.json 2>/dev/null | head -0
+          node -e "const fs=require('fs');const out=[];for(const d of fs.readdirSync('node_modules')){const ds=d.startsWith('@')?fs.readdirSync('node_modules/'+d).map(x=>d+'/'+x):[d];for(const p of ds){try{const j=JSON.parse(fs.readFileSync('node_modules/'+p+'/package.json'));out.push(p+'@'+j.version)}catch{}}}console.log('ALL '+out.length);fs.writeFileSync('/tmp/all.txt',out.join('\n'))"
+          grep -E "calculate-packing|math-utils|ngspice|eecircuit|circuit-json-to-spice|spicey" /tmp/all.txt | sed 's/^/PKG /'
