@@ -25,7 +25,12 @@ for (const k of [3, 4]) {
   if (!solver.solved) process.exit(0)
   traces = solver.getOutput().traces
 }
-const remaining = { ...load("phase-5-error.srj.json"), traces }
+const coreEnd = load("phase-4-end.srj.json").traces
+const differing = traces.filter((t: any) => JSON.stringify(t.route) !== JSON.stringify(coreEnd.find((c: any) => c.pcb_trace_id === t.pcb_trace_id)?.route)).map((t: any) => t.connection_name)
+console.log(`CHAIN differsFromCore=${differing.length} ${differing.join(",")}`)
+const coreRemaining = load("phase-5-error.srj.json")
+console.log(`CHAIN coreRemainingTracesEqualPhase4End=${JSON.stringify(coreRemaining.traces) === JSON.stringify(coreEnd)} remainingKeys=${Object.keys(coreRemaining).join(",")}`)
+const remaining = { ...coreRemaining, traces }
 const conn = remaining.connections.find((c: any) => c.name === "source_net_77")
 console.log(`CHAIN pad77 ${getPadEscape({ input: { ...remaining, connections: [conn] }, connection: conn, end: 0, viaTargetLayer: "bottom" })}`)
 writeFileSync(out!, JSON.stringify(remaining))

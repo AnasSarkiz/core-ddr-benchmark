@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [plain, keep75]
+        mode: [plain]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -43,3 +43,6 @@ jobs:
           cp ../harness-repo/harness/diag/phase-fail.ts .
           timeout 1500 bun phase-fail.ts /tmp/remaining.json a13-${{ matrix.mode }} 1 > q.log 2>&1 || true
           grep -E "^PHASE .*(solved=|error=)" q.log | cut -c1-300
+          gunzip -c ../harness-repo/harness/phase-inputs/boards/a13/phase-5-error.srj.json.gz > core.json
+          timeout 1500 bun phase-fail.ts core.json a13-core 1 > c.log 2>&1 || true
+          grep -E "^PHASE .*(solved=|error=)" c.log | cut -c1-300
