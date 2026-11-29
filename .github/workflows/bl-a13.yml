@@ -1,0 +1,28 @@
+name: A13 fourth byte diagnosis
+
+on:
+  push:
+    branches: [ci/a13-validation]
+    paths: ['harness/bl-a13.trigger']
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/bus-lanes-solver
+          ref: main
+          path: bl
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - name: Run
+        run: |
+          cd bl && git log --oneline -1 && bun install > /dev/null 2>&1
+          cp ../harness-repo/harness/bl-exp/a13-phase4.ts .
+          timeout 1500 bun a13-phase4.ts ../harness-repo/harness/phase-inputs/boards/a13 2>&1 | grep -E "^A13|rror" | cut -c1-900
