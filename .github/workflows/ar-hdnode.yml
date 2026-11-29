@@ -1,0 +1,38 @@
+name: Pipeline 9 failing HD node dump
+
+on:
+  push:
+    branches: [ci/a13-validation]
+    paths: ['harness/ar-hdnode.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/tscircuit-autorouter
+          ref: main
+          path: autorouter
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - name: Run
+        run: |
+          cd autorouter && git log --oneline -1 && bun install > /dev/null 2>&1
+          cp ../harness-repo/harness/diag/hd-node.ts .
+          gunzip -c ../harness-repo/harness/phase-inputs/butterstick-matching-remaining-069.srj.json.gz > in.srj.json
+          mkdir -p ../out && timeout 1500 bun hd-node.ts in.srj.json ../out 2>&1 | grep -E "^HD" | cut -c1-400
+      - name: Publish
+        run: |
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          git checkout -q --orphan diag/bs-hdnode; git rm -rq --cached .; git clean -fdq
+          cp ../out/* . && git add -A && git commit -qm out && git push -f -q origin HEAD
