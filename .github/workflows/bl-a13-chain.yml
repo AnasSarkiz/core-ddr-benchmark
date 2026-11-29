@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [lookahead]
+        mode: [1, 3]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -34,8 +34,9 @@ jobs:
       - name: Bus phases
         run: |
           cd bl && bun install > /dev/null 2>&1
-          cp ../harness-repo/harness/bl-exp/a13-lookahead.ts .
-          timeout 2700 bun a13-lookahead.ts ../harness-repo/harness/phase-inputs/boards/a13 /tmp/remaining.json 2>&1 | grep -E "^LOOK|rror" | cut -c1-300
+          git apply ../harness-repo/harness/bl-exp/lookahead-soft.patch
+          cp ../harness-repo/harness/bl-exp/a13-soft.ts .
+          timeout 2700 bun a13-soft.ts ../harness-repo/harness/phase-inputs/boards/a13 ${{ matrix.mode }} /tmp/remaining.json 2>&1 | grep -E "^SOFT|rror" | cut -c1-300
       - name: Pipeline 9
         run: |
           [ -f /tmp/remaining.json ] || exit 0

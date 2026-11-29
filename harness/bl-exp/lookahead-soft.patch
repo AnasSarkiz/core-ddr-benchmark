@@ -1,0 +1,138 @@
+diff --git a/lib/bus-lanes-solver.ts b/lib/bus-lanes-solver.ts
+index 802b836..1c4f229 100644
+--- a/lib/bus-lanes-solver.ts
++++ b/lib/bus-lanes-solver.ts
+@@ -491,7 +491,10 @@ export class BusLanesSolver extends BaseSolver {
+       this.pendingExitSearch ??= pendingPackageExits(this.input, this.fixed)
+       const step = this.pendingExitSearch.next()
+       if (!step.done) return
+-      this.pendingExits = step.value
++      this.pendingExits = [
++        ...step.value,
++        ...((this.input as { lookaheadSketches?: Trace[] }).lookaheadSketches ?? []).flatMap(routeCopper),
++      ]
+       this.pendingExitSearch = undefined
+       this.startLane()
+     }
+diff --git a/lib/pending-lane-certificates.ts b/lib/pending-lane-certificates.ts
+index 08e12ce..af60922 100644
+--- a/lib/pending-lane-certificates.ts
++++ b/lib/pending-lane-certificates.ts
+@@ -4,7 +4,7 @@ import { VectorScene, type Copper } from "./vector-scene"
+ import type { Connection, SimpleRouteJson, Trace } from "./types"
+ import { packageApproachRegions } from "./package-approach-regions"
+ import { getPackagePadFrame } from "./package-pad-frame"
+-import { getPendingPads } from "./pending-via-sites"
++import { getPendingPads, openPendingViaSites } from "./pending-via-sites"
+ 
+ const certificates = new WeakMap<SimpleRouteJson, Map<string, Trace[]>>()
+ 
+@@ -44,12 +44,14 @@ export function* pendingPackageExits(
+     const foreignCopper = fixed.filter(
+       (copper) => !copper.owners.some((owner) => ownerSet.has(owner)),
+     )
+-    for (const { pad, port } of group) {
++    for (const pending of group) {
++      const { pad, port } = pending
+       const { field, boardToPackage, packageToBoard } = frames.get(
+         pad.componentId!,
+       )!
+       // Exits leave along the package frame's axes.
+       const padCenterInPackage = applyToPoint(boardToPackage, pad.center)
++      let surfaceExit = false
+       for (const layer of pad.layers) {
+         const start = { ...pad.center, layer, pcb_port_id: port }
+         const end = [
+@@ -78,6 +80,7 @@ export function* pendingPackageExits(
+             search.step()
+             yield
+           }
++          surfaceExit ||= search.solved
+           if (search.solved)
+             for (let index = 1; index < search.result.length; index++)
+               result.push({
+@@ -91,6 +94,12 @@ export function* pendingPackageExits(
+           if (!search.solved && !search.failed) search.cancel()
+         }
+       }
++      // A pad boxed in on its own layers escapes only through a via; keep
++      // its best remaining via site in view as well.
++      if (!surfaceExit) {
++        const [site] = openPendingViaSites(input, pending, foreignCopper)
++        if (site) result.push(...site.map((part) => ({ ...part, owners })))
++      }
+     }
+   }
+   return result
+diff --git a/lib/pending-via-sites.ts b/lib/pending-via-sites.ts
+index 0b7b7c6..d838fc7 100644
+--- a/lib/pending-via-sites.ts
++++ b/lib/pending-via-sites.ts
+@@ -100,6 +100,41 @@ function pendingViaSites(
+   return result
+ }
+ 
++/** Whether any copper on a site's layers comes closer than `clearance`. */
++function siteBlocked(site: Site, copper: Copper[], clearance: number): boolean {
++  return site.some((part) =>
++    copper.some(
++      (c) =>
++        c.layer === part.layer &&
++        clearanceToCopper(part.a, part.b, c) - part.radius < clearance,
++    ),
++  )
++}
++
++const rulesKey = (input: SimpleRouteJson): string =>
++  JSON.stringify(
++    Object.entries(input).filter(([name]) => !requestCollections.has(name)),
++  )
++
++/** A pending pad's via sites, each as escape and via copper, that `copper`
++ * leaves clear. Ordered as the site generator ranks them. */
++export function openPendingViaSites(
++  input: SimpleRouteJson,
++  pending: PendingPad,
++  copper: Copper[],
++): Copper[][] {
++  const clearance =
++    input.minTraceToPadEdgeClearance ?? input.defaultObstacleMargin ?? 0.075
++  const reach =
++    MAX_SITE_SURFACE_LENGTH + (input.minViaPadDiameter ?? 0.3) / 2 + clearance
++  const nearby = copper.filter(
++    (c) => clearanceToCopper(pending.pad.center, pending.pad.center, c) < reach,
++  )
++  return pendingViaSites(input, rulesKey(input), pending).filter(
++    (site) => !siteBlocked(site, nearby, clearance),
++  )
++}
++
+ /** Tuning is optional copper: it may use a pending pad's via sites only while
+  * that pad keeps at least one. A site counts while neither the supplied copper
+  * nor `traces` blocks it. Board coordinates in mm, +X right, +Y up. */
+@@ -111,13 +146,7 @@ export function createPendingViaSiteGuard(
+   const clearance =
+     input.minTraceToPadEdgeClearance ?? input.defaultObstacleMargin ?? 0.075
+   const blocks = (site: Site, copper: Copper[]): boolean =>
+-    site.some((part) =>
+-      copper.some(
+-        (c) =>
+-          c.layer === part.layer &&
+-          clearanceToCopper(part.a, part.b, c) - part.radius < clearance,
+-      ),
+-    )
++    siteBlocked(site, copper, clearance)
+   // Most banks are rejected by cheaper checks first: prepare on first use.
+   let prepared:
+     | { pending: PendingPad[]; rules: string; placed: Copper[] }
+@@ -128,9 +157,7 @@ export function createPendingViaSiteGuard(
+       pending: getPendingPads(input).filter(
+         (p) => !p.pad.layers.includes(targetLayer),
+       ),
+-      rules: JSON.stringify(
+-        Object.entries(input).filter(([name]) => !requestCollections.has(name)),
+-      ),
++      rules: rulesKey(input),
+       placed: fixedCopper({
+         ...input,
+         obstacles: [],
