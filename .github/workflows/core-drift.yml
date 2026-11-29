@@ -28,3 +28,22 @@ jobs:
           find node_modules -maxdepth 3 -name package.json -newer package.json 2>/dev/null | head -0
           node -e "const fs=require('fs');const out=[];for(const d of fs.readdirSync('node_modules')){const ds=d.startsWith('@')?fs.readdirSync('node_modules/'+d).map(x=>d+'/'+x):[d];for(const p of ds){try{const j=JSON.parse(fs.readFileSync('node_modules/'+p+'/package.json'));out.push(p+'@'+j.version)}catch{}}}console.log('ALL '+out.length);fs.writeFileSync('/tmp/all.txt',out.join('\n'))"
           grep -E "calculate-packing|math-utils|ngspice|eecircuit|circuit-json-to-spice|spicey" /tmp/all.txt | sed 's/^/PKG /'
+      - name: Recently published
+        run: |
+          cat > /tmp/recent.ts <<'TS'
+          const list = (await Bun.file("/tmp/all.txt").text()).split("\n").filter(Boolean)
+          const since = Date.parse("2026-11-28T17:00:00Z")
+          const out: string[] = []
+          await Promise.all(list.map(async (entry) => {
+            const at = entry.lastIndexOf("@")
+            const name = entry.slice(0, at), version = entry.slice(at + 1)
+            try {
+              const r = await fetch(`https://registry.npmjs.org/${name.replace("/", "%2F")}`)
+              const j: any = await r.json()
+              const t = Date.parse(j.time?.[version])
+              if (t > since) out.push(`RECENT ${name}@${version} ${j.time[version]}`)
+            } catch {}
+          }))
+          console.log(out.sort().join("\n"))
+          TS
+          bun /tmp/recent.ts
