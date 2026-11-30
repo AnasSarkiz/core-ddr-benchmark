@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: tscircuit/core
-          ref: main
+          ref: fix/phases-future-routing-intent
           path: core
           fetch-depth: 0
           persist-credentials: false
@@ -34,13 +34,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: tscircuit/bus-lanes-solver
-          ref: 691799172d19f5fae7ad2ec5ddd85914abfbc412
+          ref: 43e32af3f42c7d2dbe7cd692018b035ec7e22630
           path: solver
           persist-credentials: false
       - name: Build bus-lanes under test and place it in Core
         run: |
           cd solver
-          if [ "${{ matrix.variant }}" = bl-fix ]; then git apply ../harness-repo/harness/bl-exp/fix.patch; fi
+          if [ "${{ matrix.variant }}" = bl-fix ]; then git apply ../harness-repo/harness/bl-exp/lookahead.patch; fi
           git status --short | head
           bun install > /dev/null 2>&1
           bun run build 2>&1 | tail -2
