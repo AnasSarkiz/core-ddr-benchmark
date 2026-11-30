@@ -1,0 +1,132 @@
+diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
+index 9daa264..e312828 100644
+--- a/lib/bus-lanes-pipeline-solver.ts
++++ b/lib/bus-lanes-pipeline-solver.ts
+@@ -1,3 +1,4 @@
++import { routeCopper } from "./vector-scene"
+ import { effectiveCarrierLayers } from "./effective-carrier-layers"
+ import { nativeGroupsEligible, routeNativeGroups } from "./route-native-groups"
+ import {
+@@ -441,6 +442,8 @@ export class BusLanesPipelineSolver extends BaseSolver {
+     void,
+     CompletedGeneratedSurfaceCarriers | null
+   >
++  /** Provisional solve of the next pending bus, run before lane routing. */
++  private lookahead?: BusLanesPipelineSolver
+   constructor(input: SimpleRouteJson, options: BusLanesPipelineOptions = {}) {
+     super()
+     if (
+@@ -568,6 +571,26 @@ export class BusLanesPipelineSolver extends BaseSolver {
+       )
+       this.phase = "native_pair_approaches"
+     }
++    // Lane routing keeps clear of where the next bus would route on this
++    // board. Only the immediately next request is sketched.
++    const next = this.input.pendingRoutingAccess?.[0]
++    if (
++      next?.buses?.length &&
++      !this.nativeSingleCarrier &&
++      !this.connectivitySolver
++    ) {
++      this.lookahead = new BusLanesPipelineSolver(
++        {
++          ...this.input,
++          ...next,
++          obstacles: this.input.obstacles,
++          traces: this.input.traces,
++          pendingRoutingAccess: undefined,
++        },
++        options,
++      )
++      this.phase = "sketch_next_bus"
++    }
+   }
+   private isNegotiableTerminal(
+     connection: Connection,
+@@ -1347,6 +1370,27 @@ export class BusLanesPipelineSolver extends BaseSolver {
+       this.phase = "failed"
+       return
+     }
++    if (this.lookahead) {
++      // One step: the sketch's own search budget must not count as ours.
++      const sketch = this.lookahead
++      sketch.solve()
++      // A next bus that cannot be routed even alone leaves nothing to keep
++      // clear; the current bus then routes as it would without look-ahead.
++      if (sketch.solved) {
++        const names = new Set(
++          this.input.pendingRoutingAccess![0]!.connections.map((c) => c.name),
++        )
++        this.options = {
++          ...this.options,
++          lookaheadCopper: sketch.traces
++            .filter((trace) => names.has(trace.connection_name ?? ""))
++            .flatMap(routeCopper),
++        }
++      }
++      this.stats = { ...this.stats, lookaheadSketched: sketch.solved }
++      this.lookahead = undefined
++      return
++    }
+     if (this.nativeSingleCarrier) {
+       try {
+         const result = this.nativeSingleCarrier.next()
+diff --git a/lib/bus-lanes-solver.ts b/lib/bus-lanes-solver.ts
+index 802b836..d23c5d6 100644
+--- a/lib/bus-lanes-solver.ts
++++ b/lib/bus-lanes-solver.ts
+@@ -491,7 +491,10 @@ export class BusLanesSolver extends BaseSolver {
+       this.pendingExitSearch ??= pendingPackageExits(this.input, this.fixed)
+       const step = this.pendingExitSearch.next()
+       if (!step.done) return
+-      this.pendingExits = step.value
++      this.pendingExits = [
++        ...step.value,
++        ...(this.options.lookaheadCopper ?? []),
++      ]
+       this.pendingExitSearch = undefined
+       this.startLane()
+     }
+diff --git a/lib/types.ts b/lib/types.ts
+index b6d1144..a95d0b7 100644
+--- a/lib/types.ts
++++ b/lib/types.ts
+@@ -1,3 +1,4 @@
++import type { Copper } from "./vector-scene"
+ /** Board-space geometry: right-handed XY, +X right, +Y up; positions and widths in mm. */
+ export interface Point {
+   x: number
+@@ -110,8 +111,33 @@ export interface SimpleRouteJson {
+     traceGap?: number
+     maxUncoupledLength?: number
+   }>
++  /** Work later routing requests still have to do on this board, in their
++   * order. Each keeps its own connections, buses and physical rules;
++   * obstacles and fixed copper come from this request. */
++  pendingRoutingAccess?: PendingRoutingAccess[]
+ }
++export type PendingRoutingAccess = Pick<
++  SimpleRouteJson,
++  "connections" | "buses" | "bounds" | "outline" | "minTraceWidth"
++> &
++  Partial<
++    Pick<
++      SimpleRouteJson,
++      | "layerCount"
++      | "allowedLayers"
++      | "defaultObstacleMargin"
++      | "minTraceToPadEdgeClearance"
++      | "minViaPadDiameter"
++      | "minViaHoleDiameter"
++      | "allowViaInPad"
++      | "allowBlindAndBuriedVias"
++      | "differentialPairs"
++    >
++  >
+ export interface SolverOptions {
++  /** Provisional copper of the next pending bus. Lane search keeps clear of
++   * it where it can; it never becomes output. */
++  lookaheadCopper?: Copper[]
+   /** Recover narrow passages analytically after all raster layers fail. */
+   analyticFallback?: boolean
+   /** Reject paired tuning that folds back into a generated terminal via land. */
