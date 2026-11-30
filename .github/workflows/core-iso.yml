@@ -1,0 +1,33 @@
+name: Core pending access isolation test
+
+on:
+  push:
+    branches: [ci/a13-validation]
+    paths: ['harness/core-iso.trigger']
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [c109c24ec2fa74724825ea688f31c4548d43abfe, fix/phases-future-routing-intent]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: ${{ matrix.ref }}
+          path: core
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Test
+        run: |
+          cd core && bun install > /dev/null 2>&1
+          [ -f tests/utils/autorouting/pending-routing-access-isolation.test.tsx ] || git apply ../harness-repo/harness/bl-exp/iso-test.patch
+          for f in tests/utils/autorouting/pending-routing-access-isolation.test.tsx tests/utils/autorouting/pending-routing-access-shape.test.ts; do bun test $f 2>&1 | grep -E "\(pass\)|\(fail\)|Expected|Received|\+ |\- " | head -12; done
+          bunx tsc --noEmit 2>&1 | head -5; echo TSC_DONE; bunx biome format . 2>&1 | tail -2
