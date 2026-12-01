@@ -23,9 +23,9 @@ for (const k of [1, 2, 3, 4]) {
   const solver: any = new BusLanesPipelineSolver(structuredClone(request))
   const t0 = performance.now()
   solver.solve()
-  console.log(`PEND phase=${k} solved=${solver.solved} sealed=${solver.stats?.sealedPendingPads} kept=${solver.stats?.sealedPendingPadsKept} sites=${solver.stats?.sealedPendingPadOpenSites} rerouteError=${solver.stats?.sealedPendingPadsRerouteError} t=${((performance.now() - t0) / 1000).toFixed(1)}s ${String(solver.error ?? "").slice(0, 120)}`)
+  console.log(`PEND phase=${k} solved=${solver.solved} sealed=${solver.stats?.sealedPendingPads} kept=${solver.stats?.sealedPendingPadsKept} reused=${solver.stats?.reusedNextRequestPlan} planned=${solver.stats?.nextRequestPlanned} checkMs=${Math.round(solver.stats?.sealedPendingPadCheckMs ?? 0)} t=${((performance.now() - t0) / 1000).toFixed(1)}s ${String(solver.error ?? "").slice(0, 120)}`)
   if (!solver.solved) process.exit(0)
-  traces = solver.getOutput().traces
+  traces = solver.getOutput().traces.map((t: any) => ({ ...t, isFixed: true }))
 }
 const remaining = { ...remainingRequest, traces: traces.map((t: any) => ({ ...t, isFixed: true })) }
 const conn = remaining.connections.find((c: any) => c.name === "source_net_77")
