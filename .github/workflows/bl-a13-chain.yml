@@ -8,11 +8,11 @@ on:
 jobs:
   run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        mode: [plain, pending]
+        mode: [soft-0, soft-1, hard-0, hard-1]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -36,8 +36,8 @@ jobs:
           cd bl && bun install > /dev/null 2>&1
           git apply ../harness-repo/harness/bl-exp/sealed-pads.patch
           bunx tsc --noEmit 2>&1 | head -5
-          cp ../harness-repo/harness/bl-exp/a13-pending.ts .
-          timeout 2700 bun a13-pending.ts ../harness-repo/harness/phase-inputs/boards/a13 ${{ matrix.mode }} /tmp/remaining.json 2>&1 | grep -E "^PEND|rror|sealed" | cut -c1-300
+          cp ../harness-repo/harness/bl-exp/a13-protect.ts .
+          m=${{ matrix.mode }}; timeout 3600 bun a13-protect.ts ../harness-repo/harness/phase-inputs/boards/a13 ${m%-*} ${m#*-} /tmp/remaining.json 2>&1 | grep -E "^PROT|rror" | cut -c1-300
       - name: Pipeline 9
         run: |
           [ -f /tmp/remaining.json ] || exit 0
