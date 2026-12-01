@@ -11,10 +11,7 @@ const load = (name: string): any => {
   const raw = JSON.parse(gunzipSync(readFileSync(`${dir}/${name}.gz`)).toString())
   return raw.simpleRouteJson ?? raw
 }
-const access = (request: any): any => {
-  const { obstacles, traces, ...rest } = request
-  return rest
-}
+const access = (request: any): any => ({ connections: request.connections, buses: request.buses })
 const later = [2, 3, 4].map((k) => load(`phase-${k}-start.srj.json`))
 const remainingRequest = load("phase-5-error.srj.json")
 let traces: any[] = []
@@ -26,7 +23,7 @@ for (const k of [1, 2, 3, 4]) {
   const solver: any = new BusLanesPipelineSolver(structuredClone(request))
   const t0 = performance.now()
   solver.solve()
-  console.log(`PEND phase=${k} solved=${solver.solved} sketched=${solver.stats?.lookaheadSketched} t=${((performance.now() - t0) / 1000).toFixed(1)}s ${String(solver.error ?? "").slice(0, 120)}`)
+  console.log(`PEND phase=${k} solved=${solver.solved} sealed=${solver.stats?.sealedPendingPads} kept=${solver.stats?.sealedPendingPadsKept} t=${((performance.now() - t0) / 1000).toFixed(1)}s ${String(solver.error ?? "").slice(0, 120)}`)
   if (!solver.solved) process.exit(0)
   traces = solver.getOutput().traces
 }

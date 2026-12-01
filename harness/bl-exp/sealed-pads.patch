@@ -1,0 +1,202 @@
+diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
+index 9daa264..ede641d 100644
+--- a/lib/bus-lanes-pipeline-solver.ts
++++ b/lib/bus-lanes-pipeline-solver.ts
+@@ -65,6 +65,10 @@ import {
+   rematchTrappedSignalDogbones,
+   type RematchedSignalDogbones,
+ } from "./rematch-trapped-signal-dogbones"
++import {
++  getSealedPendingPads,
++  getViaSiteKeepouts,
++} from "./pending-via-sites"
+ import { BaseSolver } from "@tscircuit/solver-utils"
+ import {
+   getCopperLayerNames,
+@@ -139,6 +143,9 @@ export class BusLanesPipelineSolver extends BaseSolver {
+   private routingDeadline = Infinity
+   private nativeGroupsActive = false
+   private acceptedTraces?: Trace[]
++  /** Reroute of this request that keeps one via site of each later pad the
++   * first route sealed. */
++  private reservedSiteReroute?: BusLanesPipelineSolver
+   private envelopeOptimization?: Generator<void, void>
+   /** Runs only after a complete accepted route exists. A budget interrupt or
+    * exception restores that private snapshot, never mutable work-in-progress. */
+@@ -408,13 +415,42 @@ export class BusLanesPipelineSolver extends BaseSolver {
+     )
+       throw Error("Final pad-to-pad signal geometry is invalid")
+     this.traces = structuredClone(this.acceptedTraces)
++    this.stats = { ...this.stats, optimizationStoppedEarly: early }
++    const sealed = getSealedPendingPads(this.input, this.traces)
++    if (sealed.length) {
++      // A later request could not escape these pads. Route again with one of
++      // each pad's open sites kept out; this route stays if that one fails.
++      this.reservedSiteReroute = new BusLanesPipelineSolver(
++        {
++          ...this.input,
++          obstacles: [
++            ...this.input.obstacles,
++            ...sealed.flatMap((pad) => getViaSiteKeepouts(pad.openSites[0]!)),
++          ],
++          pendingRoutingAccess: undefined,
++        },
++        {
++          ...this.options,
++          maxRoutingTimeMs:
++            this.routingDeadline === Infinity
++              ? undefined
++              : this.routingDeadline - performance.now(),
++        },
++      )
++      this.stats = { ...this.stats, sealedPendingPads: sealed.length }
++      this.phase = "reserve_sealed_via_sites"
++      return
++    }
++    this.markSolved()
++  }
++
++  private markSolved() {
+     this.solved = true
+     this.failed = false
+     this.error = null
+     this.failureCode = null
+     this.phase = "solved"
+     this.progress = 1
+-    this.stats = { ...this.stats, optimizationStoppedEarly: early }
+   }
+ 
+   private sharedPackages?: Generator<void, RepairedBusDogbones | null>
+@@ -1338,6 +1374,16 @@ export class BusLanesPipelineSolver extends BaseSolver {
+     })
+   }
+   _step() {
++    if (this.reservedSiteReroute) {
++      const reroute = this.reservedSiteReroute
++      reroute.step()
++      if (!reroute.solved && !reroute.failed) return
++      if (reroute.solved) this.traces = reroute.traces
++      this.stats = { ...this.stats, sealedPendingPadsKept: reroute.solved }
++      this.reservedSiteReroute = undefined
++      this.markSolved()
++      return
++    }
+     if (performance.now() >= this.routingDeadline) {
+       this.nativeSingleCarrier?.return(null)
+       this.nativeSingleCarrier = undefined
+diff --git a/lib/pending-via-sites.ts b/lib/pending-via-sites.ts
+index 0b7b7c6..a41757b 100644
+--- a/lib/pending-via-sites.ts
++++ b/lib/pending-via-sites.ts
+@@ -168,3 +168,92 @@ export function createPendingViaSiteGuard(
+     })
+   }
+ }
++
++/** A pad a later request routes whose via sites `traces` all block, although
++ * the supplied copper left `openSites` free. */
++export type SealedPendingPad = { port: string; openSites: Site[] }
++
++/** Pads named by `input.pendingRoutingAccess` that `traces` seal. Pads on the
++ * via target layer escape without a via and are never sealed. */
++export function getSealedPendingPads(
++  input: SimpleRouteJson,
++  traces: Trace[],
++): SealedPendingPad[] {
++  const targetLayer = getCopperLayerNames(input.layerCount).at(-1)!
++  const clearance =
++    input.minTraceToPadEdgeClearance ?? input.defaultObstacleMargin ?? 0.075
++  const requestPorts = new Set(
++    input.connections.flatMap((connection) =>
++      connection.pointsToConnect.map((point) => point.pcb_port_id),
++    ),
++  )
++  const laterPorts = new Set(
++    (input.pendingRoutingAccess ?? []).flatMap((access) =>
++      access.connections.flatMap((connection) =>
++        connection.pointsToConnect.flatMap((point) =>
++          point.pcb_port_id && !requestPorts.has(point.pcb_port_id)
++            ? [point.pcb_port_id]
++            : [],
++        ),
++      ),
++    ),
++  )
++  const laterPads = input.obstacles.flatMap((pad) => {
++    const port = (pad as PortPad).circuitJsonMetadata?.pcb_port_id
++    return port && laterPorts.has(port) && !pad.layers.includes(targetLayer)
++      ? [{ pad, port, owners: pad.connectedTo }]
++      : []
++  })
++  if (!laterPads.length) return []
++  const rules = JSON.stringify(
++    Object.entries(input).filter(([name]) => !requestCollections.has(name)),
++  )
++  const supplied = fixedCopper({ ...input, obstacles: [] })
++  const routed = traces.flatMap(routeCopper)
++  const reach =
++    MAX_SITE_SURFACE_LENGTH + (input.minViaPadDiameter ?? 0.3) / 2 + clearance
++  const blocks = (site: Site, copper: Copper[]): boolean =>
++    site.some((part) =>
++      copper.some(
++        (c) =>
++          c.layer === part.layer &&
++          clearanceToCopper(part.a, part.b, c) - part.radius < clearance,
++      ),
++    )
++  const sealed: SealedPendingPad[] = []
++  for (const pending of laterPads) {
++    const near = (c: Copper): boolean =>
++      clearanceToCopper(pending.pad.center, pending.pad.center, c) < reach
++    const nearbyRouted = routed.filter(near)
++    if (!nearbyRouted.length) continue
++    const openSites = pendingViaSites(input, rules, pending).filter(
++      (site) => !blocks(site, supplied.filter(near)),
++    )
++    if (
++      openSites.length &&
++      openSites.every((site) => blocks(site, nearbyRouted))
++    )
++      sealed.push({ port: pending.port, openSites })
++  }
++  return sealed
++}
++
++/** Keepouts covering one via site, as round obstacles along its copper. */
++export function getViaSiteKeepouts(site: Site): Obstacle[] {
++  return site.flatMap((part) => {
++    const length = Math.hypot(part.b.x - part.a.x, part.b.y - part.a.y)
++    const count = Math.ceil(length / part.radius)
++    return Array.from({ length: count + 1 }, (_, index) => ({
++      type: "rect",
++      shape: "circle" as const,
++      center: {
++        x: part.a.x + (count ? ((part.b.x - part.a.x) * index) / count : 0),
++        y: part.a.y + (count ? ((part.b.y - part.a.y) * index) / count : 0),
++      },
++      width: 2 * part.radius,
++      height: 2 * part.radius,
++      layers: [part.layer],
++      connectedTo: [],
++    }))
++  })
++}
+diff --git a/lib/types.ts b/lib/types.ts
+index b6d1144..57fb4d1 100644
+--- a/lib/types.ts
++++ b/lib/types.ts
+@@ -110,7 +110,14 @@ export interface SimpleRouteJson {
+     traceGap?: number
+     maxUncoupledLength?: number
+   }>
++  /** Connections and buses later routing requests on this board will route,
++   * in their order. Obstacles and fixed copper come from this request. */
++  pendingRoutingAccess?: PendingRoutingAccess[]
+ }
++export type PendingRoutingAccess = Pick<
++  SimpleRouteJson,
++  "connections" | "buses"
++>
+ export interface SolverOptions {
+   /** Recover narrow passages analytically after all raster layers fail. */
+   analyticFallback?: boolean

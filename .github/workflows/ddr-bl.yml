@@ -40,7 +40,7 @@ jobs:
       - name: Build bus-lanes under test and place it in Core
         run: |
           cd solver
-          if [ "${{ matrix.variant }}" = bl-fix ]; then git apply ../harness-repo/harness/bl-exp/lookahead.patch; fi
+          if [ "${{ matrix.variant }}" = bl-fix ]; then git apply ../harness-repo/harness/bl-exp/sealed-pads.patch; fi
           git status --short | head
           bun install > /dev/null 2>&1
           bun run build 2>&1 | tail -2
