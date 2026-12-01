@@ -19,7 +19,14 @@ for (let k = 0; k < count; k++) {
   const pending = withPending === "pending" ? requests.slice(k + 1).map(access) : undefined
   const solver: any = new BusLanesPipelineSolver(structuredClone({ ...requests[k], traces, pendingRoutingAccess: pending }))
   const t0 = performance.now()
-  solver.solve()
+  const ms: Record<string, number> = {}
+  while (!solver.solved && !solver.failed) {
+    const phase = solver.phase
+    const started = performance.now()
+    solver.step()
+    ms[phase] = (ms[phase] ?? 0) + performance.now() - started
+  }
+  console.log(`PEND own-phases ${Object.entries(ms).map(([phase, value]) => `${phase}=${(value / 1000).toFixed(1)}`).join(" ")}`)
   console.log(`PEND phase=${k + 1} solved=${solver.solved} kept=${solver.stats?.sealedPendingPadsKept} reused=${solver.stats?.reusedNextRequestPlan} pads=${solver.stats?.sealedPendingPads} t=${((performance.now() - t0) / 1000).toFixed(1)}s ${String(solver.error ?? "").slice(0, 120)} ${(solver.stats?.DIAG ?? []).join(" ")}`)
   if (!solver.solved) process.exit(0)
   traces = solver.getOutput().traces.map((t: any) => ({ ...t, isFixed: true }))

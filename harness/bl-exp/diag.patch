@@ -1,0 +1,40 @@
+diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
+index 0756f08..3222921 100644
+--- a/lib/bus-lanes-pipeline-solver.ts
++++ b/lib/bus-lanes-pipeline-solver.ts
+@@ -453,10 +453,19 @@ export class BusLanesPipelineSolver extends BaseSolver {
+     })
+     solver.MAX_ITERATIONS = Math.min(solver.MAX_ITERATIONS, maxIterations)
+     this.MAX_ITERATIONS += solver.MAX_ITERATIONS
++    const ms: Record<string, number> = {}
+     while (!solver.solved && !solver.failed) {
++      const phase = solver.phase
++      const started = performance.now()
+       solver.step()
++      ms[phase] = (ms[phase] ?? 0) + performance.now() - started
+       yield
+     }
++    console.error(
++      `BLDIAG route ${request.connections.length}c ${request.obstacles.length - this.input.obstacles.length}k solved=${solver.solved} it=${solver.iterations} ${Object.entries(ms)
++        .map(([phase, value]) => `${phase}=${(value / 1000).toFixed(1)}`)
++        .join(" ")} ${String(solver.error ?? "").slice(0, 80)}`,
++    )
+     return solver.solved
+       ? { traces: solver.traces, iterations: solver.iterations }
+       : null
+@@ -499,6 +508,7 @@ export class BusLanesPipelineSolver extends BaseSolver {
+     let own = this.traces
+     let planned = plain
+     let sealed = sealedBy(own, planned.traces)
++    console.error(`BLDIAG sealed-plain ${sealed.map((pad) => `${pad.port}:${pad.openSites.length}`)}`)
+     const kept: SealedPendingPad[] = []
+     // Each round keeps one more via site out of both routes; it ends when no
+     // pad is sealed, or keeps the plain routes when a round cannot route
+@@ -540,6 +550,7 @@ export class BusLanesPipelineSolver extends BaseSolver {
+       own = reroute.traces
+       planned = protectedPlan
+       sealed = sealedBy(own, planned.traces)
++      console.error(`BLDIAG sealed-after-round ${sealed.map((pad) => pad.port)}`)
+     }
+     if (kept.length) {
+       this.acceptedTraces = own

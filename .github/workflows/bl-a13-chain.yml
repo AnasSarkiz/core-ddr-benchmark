@@ -12,8 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        board: [a64-4, h3-2, stmp157-4, a13-4]
-        mode: [pending]
+        board: [a13-4]
+        mode: [plain, pending]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -35,10 +35,10 @@ jobs:
       - name: Bus phases
         run: |
           cd bl && bun install > /dev/null 2>&1
-          git apply ../harness-repo/harness/bl-exp/sealed-pads.patch
+          git apply ../harness-repo/harness/bl-exp/pair-fix.result.patch && git apply ../harness-repo/harness/bl-exp/diag.patch
           bunx tsc --noEmit 2>&1 | head -12
           cp ../harness-repo/harness/bl-exp/chain-pending.ts .
-          b=${{ matrix.board }}; timeout 3000 bun chain-pending.ts ../harness-repo/harness/phase-inputs/boards/${b%-*} ${b#*-} ${{ matrix.mode }} /tmp/remaining.json 2>&1 | grep -E "^PEND|rror" | cut -c1-900
+          b=${{ matrix.board }}; timeout 3000 bun chain-pending.ts ../harness-repo/harness/phase-inputs/boards/${b%-*} ${b#*-} ${{ matrix.mode }} /tmp/remaining.json 2>&1 | grep -E "^PEND|BLDIAG|rror" | cut -c1-900
       - name: Pipeline 9
         run: |
           [ -f /tmp/remaining.json ] || exit 0
