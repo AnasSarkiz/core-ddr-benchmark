@@ -1,5 +1,5 @@
 diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
-index 9daa264..3327e72 100644
+index 9daa264..7e8960f 100644
 --- a/lib/bus-lanes-pipeline-solver.ts
 +++ b/lib/bus-lanes-pipeline-solver.ts
 @@ -65,6 +65,15 @@ import {
@@ -36,7 +36,7 @@ index 9daa264..3327e72 100644
    private envelopeOptimization?: Generator<void, void>
    /** Runs only after a complete accepted route exists. A budget interrupt or
     * exception restores that private snapshot, never mutable work-in-progress. */
-@@ -408,13 +421,131 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -408,13 +421,143 @@ export class BusLanesPipelineSolver extends BaseSolver {
      )
        throw Error("Final pad-to-pad signal geometry is invalid")
      this.traces = structuredClone(this.acceptedTraces)
@@ -61,9 +61,17 @@ index 9daa264..3327e72 100644
 +      maxRoutingTimeMs: Number.isFinite(remainingMs) ? remainingMs : undefined,
 +    })
 +    this.MAX_ITERATIONS += solver.MAX_ITERATIONS
++    const started = performance.now()
 +    while (!solver.solved && !solver.failed) {
 +      solver.step()
 +      yield
++    }
++    this.stats = {
++      ...this.stats,
++      DIAG: [
++        ...(this.stats.DIAG ?? []),
++        `route(${request.connections.length}c,${request.obstacles.length - this.input.obstacles.length}k)=${solver.solved ? "ok" : String(solver.error).slice(0, 60)}@${((performance.now() - started) / 1000).toFixed(1)}s`,
++      ],
 +    }
 +    return solver.solved ? solver.traces : null
 +  }
@@ -104,6 +112,10 @@ index 9daa264..3327e72 100644
 +          (this.stats.sealedPendingPadCheckMs ?? 0) +
 +          performance.now() -
 +          started,
++        DIAG: [
++          ...(this.stats.DIAG ?? []),
++          `check=${sealed.map((pad) => `${pad.port}:${pad.openSites.length}`)}@${((performance.now() - started) / 1000).toFixed(1)}s`,
++        ],
 +      }
 +      return sealed
 +    }
@@ -169,7 +181,7 @@ index 9daa264..3327e72 100644
    }
  
    private sharedPackages?: Generator<void, RepairedBusDogbones | null>
-@@ -473,6 +604,7 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -473,6 +616,7 @@ export class BusLanesPipelineSolver extends BaseSolver {
      this.routingInput = routingInput
      this.options = { smoothTuning: true, denseSearch: true, ...options }
      this.stats = { carrierStrategy: this.carrierStrategy.name }
@@ -177,7 +189,7 @@ index 9daa264..3327e72 100644
      // Surface routing negotiates carrier layers and owned approaches before
      // matching and control repair. Its aggregate work reserve includes those
      // stages; an explicitly supplied search budget remains authoritative.
-@@ -1338,6 +1470,19 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -1338,6 +1482,19 @@ export class BusLanesPipelineSolver extends BaseSolver {
      })
    }
    _step() {
