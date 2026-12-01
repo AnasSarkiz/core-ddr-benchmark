@@ -109,7 +109,7 @@ index a7a5d02..7de738e 100644
  type PcbPortId = string
  type NativePad = Obstacle & {
 diff --git a/lib/pending-via-sites.ts b/lib/pending-via-sites.ts
-index 0b7b7c6..ea79323 100644
+index 0b7b7c6..08061b5 100644
 --- a/lib/pending-via-sites.ts
 +++ b/lib/pending-via-sites.ts
 @@ -4,7 +4,15 @@ import {
@@ -129,13 +129,13 @@ index 0b7b7c6..ea79323 100644
  import {
    type Copper,
    clearanceToCopper,
-@@ -168,3 +176,102 @@ export function createPendingViaSiteGuard(
+@@ -168,3 +176,115 @@ export function createPendingViaSiteGuard(
      })
    }
  }
 +
 +/** A pad a later request routes whose via sites `traces` all block, although
-+ * the supplied copper left `openSites` free. */
++ * the supplied copper left `openSites` free; the least blocked site first. */
 +export type SealedPendingPad = { port: string; openSites: Site[] }
 +
 +/** Pads named by `input.pendingRoutingAccess` that `traces` seal: they lose
@@ -208,7 +208,20 @@ index 0b7b7c6..ea79323 100644
 +      end,
 +      viaTargetLayer: targetLayer,
 +    })
-+    if (escape === null) sealed.push({ port: pending.port, openSites })
++    if (escape !== null) continue
++    // Keep the site this route came closest to leaving free first.
++    const spareness = (site: Site): number =>
++      Math.min(
++        ...site.flatMap((part) =>
++          nearbyRouted
++            .filter((c) => c.layer === part.layer)
++            .map((c) => clearanceToCopper(part.a, part.b, c) - part.radius),
++        ),
++      )
++    sealed.push({
++      port: pending.port,
++      openSites: openSites.toSorted((a, b) => spareness(b) - spareness(a)),
++    })
 +  }
 +  return sealed
 +}
