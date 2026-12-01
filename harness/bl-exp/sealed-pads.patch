@@ -1,5 +1,5 @@
 diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
-index 9daa264..e72d9d5 100644
+index 9daa264..3327e72 100644
 --- a/lib/bus-lanes-pipeline-solver.ts
 +++ b/lib/bus-lanes-pipeline-solver.ts
 @@ -65,6 +65,15 @@ import {
@@ -36,7 +36,7 @@ index 9daa264..e72d9d5 100644
    private envelopeOptimization?: Generator<void, void>
    /** Runs only after a complete accepted route exists. A budget interrupt or
     * exception restores that private snapshot, never mutable work-in-progress. */
-@@ -408,13 +421,123 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -408,13 +421,131 @@ export class BusLanesPipelineSolver extends BaseSolver {
      )
        throw Error("Final pad-to-pad signal geometry is invalid")
      this.traces = structuredClone(this.acceptedTraces)
@@ -87,15 +87,16 @@ index 9daa264..e72d9d5 100644
 +      traces,
 +      pendingRoutingAccess: undefined,
 +    })
++    // Pads later requests escape from that `own` and `planned` together seal.
 +    const sealedBy = (own: Trace[], planned: Trace[]): SealedPendingPad[] => {
 +      const started = performance.now()
 +      const sealed = getSealedPendingPads(
 +        {
-+          ...nextRequest([...supplied, ...own]),
-+          obstacles: this.input.obstacles,
++          ...this.input,
++          connections: [...this.input.connections, ...next!.connections],
 +          pendingRoutingAccess: later,
 +        },
-+        planned,
++        [...own, ...planned],
 +      )
 +      this.stats = {
 +        ...this.stats,
@@ -111,43 +112,50 @@ index 9daa264..e72d9d5 100644
 +    )
 +    this.stats = { ...this.stats, nextRequestPlanned: plain !== null }
 +    if (!plain) return
-+    const sealed = sealedBy(this.traces, plain)
-+    this.stats = { ...this.stats, sealedPendingPads: sealed.length }
-+    for (
-+      let site = 0;
-+      sealed.length && sealed.every((pad) => pad.openSites[site]);
-+      site++
-+    ) {
-+      const keepouts = sealed.flatMap((pad) =>
-+        getViaSiteKeepouts(pad.openSites[site]!),
++    let own = this.traces
++    let planned = plain
++    let sealed = sealedBy(own, planned)
++    const kept: SealedPendingPad[] = []
++    // Each round keeps one more via site out of both routes; it ends when no
++    // pad is sealed, or keeps the plain routes when a round cannot route.
++    while (sealed.length) {
++      const repeated = sealed.some((pad) =>
++        kept.some((keptPad) => keptPad.port === pad.port),
 +      )
-+      const planned = yield* this.routeWithinBudget(
-+        nextRequest(supplied, keepouts),
++      kept.push(...sealed)
++      this.stats = {
++        ...this.stats,
++        sealedPendingPads: kept.map((pad) => pad.port),
++      }
++      const keepouts = kept.flatMap((pad) =>
++        getViaSiteKeepouts(pad.openSites[0]!),
 +      )
-+      const own =
-+        planned &&
++      const protectedPlan = repeated
++        ? null
++        : yield* this.routeWithinBudget(nextRequest(supplied, keepouts))
++      const reroute =
++        protectedPlan &&
 +        (yield* this.routeWithinBudget({
 +          ...this.input,
 +          obstacles: [...this.input.obstacles, ...keepouts],
-+          traces: [...supplied, ...planned],
++          traces: [...supplied, ...protectedPlan],
 +          pendingRoutingAccess: undefined,
 +        }))
-+      const stillSealed = planned && own ? sealedBy(own, planned) : []
-+      this.stats = {
-+        ...this.stats,
-+        sealedPendingPadAttempts: [
-+          ...(this.stats.sealedPendingPadAttempts ?? []),
-+          `site${site}:planned=${!!planned},own=${!!own},sealed=${stillSealed.map((pad) => pad.port)}`,
-+        ],
++      if (!protectedPlan || !reroute) {
++        this.stats = { ...this.stats, sealedPendingPadsKept: false }
++        storeNextRequestPlan(nextRequest([...supplied, ...this.traces]), plain)
++        return
 +      }
-+      if (!planned || !own || stillSealed.length) continue
++      own = reroute
++      planned = protectedPlan
++      sealed = sealedBy(own, planned)
++    }
++    if (kept.length) {
 +      this.acceptedTraces = own
 +      this.traces = structuredClone(own)
 +      this.stats = { ...this.stats, sealedPendingPadsKept: true }
-+      storeNextRequestPlan(nextRequest([...supplied, ...own]), planned)
-+      return
 +    }
-+    storeNextRequestPlan(nextRequest([...supplied, ...this.traces]), plain)
++    storeNextRequestPlan(nextRequest([...supplied, ...own]), planned)
 +  }
 +
 +  private markSolved() {
@@ -161,7 +169,7 @@ index 9daa264..e72d9d5 100644
    }
  
    private sharedPackages?: Generator<void, RepairedBusDogbones | null>
-@@ -473,6 +596,7 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -473,6 +604,7 @@ export class BusLanesPipelineSolver extends BaseSolver {
      this.routingInput = routingInput
      this.options = { smoothTuning: true, denseSearch: true, ...options }
      this.stats = { carrierStrategy: this.carrierStrategy.name }
@@ -169,7 +177,7 @@ index 9daa264..e72d9d5 100644
      // Surface routing negotiates carrier layers and owned approaches before
      // matching and control repair. Its aggregate work reserve includes those
      // stages; an explicitly supplied search budget remains authoritative.
-@@ -1338,6 +1462,19 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -1338,6 +1470,19 @@ export class BusLanesPipelineSolver extends BaseSolver {
      })
    }
    _step() {
@@ -289,7 +297,7 @@ index a7a5d02..7de738e 100644
  type PcbPortId = string
  type NativePad = Obstacle & {
 diff --git a/lib/pending-via-sites.ts b/lib/pending-via-sites.ts
-index 0b7b7c6..08061b5 100644
+index 0b7b7c6..03653e5 100644
 --- a/lib/pending-via-sites.ts
 +++ b/lib/pending-via-sites.ts
 @@ -4,7 +4,15 @@ import {
@@ -309,7 +317,34 @@ index 0b7b7c6..08061b5 100644
  import {
    type Copper,
    clearanceToCopper,
-@@ -168,3 +176,115 @@ export function createPendingViaSiteGuard(
+@@ -55,8 +63,10 @@ export function getPendingPads(input: SimpleRouteJson): PendingPad[] {
+ type Site = Copper[]
+ 
+ // Sites beside the native pads alone depend only on the pads and the design
+-// rules, so one board computes each pad once however its requests are spread.
+-const siteCache = new WeakMap<object, Map<string, Site[]>>()
++// rules, so one board computes each pad once however its requests are spread:
++// every request on a board repeats the same pads in a new array.
++const boardKeys = new WeakMap<object, string>()
++let boardSites: { board: string; sites: Map<string, Site[]> } | undefined
+ const requestCollections = new Set([
+   "obstacles",
+   "traces",
+@@ -72,8 +82,11 @@ function pendingViaSites(
+   rules: string,
+   pending: PendingPad,
+ ): Site[] {
+-  const cache = siteCache.get(input.obstacles) ?? new Map<string, Site[]>()
+-  siteCache.set(input.obstacles, cache)
++  const board =
++    boardKeys.get(input.obstacles) ?? JSON.stringify(input.obstacles)
++  boardKeys.set(input.obstacles, board)
++  if (boardSites?.board !== board) boardSites = { board, sites: new Map() }
++  const cache = boardSites.sites
+   const key = `${rules}|${pending.port}`
+   const cached = cache.get(key)
+   if (cached) return cached
+@@ -168,3 +181,115 @@ export function createPendingViaSiteGuard(
      })
    }
  }
