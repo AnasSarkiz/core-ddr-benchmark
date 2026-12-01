@@ -307,10 +307,10 @@ index 0000000..85172d6
 +  return { traces, iterations }
 +}
 diff --git a/tests/fixtures/pad-escapes.ts b/lib/pad-escape.ts
-similarity index 89%
+similarity index 70%
 rename from tests/fixtures/pad-escapes.ts
 rename to lib/pad-escape.ts
-index a7a5d02..7de738e 100644
+index a7a5d02..420c0de 100644
 --- a/tests/fixtures/pad-escapes.ts
 +++ b/lib/pad-escape.ts
 @@ -1,10 +1,10 @@
@@ -330,6 +330,51 @@ index a7a5d02..7de738e 100644
  
  type PcbPortId = string
  type NativePad = Obstacle & {
+@@ -13,7 +13,8 @@ type NativePad = Obstacle & {
+ 
+ /** How a pad can still be reached: through a native expanded site (including
+  * an existing target-layer handoff), or by leaving its package's pad field on
+- * its own layer. `null` means neither. */
++ * its own layer, along its row or column or a channel beside it. `null` means
++ * neither. */
+ export type PadEscape = "via_site" | "surface_exit" | null
+ 
+ /** What one pad of a not-yet-routed connection can still do beside the copper
+@@ -70,12 +71,28 @@ export function getPadEscape(params: {
+   const extension = (input.minViaPadDiameter ?? 0.6) / 2 + width / 2 + clearance
+   const padCenterInPackage = applyToPoint(boardToPackage, pad.center)
+   const copper = fixedCopper(input)
+-  for (const exitInPackage of [
+-    { x: field.minX - extension, y: padCenterInPackage.y },
+-    { x: field.maxX + extension, y: padCenterInPackage.y },
+-    { x: padCenterInPackage.x, y: field.minY - extension },
+-    { x: padCenterInPackage.x, y: field.maxY + extension },
+-  ]) {
++  // A pad leaves its field along its own row or column, or through the
++  // channel half a pitch to either side of it.
++  const pitch = Math.min(
++    ...pads
++      .filter(
++        (candidate) =>
++          candidate.componentId === pad.componentId && candidate !== pad,
++      )
++      .map((candidate) =>
++        Math.hypot(
++          candidate.center.x - pad.center.x,
++          candidate.center.y - pad.center.y,
++        ),
++      ),
++  )
++  const channelOffsets = Number.isFinite(pitch) ? [0, -pitch / 2, pitch / 2] : [0]
++  for (const exitInPackage of channelOffsets.flatMap((offset) => [
++    { x: field.minX - extension, y: padCenterInPackage.y + offset },
++    { x: field.maxX + extension, y: padCenterInPackage.y + offset },
++    { x: padCenterInPackage.x + offset, y: field.minY - extension },
++    { x: padCenterInPackage.x + offset, y: field.maxY + extension },
++  ])) {
+     const exit = {
+       ...applyToPoint(packageToBoard, exitInPackage),
+       layer: start.layer,
 diff --git a/lib/pending-via-sites.ts b/lib/pending-via-sites.ts
 index 0b7b7c6..08642cd 100644
 --- a/lib/pending-via-sites.ts
