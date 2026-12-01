@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: tscircuit/bus-lanes-solver
-          ref: e0a0c9f
+          ref: e0a0c9fdb1b30b371b6b005d014c27e5928958fd
           path: solver
           persist-credentials: false
       - name: Build bus-lanes under test and place it in Core
