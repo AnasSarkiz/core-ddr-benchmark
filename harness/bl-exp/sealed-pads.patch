@@ -1,5 +1,5 @@
 diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
-index 9daa264..d693fc6 100644
+index 9daa264..e72d9d5 100644
 --- a/lib/bus-lanes-pipeline-solver.ts
 +++ b/lib/bus-lanes-pipeline-solver.ts
 @@ -65,6 +65,15 @@ import {
@@ -36,7 +36,7 @@ index 9daa264..d693fc6 100644
    private envelopeOptimization?: Generator<void, void>
    /** Runs only after a complete accepted route exists. A budget interrupt or
     * exception restores that private snapshot, never mutable work-in-progress. */
-@@ -408,13 +421,114 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -408,13 +421,123 @@ export class BusLanesPipelineSolver extends BaseSolver {
      )
        throw Error("Final pad-to-pad signal geometry is invalid")
      this.traces = structuredClone(this.acceptedTraces)
@@ -124,14 +124,23 @@ index 9daa264..d693fc6 100644
 +      const planned = yield* this.routeWithinBudget(
 +        nextRequest(supplied, keepouts),
 +      )
-+      if (!planned) continue
-+      const own = yield* this.routeWithinBudget({
-+        ...this.input,
-+        obstacles: [...this.input.obstacles, ...keepouts],
-+        traces: [...supplied, ...planned],
-+        pendingRoutingAccess: undefined,
-+      })
-+      if (!own || sealedBy(own, planned).length) continue
++      const own =
++        planned &&
++        (yield* this.routeWithinBudget({
++          ...this.input,
++          obstacles: [...this.input.obstacles, ...keepouts],
++          traces: [...supplied, ...planned],
++          pendingRoutingAccess: undefined,
++        }))
++      const stillSealed = planned && own ? sealedBy(own, planned) : []
++      this.stats = {
++        ...this.stats,
++        sealedPendingPadAttempts: [
++          ...(this.stats.sealedPendingPadAttempts ?? []),
++          `site${site}:planned=${!!planned},own=${!!own},sealed=${stillSealed.map((pad) => pad.port)}`,
++        ],
++      }
++      if (!planned || !own || stillSealed.length) continue
 +      this.acceptedTraces = own
 +      this.traces = structuredClone(own)
 +      this.stats = { ...this.stats, sealedPendingPadsKept: true }
@@ -152,7 +161,7 @@ index 9daa264..d693fc6 100644
    }
  
    private sharedPackages?: Generator<void, RepairedBusDogbones | null>
-@@ -473,6 +587,7 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -473,6 +596,7 @@ export class BusLanesPipelineSolver extends BaseSolver {
      this.routingInput = routingInput
      this.options = { smoothTuning: true, denseSearch: true, ...options }
      this.stats = { carrierStrategy: this.carrierStrategy.name }
@@ -160,7 +169,7 @@ index 9daa264..d693fc6 100644
      // Surface routing negotiates carrier layers and owned approaches before
      // matching and control repair. Its aggregate work reserve includes those
      // stages; an explicitly supplied search budget remains authoritative.
-@@ -1338,6 +1453,19 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -1338,6 +1462,19 @@ export class BusLanesPipelineSolver extends BaseSolver {
      })
    }
    _step() {

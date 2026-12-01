@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [plain, pending]
+        mode: [pending]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
