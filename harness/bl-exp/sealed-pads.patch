@@ -1,29 +1,32 @@
 diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
-index 9daa264..a9e212d 100644
+index 9daa264..14fc1bc 100644
 --- a/lib/bus-lanes-pipeline-solver.ts
 +++ b/lib/bus-lanes-pipeline-solver.ts
-@@ -65,6 +65,10 @@ import {
+@@ -65,6 +65,11 @@ import {
    rematchTrappedSignalDogbones,
    type RematchedSignalDogbones,
  } from "./rematch-trapped-signal-dogbones"
 +import {
 +  getSealedPendingPads,
 +  getViaSiteKeepouts,
++  type SealedPendingPad,
 +} from "./pending-via-sites"
  import { BaseSolver } from "@tscircuit/solver-utils"
  import {
    getCopperLayerNames,
-@@ -139,6 +143,9 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -139,6 +144,11 @@ export class BusLanesPipelineSolver extends BaseSolver {
    private routingDeadline = Infinity
    private nativeGroupsActive = false
    private acceptedTraces?: Trace[]
 +  /** Reroute of this request that keeps one via site of each later pad the
 +   * first route sealed. */
 +  private reservedSiteReroute?: BusLanesPipelineSolver
++  private sealedPads: SealedPendingPad[] = []
++  private reservedSiteIndex = 0
    private envelopeOptimization?: Generator<void, void>
    /** Runs only after a complete accepted route exists. A budget interrupt or
     * exception restores that private snapshot, never mutable work-in-progress. */
-@@ -408,13 +415,46 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -408,13 +418,58 @@ export class BusLanesPipelineSolver extends BaseSolver {
      )
        throw Error("Final pad-to-pad signal geometry is invalid")
      this.traces = structuredClone(this.acceptedTraces)
@@ -32,23 +35,8 @@ index 9daa264..a9e212d 100644
 +    if (sealed.length) {
 +      // A later request could not escape these pads. Route again with one of
 +      // each pad's open sites kept out; this route stays if that one fails.
-+      this.reservedSiteReroute = new BusLanesPipelineSolver(
-+        {
-+          ...this.input,
-+          obstacles: [
-+            ...this.input.obstacles,
-+            ...sealed.flatMap((pad) => getViaSiteKeepouts(pad.openSites[0]!)),
-+          ],
-+          pendingRoutingAccess: undefined,
-+        },
-+        {
-+          ...this.options,
-+          maxRoutingTimeMs:
-+            this.routingDeadline === Infinity
-+              ? undefined
-+              : this.routingDeadline - performance.now(),
-+        },
-+      )
++      this.sealedPads = sealed
++      this.startReservedSiteReroute()
 +      this.stats = {
 +        ...this.stats,
 +        sealedPendingPads: sealed.length,
@@ -58,6 +46,33 @@ index 9daa264..a9e212d 100644
 +      return
 +    }
 +    this.markSolved()
++  }
++
++  /** Reroutes with the next choice of kept-out site for every sealed pad;
++   * false once a pad has no site left to try. */
++  private startReservedSiteReroute(): boolean {
++    const index = this.reservedSiteIndex
++    if (this.sealedPads.some((pad) => !pad.openSites[index])) return false
++    this.reservedSiteReroute = new BusLanesPipelineSolver(
++      {
++        ...this.input,
++        obstacles: [
++          ...this.input.obstacles,
++          ...this.sealedPads.flatMap((pad) =>
++            getViaSiteKeepouts(pad.openSites[index]!),
++          ),
++        ],
++        pendingRoutingAccess: undefined,
++      },
++      {
++        ...this.options,
++        maxRoutingTimeMs:
++          this.routingDeadline === Infinity
++            ? undefined
++            : this.routingDeadline - performance.now(),
++      },
++    )
++    return true
 +  }
 +
 +  private markSolved() {
@@ -71,7 +86,7 @@ index 9daa264..a9e212d 100644
    }
  
    private sharedPackages?: Generator<void, RepairedBusDogbones | null>
-@@ -1338,6 +1378,20 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -1338,6 +1393,24 @@ export class BusLanesPipelineSolver extends BaseSolver {
      })
    }
    _step() {
@@ -79,6 +94,10 @@ index 9daa264..a9e212d 100644
 +      const reroute = this.reservedSiteReroute
 +      reroute.step()
 +      if (!reroute.solved && !reroute.failed) return
++      if (reroute.failed) {
++        this.reservedSiteIndex++
++        if (this.startReservedSiteReroute()) return
++      }
 +      if (reroute.solved) this.traces = reroute.traces
 +      this.stats = {
 +        ...this.stats,
