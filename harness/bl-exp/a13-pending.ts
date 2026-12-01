@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs"
 import { gunzipSync } from "node:zlib"
 import { BusLanesPipelineSolver } from "./lib"
-import { getPadEscape } from "./tests/fixtures/pad-escapes"
+import { getPadEscape } from "./lib/pad-escape"
 
 const [dir, withPending, out] = process.argv.slice(2)
 const load = (name: string): any => {
