@@ -1,5 +1,5 @@
 diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
-index 9daa264..1b67320 100644
+index 9daa264..08d9e8a 100644
 --- a/lib/bus-lanes-pipeline-solver.ts
 +++ b/lib/bus-lanes-pipeline-solver.ts
 @@ -1,3 +1,4 @@
@@ -7,7 +7,17 @@ index 9daa264..1b67320 100644
  import { effectiveCarrierLayers } from "./effective-carrier-layers"
  import { nativeGroupsEligible, routeNativeGroups } from "./route-native-groups"
  import {
-@@ -441,6 +442,8 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -82,6 +83,9 @@ import type {
+   Trace,
+ } from "./types"
+ 
++/** Budget for sketching the next pending bus before this one routes. */
++const LOOKAHEAD_SKETCH_TIME_MS = 15_000
++
+ export interface BusLanesPipelineOptions extends SolverOptions {
+   fanout?: "auto" | "none"
+   /** Elapsed routing budget, checked at each cooperative solver step. Native
+@@ -441,6 +445,8 @@ export class BusLanesPipelineSolver extends BaseSolver {
      void,
      CompletedGeneratedSurfaceCarriers | null
    >
@@ -16,12 +26,13 @@ index 9daa264..1b67320 100644
    constructor(input: SimpleRouteJson, options: BusLanesPipelineOptions = {}) {
      super()
      if (
-@@ -568,6 +571,26 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -568,6 +574,40 @@ export class BusLanesPipelineSolver extends BaseSolver {
        )
        this.phase = "native_pair_approaches"
      }
 +    // Lane routing keeps clear of where the next bus would route on this
-+    // board. Only the immediately next request is sketched.
++    // board. Only the immediately next request is sketched, and only its
++    // lanes: length limits, pairs and tuning are left out to keep it cheap.
 +    const next = this.input.pendingRoutingAccess?.[0]
 +    if (
 +      next?.buses?.length &&
@@ -31,19 +42,32 @@ index 9daa264..1b67320 100644
 +      this.lookahead = new BusLanesPipelineSolver(
 +        {
 +          ...this.input,
-+          ...next,
-+          obstacles: this.input.obstacles,
-+          traces: this.input.traces,
++          ...next.drcTolerances,
++          connections: next.connections,
++          buses: next.buses.map((bus) => ({
++            busId: bus.busId,
++            name: bus.name,
++            connectionNames: bus.connectionNames,
++            traceWidth: bus.traceWidth,
++            preferredLayer: bus.preferredLayer,
++            preferredLayers: bus.preferredLayers,
++            allowedLayers: bus.allowedLayers,
++          })),
++          differentialPairs: undefined,
 +          pendingRoutingAccess: undefined,
 +        },
-+        options,
++        {
++          ...options,
++          smoothTuning: false,
++          maxRoutingTimeMs: LOOKAHEAD_SKETCH_TIME_MS,
++        },
 +      )
 +      this.phase = "sketch_next_bus"
 +    }
    }
    private isNegotiableTerminal(
      connection: Connection,
-@@ -1347,6 +1370,24 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -1347,6 +1387,24 @@ export class BusLanesPipelineSolver extends BaseSolver {
        this.phase = "failed"
        return
      }
@@ -85,7 +109,7 @@ index 802b836..d23c5d6 100644
        this.startLane()
      }
 diff --git a/lib/types.ts b/lib/types.ts
-index b6d1144..a95d0b7 100644
+index b6d1144..d119b13 100644
 --- a/lib/types.ts
 +++ b/lib/types.ts
 @@ -1,3 +1,4 @@
@@ -93,33 +117,26 @@ index b6d1144..a95d0b7 100644
  /** Board-space geometry: right-handed XY, +X right, +Y up; positions and widths in mm. */
  export interface Point {
    x: number
-@@ -110,8 +111,33 @@ export interface SimpleRouteJson {
+@@ -110,8 +111,26 @@ export interface SimpleRouteJson {
      traceGap?: number
      maxUncoupledLength?: number
    }>
-+  /** Work later routing requests still have to do on this board, in their
-+   * order. Each keeps its own connections, buses and physical rules;
-+   * obstacles and fixed copper come from this request. */
++  /** Connections and buses later routing requests on this board will route,
++   * in their order. Obstacles and fixed copper come from this request. */
 +  pendingRoutingAccess?: PendingRoutingAccess[]
- }
++}
 +export type PendingRoutingAccess = Pick<
 +  SimpleRouteJson,
-+  "connections" | "buses" | "bounds" | "outline" | "minTraceWidth"
-+> &
-+  Partial<
++  "connections" | "buses"
++> & {
++  /** Set when that request overrides this board's DRC rules. */
++  drcTolerances?: Partial<
 +    Pick<
 +      SimpleRouteJson,
-+      | "layerCount"
-+      | "allowedLayers"
-+      | "defaultObstacleMargin"
-+      | "minTraceToPadEdgeClearance"
-+      | "minViaPadDiameter"
-+      | "minViaHoleDiameter"
-+      | "allowViaInPad"
-+      | "allowBlindAndBuriedVias"
-+      | "differentialPairs"
++      "minTraceWidth" | "minTraceToPadEdgeClearance" | "minBoardEdgeClearance"
 +    >
 +  >
+ }
  export interface SolverOptions {
 +  /** Provisional copper of the next pending bus. Lane search keeps clear of
 +   * it where it can; it never becomes output. */
