@@ -60,6 +60,8 @@ jobs:
           echo "=====END-REPORT====="
           grep -iE "No path|ran out|AutorouterError" route.log | cut -c1-300 | head -5
           cd ddr-benchmark-results/${{ matrix.circuit }}
+          grep -rh "BLDIAG" attempts/*/render.log render.log 2>/dev/null | sort -u | cut -c1-700 | head -40 || true
+          ls attempts/routing | head -20
           for a in attempts/*/; do python3 - "$a" <<'PY'
           import json,sys,os
           a=sys.argv[1]
