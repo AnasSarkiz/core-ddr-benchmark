@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [fix/phases-future-routing-intent]
+        ref: [feat/phases-planned-route-handoff]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,9 +30,9 @@ jobs:
           bun-version: 1.4.2
       - name: Test
         run: |
-          cd core && bun install > /dev/null 2>&1
-          git log --oneline -1
+          cd core && git log --oneline -1
           git apply ../harness-repo/harness/core-handoff.patch && git add -A
+          bun install > /dev/null 2>&1; grep '"version"' node_modules/@tscircuit/bus-lanes-solver/package.json; grep -c nextRequestPlannedRoute node_modules/@tscircuit/bus-lanes-solver/dist/index.d.ts || true
           bunx biome format --write lib tests/utils/autorouting/planned-route-handoff.test.tsx > /dev/null 2>&1 || true
           bunx tsc --noEmit 2>&1 | head -15; echo TSC_DONE
           tests="tests/utils/autorouting/planned-route-handoff.test.tsx"
