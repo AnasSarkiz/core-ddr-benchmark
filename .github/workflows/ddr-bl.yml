@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         circuit: [h3, a64, stmp157, a13, orangecrab, h616, glider, imx6, icepi, butterstick]
-        variant: [bl-base, bl-fix]
+        variant: [bl-base, bl-fix2, bl-fix, bl-fix8]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -40,7 +40,10 @@ jobs:
       - name: Build bus-lanes under test and place it in Core
         run: |
           cd solver
-          if [ "${{ matrix.variant }}" = bl-fix ]; then git apply ../harness-repo/harness/bl-exp/pair-fix.patch; fi
+          v=${{ matrix.variant }}
+          if [ "$v" != bl-base ]; then git apply ../harness-repo/harness/bl-exp/pair-fix.patch; fi
+          if [ "$v" = bl-fix2 ] || [ "$v" = bl-fix8 ]; then sed -i "s/^const PROTECTED_ROUTE_SEARCH_FACTOR = 4$/const PROTECTED_ROUTE_SEARCH_FACTOR = ${v#bl-fix}/" lib/bus-lanes-pipeline-solver.ts; fi
+          grep -n "^const PROTECTED_ROUTE_SEARCH_FACTOR" lib/bus-lanes-pipeline-solver.ts || true
           git status --short | head
           bun install > /dev/null 2>&1
           bun run build 2>&1 | tail -2
