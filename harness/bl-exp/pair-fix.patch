@@ -1,5 +1,5 @@
 diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
-index 9daa264..173c1c1 100644
+index 9daa264..b3033f3 100644
 --- a/lib/bus-lanes-pipeline-solver.ts
 +++ b/lib/bus-lanes-pipeline-solver.ts
 @@ -65,6 +65,8 @@ import {
@@ -11,11 +11,12 @@ index 9daa264..173c1c1 100644
  import { BaseSolver } from "@tscircuit/solver-utils"
  import {
    getCopperLayerNames,
-@@ -76,12 +78,21 @@ import {
+@@ -76,12 +78,22 @@ import {
  } from "./bus-lanes-solver"
  import type {
    Connection,
 +  Obstacle,
++  PcbPortId,
 +  PlannedRoute,
    SimpleRouteJson,
    SolverOptions,
@@ -33,7 +34,7 @@ index 9daa264..173c1c1 100644
  export interface BusLanesPipelineOptions extends SolverOptions {
    fanout?: "auto" | "none"
    /** Elapsed routing budget, checked at each cooperative solver step. Native
-@@ -139,6 +150,12 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -139,6 +151,12 @@ export class BusLanesPipelineSolver extends BaseSolver {
    private routingDeadline = Infinity
    private nativeGroupsActive = false
    private acceptedTraces?: Trace[]
@@ -46,7 +47,7 @@ index 9daa264..173c1c1 100644
    private envelopeOptimization?: Generator<void, void>
    /** Runs only after a complete accepted route exists. A budget interrupt or
     * exception restores that private snapshot, never mutable work-in-progress. */
-@@ -408,13 +425,128 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -408,13 +426,129 @@ export class BusLanesPipelineSolver extends BaseSolver {
      )
        throw Error("Final pad-to-pad signal geometry is invalid")
      this.traces = structuredClone(this.acceptedTraces)
@@ -106,7 +107,7 @@ index 9daa264..173c1c1 100644
 +    if (!plain) return
 +    const maxIterations = PROTECTED_ROUTE_SEARCH_FACTOR * plain.iterations
 +    const keepouts: Obstacle[] = []
-+    const protectedPads: string[] = []
++    const protectedPcbPortIds: PcbPortId[] = []
 +    let ownTraces = this.traces
 +    let plannedTraces = plain.traces
 +    for (;;) {
@@ -120,7 +121,7 @@ index 9daa264..173c1c1 100644
 +      )
 +      if (!sealed.length) break
 +      keepouts.push(...sealed.flatMap((pad) => pad.viaSiteKeepouts))
-+      protectedPads.push(...sealed.map((pad) => pad.port))
++      protectedPcbPortIds.push(...sealed.map((pad) => pad.pcb_port_id))
 +      const protectedPlan = yield* this.routeChild(
 +        this.getNextRequest({ ownTraces: [], keepouts }),
 +        maxIterations,
@@ -137,7 +138,7 @@ index 9daa264..173c1c1 100644
 +        ))
 +      if (!reroute) {
 +        // No route keeps these pads open: the plain routes stay.
-+        protectedPads.length = 0
++        protectedPcbPortIds.length = 0
 +        ownTraces = this.traces
 +        plannedTraces = plain.traces
 +        break
@@ -145,7 +146,8 @@ index 9daa264..173c1c1 100644
 +      ownTraces = reroute.traces
 +      plannedTraces = protectedPlan.traces
 +    }
-+    if (protectedPads.length) this.stats = { ...this.stats, protectedPads }
++    if (protectedPcbPortIds.length)
++      this.stats = { ...this.stats, protectedPcbPortIds }
 +    this.traces = ownTraces
 +    this.nextRequestPlannedRoute = {
 +      requestKey: getRoutingRequestKey(
@@ -176,7 +178,7 @@ index 9daa264..173c1c1 100644
    }
  
    private sharedPackages?: Generator<void, RepairedBusDogbones | null>
-@@ -473,6 +605,12 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -473,6 +607,12 @@ export class BusLanesPipelineSolver extends BaseSolver {
      this.routingInput = routingInput
      this.options = { smoothTuning: true, denseSearch: true, ...options }
      this.stats = { carrierStrategy: this.carrierStrategy.name }
@@ -189,7 +191,7 @@ index 9daa264..173c1c1 100644
      // Surface routing negotiates carrier layers and owned approaches before
      // matching and control repair. Its aggregate work reserve includes those
      // stages; an explicitly supplied search budget remains authoritative.
-@@ -1338,6 +1476,18 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -1338,6 +1478,18 @@ export class BusLanesPipelineSolver extends BaseSolver {
      })
    }
    _step() {
@@ -210,11 +212,12 @@ index 9daa264..173c1c1 100644
        this.nativeSingleCarrier = undefined
 diff --git a/lib/get-routing-request-key.ts b/lib/get-routing-request-key.ts
 new file mode 100644
-index 0000000..8124ee3
+index 0000000..f48cdb1
 --- /dev/null
 +++ b/lib/get-routing-request-key.ts
-@@ -0,0 +1,37 @@
-+import type { SimpleRouteJson } from "./types"
+@@ -0,0 +1,38 @@
++import type { BusLanesPipelineOptions } from "./bus-lanes-pipeline-solver"
++import type { RoutingRequestKey, SimpleRouteJson } from "./types"
 +
 +const requestCollections = new Set([
 +  "obstacles",
@@ -235,8 +238,8 @@ index 0000000..8124ee3
 + * request and the time budget are not part of the problem. */
 +export function getRoutingRequestKey(
 +  input: SimpleRouteJson,
-+  options: object,
-+): string {
++  options: BusLanesPipelineOptions,
++): RoutingRequestKey {
 +  const suppliedRoutes = (input.traces ?? [])
 +    .map((trace) => JSON.stringify(trace.route))
 +    .sort()
@@ -252,13 +255,13 @@ index 0000000..8124ee3
 +  ])
 +}
 diff --git a/tests/fixtures/pad-escapes.ts b/lib/pad-escape.ts
-similarity index 71%
+similarity index 70%
 rename from tests/fixtures/pad-escapes.ts
 rename to lib/pad-escape.ts
-index a7a5d02..2493d3b 100644
+index a7a5d02..a7cd903 100644
 --- a/tests/fixtures/pad-escapes.ts
 +++ b/lib/pad-escape.ts
-@@ -1,10 +1,10 @@
+@@ -1,12 +1,16 @@
  import { applyToPoint } from "transformation-matrix"
 -import { expandedSignalSites } from "../../lib/expanded-signal-sites"
 -import { GridVisibilitySearch } from "../../lib/grid-visibility"
@@ -270,12 +273,19 @@ index a7a5d02..2493d3b 100644
 +import { GridVisibilitySearch } from "./grid-visibility"
 +import { packageApproachRegions } from "./package-approach-regions"
 +import { getPackagePadFrame } from "./package-pad-frame"
-+import type { Connection, Obstacle, SimpleRouteJson } from "./types"
++import type {
++  Connection,
++  Obstacle,
++  PcbPortId,
++  SimpleRouteJson,
++} from "./types"
 +import { VectorScene, fixedCopper } from "./vector-scene"
  
- type PcbPortId = string
+-type PcbPortId = string
  type NativePad = Obstacle & {
-@@ -70,6 +70,41 @@ export function getPadEscape(params: {
+   circuitJsonMetadata?: { pcb_port_id?: PcbPortId }
+ }
+@@ -70,6 +74,41 @@ export function getPadEscape(params: {
    const extension = (input.minViaPadDiameter ?? 0.6) / 2 + width / 2 + clearance
    const padCenterInPackage = applyToPoint(boardToPackage, pad.center)
    const copper = fixedCopper(input)
@@ -317,7 +327,7 @@ index a7a5d02..2493d3b 100644
    for (const exitInPackage of [
      { x: field.minX - extension, y: padCenterInPackage.y },
      { x: field.maxX + extension, y: padCenterInPackage.y },
-@@ -91,6 +126,8 @@ export function getPadEscape(params: {
+@@ -91,6 +130,8 @@ export function getPadEscape(params: {
        exit,
        [],
        0,
@@ -327,18 +337,27 @@ index a7a5d02..2493d3b 100644
      while (!search.solved && !search.failed) search.step()
      if (search.solved) return "surface_exit"
 diff --git a/lib/pending-via-sites.ts b/lib/pending-via-sites.ts
-index 0b7b7c6..cace516 100644
+index 0b7b7c6..3b68441 100644
 --- a/lib/pending-via-sites.ts
 +++ b/lib/pending-via-sites.ts
-@@ -4,6 +4,7 @@ import {
+@@ -4,7 +4,15 @@ import {
    expandedSignalSites,
    MAX_SITE_SURFACE_LENGTH,
  } from "./expanded-signal-sites"
+-import type { Obstacle, Point, SimpleRouteJson, Terminal, Trace } from "./types"
 +import { getPadEscape } from "./pad-escape"
- import type { Obstacle, Point, SimpleRouteJson, Terminal, Trace } from "./types"
++import type {
++  Obstacle,
++  PcbPortId,
++  Point,
++  SimpleRouteJson,
++  Terminal,
++  Trace,
++} from "./types"
  import {
    type Copper,
-@@ -63,6 +64,8 @@ const requestCollections = new Set([
+   clearanceToCopper,
+@@ -63,6 +71,8 @@ const requestCollections = new Set([
    "connections",
    "buses",
    "differentialPairs",
@@ -347,7 +366,7 @@ index 0b7b7c6..cace516 100644
  ])
  
  /** Via sites of one pending pad beside the native pads, from the solver's own
-@@ -100,6 +103,35 @@ function pendingViaSites(
+@@ -100,6 +110,35 @@ function pendingViaSites(
    return result
  }
  
@@ -383,7 +402,7 @@ index 0b7b7c6..cace516 100644
  /** Tuning is optional copper: it may use a pending pad's via sites only while
   * that pad keeps at least one. A site counts while neither the supplied copper
   * nor `traces` blocks it. Board coordinates in mm, +X right, +Y up. */
-@@ -110,14 +142,6 @@ export function createPendingViaSiteGuard(
+@@ -110,14 +149,6 @@ export function createPendingViaSiteGuard(
    const targetLayer = getCopperLayerNames(input.layerCount).at(-1)!
    const clearance =
      input.minTraceToPadEdgeClearance ?? input.defaultObstacleMargin ?? 0.075
@@ -398,7 +417,7 @@ index 0b7b7c6..cace516 100644
    // Most banks are rejected by cheaper checks first: prepare on first use.
    let prepared:
      | { pending: PendingPad[]; rules: string; placed: Copper[] }
-@@ -160,11 +184,85 @@ export function createPendingViaSiteGuard(
+@@ -160,11 +191,95 @@ export function createPendingViaSiteGuard(
        if (!open) {
          const nearby = placed.filter((c) => near(p, c))
          open = pendingViaSites(input, rules, p).filter(
@@ -408,14 +427,20 @@ index 0b7b7c6..cace516 100644
          openSites.set(p, open)
        }
 -      return !open.length || open.some((site) => !blocks(site, bank))
-+      return !open.length || open.some((site) => !siteIsBlocked({ site, copper: bank, clearance }))
++      return (
++        !open.length ||
++        open.some((site) => !siteIsBlocked({ site, copper: bank, clearance }))
++      )
      })
    }
  }
 +
 +/** A pad a later request starts from that has lost every escape, with
 + * keepouts covering one via site the supplied copper leaves it. */
-+export type SealedPendingPad = { port: string; viaSiteKeepouts: Obstacle[] }
++export type SealedPendingPad = {
++  pcb_port_id: PcbPortId
++  viaSiteKeepouts: Obstacle[]
++}
 +
 +/** Pads of `input.pendingRoutingAccess` that `traces` seal: they block every
 + * via site the pad had and leave it no way out on its own layer. Pads on the
@@ -443,11 +468,12 @@ index 0b7b7c6..cace516 100644
 +  for (const { connections } of input.pendingRoutingAccess ?? [])
 +    for (const connection of connections)
 +      for (const [end, terminal] of connection.pointsToConnect.entries()) {
-+        const port = terminal.pcb_port_id
++        const { pcb_port_id } = terminal
 +        const pad = input.obstacles.find(
-+          (o) => (o as PortPad).circuitJsonMetadata?.pcb_port_id === port,
++          (o) =>
++            (o as PortPad).circuitJsonMetadata?.pcb_port_id === pcb_port_id,
 +        )
-+        if (!port || !pad || requestPorts.has(port)) continue
++        if (!pcb_port_id || !pad || requestPorts.has(pcb_port_id)) continue
 +        if (pad.layers.includes(targetLayer)) continue
 +        const nearbyRouted = routed.filter(
 +          (c) => clearanceToCopper(pad.center, pad.center, c) < reach,
@@ -458,7 +484,7 @@ index 0b7b7c6..cace516 100644
 +        )
 +        const openSites = pendingViaSites(input, rules, {
 +          pad,
-+          port,
++          port: pcb_port_id,
 +          owners: pad.connectedTo,
 +        }).filter(
 +          (site) => !siteIsBlocked({ site, copper: nearbySupplied, clearance }),
@@ -482,15 +508,18 @@ index 0b7b7c6..cace516 100644
 +          viaTargetLayer: targetLayer,
 +        })
 +        if (escape !== null) continue
-+        sealed.push({ port, viaSiteKeepouts: getViaSiteKeepouts(openSites[0]!) })
++        sealed.push({
++          pcb_port_id,
++          viaSiteKeepouts: getViaSiteKeepouts(openSites[0]!),
++        })
 +      }
 +  return sealed
 +}
 diff --git a/lib/types.ts b/lib/types.ts
-index b6d1144..064ecaf 100644
+index b6d1144..9f6a5f0 100644
 --- a/lib/types.ts
 +++ b/lib/types.ts
-@@ -110,6 +110,23 @@ export interface SimpleRouteJson {
+@@ -110,7 +110,29 @@ export interface SimpleRouteJson {
      traceGap?: number
      maxUncoupledLength?: number
    }>
@@ -501,19 +530,25 @@ index b6d1144..064ecaf 100644
 +   * caller hands it over unchanged; it is used only when its key is this
 +   * request's key. */
 +  plannedRoute?: PlannedRoute
-+}
+ }
 +export type PendingRoutingAccess = Pick<
 +  SimpleRouteJson,
 +  "connections" | "buses"
 +>
++/** Names one routing problem (see `getRoutingRequestKey`). Two requests with
++ * the same key have the same routes. */
++export type RoutingRequestKey = string
 +/** A route planned for a later request, with the key of the request it
-+ * routes (see `getRoutingRequestKey`). */
++ * routes. */
 +export interface PlannedRoute {
-+  requestKey: string
++  requestKey: RoutingRequestKey
 +  traces: Trace[]
- }
++}
++/** `pcb_port_id` of the Circuit JSON port a pad or terminal belongs to. */
++export type PcbPortId = string
  export interface SolverOptions {
    /** Recover narrow passages analytically after all raster layers fail. */
+   analyticFallback?: boolean
 diff --git a/tests/a13-pending-mask-access.test.ts b/tests/a13-pending-mask-access.test.ts
 index 90b6db8..3387876 100644
 --- a/tests/a13-pending-mask-access.test.ts
@@ -1032,7 +1067,7 @@ index 0000000..375504d
 \ No newline at end of file
 diff --git a/tests/repros/a13-ram-bytes-pending-pad-escape.test.ts b/tests/repros/a13-ram-bytes-pending-pad-escape.test.ts
 new file mode 100644
-index 0000000..7f52211
+index 0000000..0a3302e
 --- /dev/null
 +++ b/tests/repros/a13-ram-bytes-pending-pad-escape.test.ts
 @@ -0,0 +1,157 @@
@@ -1102,7 +1137,7 @@ index 0000000..7f52211
 +  expect(second.solved).toBe(true)
 +  // The first byte planned the second, found the two pads the pair would
 +  // seal, and rerouted itself around a plan that keeps a via site of each.
-+  expect(first.stats.protectedPads).toEqual(["pcb_port_76", "pcb_port_15"])
++  expect(first.stats.protectedPcbPortIds).toEqual(["pcb_port_76", "pcb_port_15"])
 +  expect(second.stats.reusedPlannedRoute).toBe(true)
 +
 +  const routed = second.getOutput()
