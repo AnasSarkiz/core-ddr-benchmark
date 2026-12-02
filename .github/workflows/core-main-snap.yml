@@ -1,0 +1,48 @@
+name: Core main nema8 snapshot
+
+on:
+  push:
+    branches: [ci/a13-validation]
+    paths: ['harness/core-main-snap.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: main
+          path: core
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Test
+        run: |
+          cd core && bun install > /dev/null 2>&1
+          git log --oneline -1
+          grep '"version"' node_modules/@tscircuit/checks/package.json
+          t=tests/repros/repro-nema8-tvs-sample.test.tsx
+          bun test $t 2>&1 | grep -E "\(pass\)|\(fail\)|error:|does not match" | head
+          BUN_UPDATE_SNAPSHOTS=1 bun test $t 2>&1 | grep -E "\(pass\)|\(fail\)|error:|Expected|Received|^[-+] " | head -30
+          bun test $t 2>&1 | grep -E "\(pass\)|\(fail\)|error:|does not match" | head
+          git add -A && git status --short
+          mkdir -p ../out && git diff --cached --binary > ../out/core-main-snap.result.patch
+          git diff --cached | tr '>' '>\n' | grep -E "^[-+]" | grep -iE "<text|error|data-" | cut -c1-400 | head -60
+      - name: Publish
+        run: |
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3; do
+            git fetch -q origin diag/core-phases-snaps 2>/dev/null && git checkout -q -B s FETCH_HEAD || git checkout -q --orphan s
+            git rm -rq --cached . 2>/dev/null; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +
+            git checkout -q FETCH_HEAD -- . 2>/dev/null || true
+            cp ../out/* . && git add -A && git commit -qm x && git push -q origin HEAD:diag/core-phases-snaps && break; sleep 5
+          done
