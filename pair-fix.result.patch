@@ -1,17 +1,38 @@
+diff --git a/lib/apply-drc-tolerances.ts b/lib/apply-drc-tolerances.ts
+new file mode 100644
+index 0000000..3c9118d
+--- /dev/null
++++ b/lib/apply-drc-tolerances.ts
+@@ -0,0 +1,14 @@
++import type { RoutingDrcTolerances, SimpleRouteJson } from "./types"
++
++/** `input` under the DRC tolerances of a later request. A tolerance that
++ * request leaves unset keeps the value of `input`. */
++export function applyDrcTolerances(
++  input: SimpleRouteJson,
++  drcTolerances: RoutingDrcTolerances | undefined,
++): SimpleRouteJson {
++  const laterInput = { ...input }
++  for (const [name, tolerance] of Object.entries(drcTolerances ?? {}))
++    if (tolerance !== undefined)
++      Object.assign(laterInput, { [name]: tolerance })
++  return laterInput
++}
 diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
-index 9daa264..b3033f3 100644
+index 9daa264..b7439b8 100644
 --- a/lib/bus-lanes-pipeline-solver.ts
 +++ b/lib/bus-lanes-pipeline-solver.ts
-@@ -65,6 +65,8 @@ import {
+@@ -65,6 +65,9 @@ import {
    rematchTrappedSignalDogbones,
    type RematchedSignalDogbones,
  } from "./rematch-trapped-signal-dogbones"
++import { getNextRoutingRequest } from "./get-next-routing-request"
 +import { getRoutingRequestKey } from "./get-routing-request-key"
 +import { getSealedPendingPads } from "./pending-via-sites"
  import { BaseSolver } from "@tscircuit/solver-utils"
  import {
    getCopperLayerNames,
-@@ -76,12 +78,22 @@ import {
+@@ -76,12 +79,22 @@ import {
  } from "./bus-lanes-solver"
  import type {
    Connection,
@@ -34,7 +55,7 @@ index 9daa264..b3033f3 100644
  export interface BusLanesPipelineOptions extends SolverOptions {
    fanout?: "auto" | "none"
    /** Elapsed routing budget, checked at each cooperative solver step. Native
-@@ -139,6 +151,12 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -139,6 +152,12 @@ export class BusLanesPipelineSolver extends BaseSolver {
    private routingDeadline = Infinity
    private nativeGroupsActive = false
    private acceptedTraces?: Trace[]
@@ -47,7 +68,7 @@ index 9daa264..b3033f3 100644
    private envelopeOptimization?: Generator<void, void>
    /** Runs only after a complete accepted route exists. A budget interrupt or
     * exception restores that private snapshot, never mutable work-in-progress. */
-@@ -408,13 +426,129 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -408,13 +427,113 @@ export class BusLanesPipelineSolver extends BaseSolver {
      )
        throw Error("Final pad-to-pad signal geometry is invalid")
      this.traces = structuredClone(this.acceptedTraces)
@@ -102,7 +123,10 @@ index 9daa264..b3033f3 100644
 +  private *planNextRequest(): Generator<void, void> {
 +    const [next, ...later] = this.input.pendingRoutingAccess!
 +    const plain = yield* this.routeChild(
-+      this.getNextRequest({ ownTraces: this.traces, keepouts: [] }),
++      getNextRoutingRequest(this.input, {
++        ownTraces: this.traces,
++        keepouts: [],
++      }),
 +    )
 +    if (!plain) return
 +    const maxIterations = PROTECTED_ROUTE_SEARCH_FACTOR * plain.iterations
@@ -123,7 +147,7 @@ index 9daa264..b3033f3 100644
 +      keepouts.push(...sealed.flatMap((pad) => pad.viaSiteKeepouts))
 +      protectedPcbPortIds.push(...sealed.map((pad) => pad.pcb_port_id))
 +      const protectedPlan = yield* this.routeChild(
-+        this.getNextRequest({ ownTraces: [], keepouts }),
++        getNextRoutingRequest(this.input, { ownTraces: [], keepouts }),
 +        maxIterations,
 +      )
 +      const reroute =
@@ -151,34 +175,15 @@ index 9daa264..b3033f3 100644
 +    this.traces = ownTraces
 +    this.nextRequestPlannedRoute = {
 +      requestKey: getRoutingRequestKey(
-+        this.getNextRequest({ ownTraces, keepouts: [] }),
++        getNextRoutingRequest(this.input, { ownTraces, keepouts: [] }),
 +        this.options,
 +      ),
 +      traces: plannedTraces,
 +    }
-+  }
-+
-+  /** The request after this one, on the board `ownTraces` leave, with
-+   * `keepouts` added to its pads. */
-+  private getNextRequest(params: {
-+    ownTraces: Trace[]
-+    keepouts: Obstacle[]
-+  }): SimpleRouteJson {
-+    const [next, ...later] = this.input.pendingRoutingAccess!
-+    return {
-+      ...this.input,
-+      connections: next!.connections,
-+      buses: next!.buses,
-+      differentialPairs: undefined,
-+      obstacles: [...this.input.obstacles, ...params.keepouts],
-+      traces: [...(this.input.traces ?? []), ...params.ownTraces],
-+      pendingRoutingAccess: later,
-+      plannedRoute: undefined,
-+    }
    }
  
    private sharedPackages?: Generator<void, RepairedBusDogbones | null>
-@@ -473,6 +607,12 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -473,6 +592,12 @@ export class BusLanesPipelineSolver extends BaseSolver {
      this.routingInput = routingInput
      this.options = { smoothTuning: true, denseSearch: true, ...options }
      this.stats = { carrierStrategy: this.carrierStrategy.name }
@@ -191,7 +196,7 @@ index 9daa264..b3033f3 100644
      // Surface routing negotiates carrier layers and owned approaches before
      // matching and control repair. Its aggregate work reserve includes those
      // stages; an explicitly supplied search budget remains authoritative.
-@@ -1338,6 +1478,18 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -1338,6 +1463,18 @@ export class BusLanesPipelineSolver extends BaseSolver {
      })
    }
    _step() {
@@ -210,12 +215,41 @@ index 9daa264..b3033f3 100644
      if (performance.now() >= this.routingDeadline) {
        this.nativeSingleCarrier?.return(null)
        this.nativeSingleCarrier = undefined
+diff --git a/lib/get-next-routing-request.ts b/lib/get-next-routing-request.ts
+new file mode 100644
+index 0000000..57da456
+--- /dev/null
++++ b/lib/get-next-routing-request.ts
+@@ -0,0 +1,23 @@
++import { applyDrcTolerances } from "./apply-drc-tolerances"
++import type { Obstacle, SimpleRouteJson, Trace } from "./types"
++
++/** The request after `input`: its first pending request under that request's
++ * DRC tolerances, on the board `ownTraces` leave, with `keepouts` added to its
++ * obstacles. */
++export function getNextRoutingRequest(
++  input: SimpleRouteJson,
++  params: { ownTraces: Trace[]; keepouts: Obstacle[] },
++): SimpleRouteJson {
++  const [next, ...later] = input.pendingRoutingAccess ?? []
++  if (!next) throw Error("The request lists no later routing request")
++  return {
++    ...applyDrcTolerances(input, next.drcTolerances),
++    connections: next.connections,
++    buses: next.buses,
++    differentialPairs: undefined,
++    obstacles: [...input.obstacles, ...params.keepouts],
++    traces: [...(input.traces ?? []), ...params.ownTraces],
++    pendingRoutingAccess: later,
++    plannedRoute: undefined,
++  }
++}
 diff --git a/lib/get-routing-request-key.ts b/lib/get-routing-request-key.ts
 new file mode 100644
-index 0000000..f48cdb1
+index 0000000..3fd334e
 --- /dev/null
 +++ b/lib/get-routing-request-key.ts
-@@ -0,0 +1,38 @@
+@@ -0,0 +1,44 @@
 +import type { BusLanesPipelineOptions } from "./bus-lanes-pipeline-solver"
 +import type { RoutingRequestKey, SimpleRouteJson } from "./types"
 +
@@ -234,8 +268,9 @@ index 0000000..f48cdb1
 + * Two requests with the same key have the same routes.
 + *
 + * Supplied traces count by geometry alone, so labels a caller adds to them
-+ * (ids, `isFixed`) do not change the key. A route already planned for the
-+ * request and the time budget are not part of the problem. */
++ * (ids, `isFixed`) do not change the key. Rules count by name and value, in
++ * whatever order the caller set them. A route already planned for the request
++ * and the time budget are not part of the problem. */
 +export function getRoutingRequestKey(
 +  input: SimpleRouteJson,
 +  options: BusLanesPipelineOptions,
@@ -243,8 +278,13 @@ index 0000000..f48cdb1
 +  const suppliedRoutes = (input.traces ?? [])
 +    .map((trace) => JSON.stringify(trace.route))
 +    .sort()
++  const rules = Object.entries(input)
++    .filter(
++      ([name, rule]) => rule !== undefined && !requestCollections.has(name),
++    )
++    .sort(([nameA], [nameB]) => (nameA < nameB ? -1 : 1))
 +  return JSON.stringify([
-+    Object.entries(input).filter(([name]) => !requestCollections.has(name)),
++    rules,
 +    input.obstacles,
 +    suppliedRoutes,
 +    input.connections,
@@ -255,13 +295,13 @@ index 0000000..f48cdb1
 +  ])
 +}
 diff --git a/tests/fixtures/pad-escapes.ts b/lib/pad-escape.ts
-similarity index 70%
+similarity index 69%
 rename from tests/fixtures/pad-escapes.ts
 rename to lib/pad-escape.ts
-index a7a5d02..6571e34 100644
+index a7a5d02..b186a3c 100644
 --- a/tests/fixtures/pad-escapes.ts
 +++ b/lib/pad-escape.ts
-@@ -1,12 +1,11 @@
+@@ -1,12 +1,17 @@
  import { applyToPoint } from "transformation-matrix"
 -import { expandedSignalSites } from "../../lib/expanded-signal-sites"
 -import { GridVisibilitySearch } from "../../lib/grid-visibility"
@@ -273,14 +313,29 @@ index a7a5d02..6571e34 100644
 +import { GridVisibilitySearch } from "./grid-visibility"
 +import { packageApproachRegions } from "./package-approach-regions"
 +import { getPackagePadFrame } from "./package-pad-frame"
-+import type { Connection, Obstacle, PcbPortId, SimpleRouteJson } from "./types"
++import type {
++  Connection,
++  Obstacle,
++  PcbPortId,
++  SimpleRouteJson,
++  Terminal,
++} from "./types"
 +import { VectorScene, fixedCopper } from "./vector-scene"
  
 -type PcbPortId = string
  type NativePad = Obstacle & {
    circuitJsonMetadata?: { pcb_port_id?: PcbPortId }
  }
-@@ -70,6 +69,41 @@ export function getPadEscape(params: {
+@@ -24,7 +29,7 @@ export function getPadEscape(params: {
+   input: SimpleRouteJson
+   connection: Connection
+   end: number
+-  viaTargetLayer: string
++  viaTargetLayer: Terminal["layer"]
+ }): PadEscape {
+   const { input, connection, end, viaTargetLayer } = params
+   const start = connection.pointsToConnect[end]
+@@ -70,6 +75,41 @@ export function getPadEscape(params: {
    const extension = (input.minViaPadDiameter ?? 0.6) / 2 + width / 2 + clearance
    const padCenterInPackage = applyToPoint(boardToPackage, pad.center)
    const copper = fixedCopper(input)
@@ -322,7 +377,7 @@ index a7a5d02..6571e34 100644
    for (const exitInPackage of [
      { x: field.minX - extension, y: padCenterInPackage.y },
      { x: field.maxX + extension, y: padCenterInPackage.y },
-@@ -91,6 +125,8 @@ export function getPadEscape(params: {
+@@ -91,6 +131,8 @@ export function getPadEscape(params: {
        exit,
        [],
        0,
@@ -332,10 +387,14 @@ index a7a5d02..6571e34 100644
      while (!search.solved && !search.failed) search.step()
      if (search.solved) return "surface_exit"
 diff --git a/lib/pending-via-sites.ts b/lib/pending-via-sites.ts
-index 0b7b7c6..3b68441 100644
+index 0b7b7c6..6fdc46c 100644
 --- a/lib/pending-via-sites.ts
 +++ b/lib/pending-via-sites.ts
-@@ -4,7 +4,15 @@ import {
+@@ -1,10 +1,19 @@
+ import { getCopperLayerNames } from "@tscircuit/fanout-solver"
++import { applyDrcTolerances } from "./apply-drc-tolerances"
+ import { getConnectedPadGroups } from "./connected-pad-groups"
+ import {
    expandedSignalSites,
    MAX_SITE_SURFACE_LENGTH,
  } from "./expanded-signal-sites"
@@ -352,7 +411,7 @@ index 0b7b7c6..3b68441 100644
  import {
    type Copper,
    clearanceToCopper,
-@@ -63,6 +71,8 @@ const requestCollections = new Set([
+@@ -63,6 +72,8 @@ const requestCollections = new Set([
    "connections",
    "buses",
    "differentialPairs",
@@ -361,7 +420,7 @@ index 0b7b7c6..3b68441 100644
  ])
  
  /** Via sites of one pending pad beside the native pads, from the solver's own
-@@ -100,6 +110,35 @@ function pendingViaSites(
+@@ -100,6 +111,35 @@ function pendingViaSites(
    return result
  }
  
@@ -397,7 +456,7 @@ index 0b7b7c6..3b68441 100644
  /** Tuning is optional copper: it may use a pending pad's via sites only while
   * that pad keeps at least one. A site counts while neither the supplied copper
   * nor `traces` blocks it. Board coordinates in mm, +X right, +Y up. */
-@@ -110,14 +149,6 @@ export function createPendingViaSiteGuard(
+@@ -110,14 +150,6 @@ export function createPendingViaSiteGuard(
    const targetLayer = getCopperLayerNames(input.layerCount).at(-1)!
    const clearance =
      input.minTraceToPadEdgeClearance ?? input.defaultObstacleMargin ?? 0.075
@@ -412,7 +471,7 @@ index 0b7b7c6..3b68441 100644
    // Most banks are rejected by cheaper checks first: prepare on first use.
    let prepared:
      | { pending: PendingPad[]; rules: string; placed: Copper[] }
-@@ -160,11 +191,95 @@ export function createPendingViaSiteGuard(
+@@ -160,11 +192,104 @@ export function createPendingViaSiteGuard(
        if (!open) {
          const nearby = placed.filter((c) => near(p, c))
          open = pendingViaSites(input, rules, p).filter(
@@ -445,13 +504,6 @@ index 0b7b7c6..3b68441 100644
 +  traces: Trace[],
 +): SealedPendingPad[] {
 +  const targetLayer = getCopperLayerNames(input.layerCount).at(-1)!
-+  const clearance =
-+    input.minTraceToPadEdgeClearance ?? input.defaultObstacleMargin ?? 0.075
-+  const reach =
-+    MAX_SITE_SURFACE_LENGTH + (input.minViaPadDiameter ?? 0.3) / 2 + clearance
-+  const rules = JSON.stringify(
-+    Object.entries(input).filter(([name]) => !requestCollections.has(name)),
-+  )
 +  const supplied = fixedCopper({ ...input, obstacles: [] })
 +  const routed = traces.flatMap(routeCopper)
 +  const requestPorts = new Set(
@@ -460,8 +512,23 @@ index 0b7b7c6..3b68441 100644
 +    ),
 +  )
 +  const sealed: SealedPendingPad[] = []
-+  for (const { connections } of input.pendingRoutingAccess ?? [])
-+    for (const connection of connections)
++  for (const pending of input.pendingRoutingAccess ?? []) {
++    // A later request reaches its pads under its own tolerances.
++    const pendingInput = applyDrcTolerances(input, pending.drcTolerances)
++    const clearance =
++      pendingInput.minTraceToPadEdgeClearance ??
++      pendingInput.defaultObstacleMargin ??
++      0.075
++    const reach =
++      MAX_SITE_SURFACE_LENGTH +
++      (pendingInput.minViaPadDiameter ?? 0.3) / 2 +
++      clearance
++    const rules = JSON.stringify(
++      Object.entries(pendingInput).filter(
++        ([name]) => !requestCollections.has(name),
++      ),
++    )
++    for (const connection of pending.connections)
 +      for (const [end, terminal] of connection.pointsToConnect.entries()) {
 +        const { pcb_port_id } = terminal
 +        const pad = input.obstacles.find(
@@ -477,7 +544,7 @@ index 0b7b7c6..3b68441 100644
 +        const nearbySupplied = supplied.filter(
 +          (c) => clearanceToCopper(pad.center, pad.center, c) < reach,
 +        )
-+        const openSites = pendingViaSites(input, rules, {
++        const openSites = pendingViaSites(pendingInput, rules, {
 +          pad,
 +          port: pcb_port_id,
 +          owners: pad.connectedTo,
@@ -494,7 +561,7 @@ index 0b7b7c6..3b68441 100644
 +        // Its via sites are gone: sealed unless its own layer has a way out.
 +        const escape = getPadEscape({
 +          input: {
-+            ...input,
++            ...pendingInput,
 +            connections: [connection],
 +            traces: [...(input.traces ?? []), ...traces],
 +          },
@@ -508,10 +575,11 @@ index 0b7b7c6..3b68441 100644
 +          viaSiteKeepouts: getViaSiteKeepouts(openSites[0]!),
 +        })
 +      }
++  }
 +  return sealed
 +}
 diff --git a/lib/types.ts b/lib/types.ts
-index b6d1144..e9465af 100644
+index b6d1144..e2291fd 100644
 --- a/lib/types.ts
 +++ b/lib/types.ts
 @@ -17,6 +17,7 @@ export interface Connection {
@@ -522,12 +590,13 @@ index b6d1144..e9465af 100644
  export interface BusLengthMatchingPath {
    connectionName: ConnectionName
    pcbPortIds: [string, string]
-@@ -110,6 +111,26 @@ export interface SimpleRouteJson {
+@@ -110,6 +111,41 @@ export interface SimpleRouteJson {
      traceGap?: number
      maxUncoupledLength?: number
    }>
-+  /** Connections and buses later routing requests on this board will route,
-+   * in their order. Obstacles and fixed copper come from this request. */
++  /** Connections, buses and DRC tolerances of the later routing requests on
++   * this board, in their order. Obstacles and fixed copper come from this
++   * request. */
 +  pendingRoutingAccess?: PendingRoutingAccess[]
 +  /** The route the previous request on this board planned for this one. The
 +   * caller hands it over unchanged; it is used only when its key is this
@@ -537,6 +606,20 @@ index b6d1144..e9465af 100644
 +export type PendingRoutingAccess = Pick<
 +  SimpleRouteJson,
 +  "connections" | "buses"
++> & {
++  /** Tolerances of that request which differ from this request's. */
++  drcTolerances?: RoutingDrcTolerances
++}
++export type RoutingDrcTolerances = Partial<
++  Pick<
++    SimpleRouteJson,
++    | "minTraceWidth"
++    | "minViaPadDiameter"
++    | "minViaHoleDiameter"
++    | "minViaHoleEdgeToViaHoleEdgeClearance"
++    | "minTraceToPadEdgeClearance"
++    | "minBoardEdgeClearance"
++  >
 +>
 +/** Names one routing problem (see `getRoutingRequestKey`). Two requests with
 + * the same key have the same routes. */
@@ -941,12 +1024,99 @@ p8ZHdA<lyTs^{SoxZmz7zZQV?hWS;I$JiY$szW}_EgT5CC0{}8n<h}p^
 literal 0
 HcmV?d00001
 
+diff --git a/tests/get-next-routing-request.test.ts b/tests/get-next-routing-request.test.ts
+new file mode 100644
+index 0000000..fa200df
+--- /dev/null
++++ b/tests/get-next-routing-request.test.ts
+@@ -0,0 +1,81 @@
++import { expect, test } from "bun:test"
++import { getNextRoutingRequest } from "../lib/get-next-routing-request"
++import { getRoutingRequestKey } from "../lib/get-routing-request-key"
++import type {
++  Connection,
++  PendingRoutingAccess,
++  SimpleRouteJson,
++  Trace,
++} from "../lib/types"
++
++const connection = (name: string, y: number): Connection => ({
++  name,
++  pointsToConnect: [
++    { x: 0, y, layer: "top" },
++    { x: 5, y, layer: "top" },
++  ],
++})
++
++const ownTraces: Trace[] = [
++  {
++    type: "pcb_trace",
++    pcb_trace_id: "current",
++    connection_name: "current",
++    route: [
++      { route_type: "wire", x: 0, y: 0, layer: "top", width: 0.1 },
++      { route_type: "wire", x: 5, y: 0, layer: "top", width: 0.1 },
++    ],
++  },
++]
++
++// Board coordinates in mm. The next request routes wider traces with more
++// pad clearance; the one after it sets no tolerance of its own.
++const nextAccess: PendingRoutingAccess = {
++  connections: [connection("next", 1)],
++  drcTolerances: {
++    minTraceWidth: 0.2,
++    minTraceToPadEdgeClearance: 0.15,
++    minViaPadDiameter: undefined,
++  },
++}
++const lastAccess: PendingRoutingAccess = {
++  connections: [connection("last", 2)],
++}
++const request: SimpleRouteJson = {
++  layerCount: 2,
++  minTraceWidth: 0.1,
++  minTraceToPadEdgeClearance: 0.1,
++  minViaPadDiameter: 0.3,
++  bounds: { minX: -1, maxX: 6, minY: -1, maxY: 3 },
++  obstacles: [],
++  connections: [connection("current", 0)],
++  pendingRoutingAccess: [nextAccess, lastAccess],
++}
++
++test("the next routing request is planned under its own DRC tolerances", (): void => {
++  const planned = getNextRoutingRequest(request, { ownTraces, keepouts: [] })
++
++  expect(planned.connections).toEqual(nextAccess.connections)
++  expect(planned.traces).toEqual(ownTraces)
++  expect(planned.pendingRoutingAccess).toEqual([lastAccess])
++  expect(planned.minTraceWidth).toBe(0.2)
++  expect(planned.minTraceToPadEdgeClearance).toBe(0.15)
++  // A tolerance the next request leaves unset keeps this request's value.
++  expect(planned.minViaPadDiameter).toBe(0.3)
++
++  // The caller sends the next request with those tolerances applied, so a
++  // route planned for it carries that request's key.
++  const sent: SimpleRouteJson = {
++    ...request,
++    minTraceWidth: 0.2,
++    minTraceToPadEdgeClearance: 0.15,
++    connections: nextAccess.connections,
++    traces: ownTraces,
++    pendingRoutingAccess: [lastAccess],
++  }
++  const plannedKey = getRoutingRequestKey(planned, {})
++  expect(getRoutingRequestKey(sent, {})).toBe(plannedKey)
++  expect(getRoutingRequestKey({ ...sent, minTraceWidth: 0.1 }, {})).not.toBe(
++    plannedKey,
++  )
++})
 diff --git a/tests/get-routing-request-key.test.ts b/tests/get-routing-request-key.test.ts
 new file mode 100644
-index 0000000..5a680ec
+index 0000000..8f63c75
 --- /dev/null
 +++ b/tests/get-routing-request-key.test.ts
-@@ -0,0 +1,66 @@
+@@ -0,0 +1,76 @@
 +import { expect, test } from "bun:test"
 +import { getRoutingRequestKey } from "../lib/get-routing-request-key"
 +import type { SimpleRouteJson, Trace } from "../lib/types"
@@ -997,6 +1167,16 @@ index 0000000..5a680ec
 +        plannedRoute: { requestKey: key, traces: [wire("next", 2)] },
 +      },
 +      { ...options, maxRoutingTimeMs: 5_000 },
++    ),
++  ).toBe(key)
++
++  // The same rules in another order, or a rule left unset, are the same
++  // problem.
++  const { layerCount, ...otherRules } = request
++  expect(
++    getRoutingRequestKey(
++      { ...otherRules, layerCount, allowedLayers: undefined },
++      options,
 +    ),
 +  ).toBe(key)
 +
