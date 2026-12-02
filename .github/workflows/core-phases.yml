@@ -33,7 +33,7 @@ jobs:
           cd core && git log --oneline -1
           git apply ../harness-repo/harness/core-handoff.patch && git add -A
           bun install > /dev/null 2>&1; grep '"version"' node_modules/@tscircuit/bus-lanes-solver/package.json; grep -c nextRequestPlannedRoute node_modules/@tscircuit/bus-lanes-solver/dist/index.d.ts || true
-          bunx biome check --write --linter-enabled=false lib/components/primitive-components/Group/Group.ts lib/utils/autorouting tests/utils/autorouting/planned-route-handoff.test.tsx > /dev/null 2>&1 || true
+          bunx biome format --write lib tests/utils/autorouting/planned-route-handoff.test.tsx > /dev/null 2>&1 || true
           bunx tsc --noEmit 2>&1 | head -15; echo TSC_DONE
           tests="tests/utils/autorouting/planned-route-handoff.test.tsx"
           BUN_UPDATE_SNAPSHOTS=1 bun test $tests 2>&1 | grep -E "\(pass\)|\(fail\)|error:|Expected|Received|^[-+] " | head -30
