@@ -60,10 +60,10 @@ index 448827e..fe0fab8 100644
  
  export type AutorouterErrorEvent = {
 diff --git a/lib/utils/autorouting/SimpleRouteJson.ts b/lib/utils/autorouting/SimpleRouteJson.ts
-index b6f7bd8..26e1270 100644
+index b6f7bd8..fe72542 100644
 --- a/lib/utils/autorouting/SimpleRouteJson.ts
 +++ b/lib/utils/autorouting/SimpleRouteJson.ts
-@@ -224,6 +224,16 @@ export type SimpleRouteJson = Omit<
+@@ -224,6 +224,19 @@ export type SimpleRouteJson = Omit<
        drcTolerances?: RoutingPhaseDrcTolerances
      }
    >
@@ -71,11 +71,14 @@ index b6f7bd8..26e1270 100644
 +  plannedRoute?: PlannedRoute
 +}
 +
-+/** A route a router planned for the request after its own. `requestKey` is
-+ * that router's own name for the request the route is for, so only the same
-+ * router can tell whether the next request is the one it planned. */
++/** A router's own name for one routing request. Core never reads it. */
++export type RoutingRequestKey = string
++
++/** A route a router planned for the request after its own. `requestKey` names
++ * the request the route is for, so only the same router can tell whether the
++ * next request is the one it planned. */
 +export interface PlannedRoute {
-+  requestKey: string
++  requestKey: RoutingRequestKey
 +  traces: SimplifiedPcbTrace[]
  }
  
