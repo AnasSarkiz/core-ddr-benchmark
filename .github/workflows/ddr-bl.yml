@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         circuit: [h3, a64, stmp157, a13, orangecrab, h616, glider, imx6, icepi, butterstick]
-        variant: [bl-base, bl-fix2, bl-fix, bl-fix8]
+        variant: [bl-base, bl-fix]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -30,6 +30,10 @@ jobs:
       - name: Core main
         run: |
           cd core && git log --oneline -1 && grep bus-lanes-solver package.json
+          git apply ../harness-repo/harness/core-handoff.patch
+          # Until bus-lanes releases the plan, the adapter line that forwards it lives here.
+          sed -i 's/this.emit({ type: "complete", traces: this.solver.traces })/this.emit({ type: "complete", traces: this.solver.traces, nextRequestPlannedRoute: (this.solver as any).nextRequestPlannedRoute })/' lib/utils/autorouting/BusLanesAutorouter.ts
+          grep -c "nextRequestPlannedRoute" lib/utils/autorouting/BusLanesAutorouter.ts lib/components/primitive-components/Group/Group.ts
           bun install --ignore-scripts > /dev/null
       - uses: actions/checkout@v4
         with:

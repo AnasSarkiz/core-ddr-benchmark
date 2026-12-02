@@ -1,0 +1,196 @@
+diff --git a/lib/components/primitive-components/Group/Group.ts b/lib/components/primitive-components/Group/Group.ts
+index c6edbc9..8b7c263 100644
+--- a/lib/components/primitive-components/Group/Group.ts
++++ b/lib/components/primitive-components/Group/Group.ts
+@@ -44,6 +44,7 @@ import type { AutorouterOptions } from "lib/utils/autorouting/CapacityMeshAutoro
+ import { FanoutAutorouter } from "lib/utils/autorouting/FanoutAutorouter"
+ import type { GenericLocalAutorouter } from "lib/utils/autorouting/GenericLocalAutorouter"
+ import type {
++  PlannedRoute,
+   SimpleRouteBounds,
+   SimpleRouteJson,
+   SimplifiedPcbTrace,
+@@ -1426,6 +1427,7 @@ export class Group<Props extends z.ZodType<any, any, any> = typeof groupProps>
+     )
+     const fixedTraceIds = new Set(manualPcbTraceIds)
+     let previousStageOutputSimpleRouteJson: SimpleRouteJson | undefined
++    let nextRequestPlannedRoute: PlannedRoute | undefined
+     const skippedRemainingPhases = new Set<RoutingPhasePlan>()
+ 
+     for (const [
+@@ -1581,7 +1583,9 @@ export class Group<Props extends z.ZodType<any, any, any> = typeof groupProps>
+         pendingRoutingAccess: pendingRoutingAccess.length
+           ? pendingRoutingAccess
+           : undefined,
++        plannedRoute: nextRequestPlannedRoute,
+       }
++      nextRequestPlannedRoute = undefined
+ 
+       const getPrecomputedRoutingResult = usesPreviousStageOutput
+         ? undefined
+@@ -1797,6 +1801,7 @@ export class Group<Props extends z.ZodType<any, any, any> = typeof groupProps>
+             (resolve, reject) => {
+               activeAutorouter.on("complete", (event) => {
+                 debug(`[${this.getString()}] local autorouting complete`)
++                nextRequestPlannedRoute = event.nextRequestPlannedRoute
+                 resolve(event.traces)
+               })
+ 
+diff --git a/lib/utils/autorouting/GenericLocalAutorouter.ts b/lib/utils/autorouting/GenericLocalAutorouter.ts
+index 448827e..fe0fab8 100644
+--- a/lib/utils/autorouting/GenericLocalAutorouter.ts
++++ b/lib/utils/autorouting/GenericLocalAutorouter.ts
+@@ -1,10 +1,17 @@
+ import type { GraphicsObject } from "graphics-debug"
+ import type { AutorouterComputeCostSummary } from "lib/events"
+-import type { SimpleRouteJson, SimplifiedPcbTrace } from "./SimpleRouteJson"
++import type {
++  PlannedRoute,
++  SimpleRouteJson,
++  SimplifiedPcbTrace,
++} from "./SimpleRouteJson"
+ 
+ export type AutorouterCompleteEvent = {
+   type: "complete"
+   traces: SimplifiedPcbTrace[]
++  /** A route this router planned for the next routing request. Core hands it
++   * to that request as `plannedRoute`. */
++  nextRequestPlannedRoute?: PlannedRoute
+ }
+ 
+ export type AutorouterErrorEvent = {
+diff --git a/lib/utils/autorouting/SimpleRouteJson.ts b/lib/utils/autorouting/SimpleRouteJson.ts
+index b6f7bd8..26e1270 100644
+--- a/lib/utils/autorouting/SimpleRouteJson.ts
++++ b/lib/utils/autorouting/SimpleRouteJson.ts
+@@ -224,6 +224,16 @@ export type SimpleRouteJson = Omit<
+       drcTolerances?: RoutingPhaseDrcTolerances
+     }
+   >
++  /** The route the previous routing request's router planned for this one. */
++  plannedRoute?: PlannedRoute
++}
++
++/** A route a router planned for the request after its own. `requestKey` is
++ * that router's own name for the request the route is for, so only the same
++ * router can tell whether the next request is the one it planned. */
++export interface PlannedRoute {
++  requestKey: string
++  traces: SimplifiedPcbTrace[]
+ }
+ 
+ // declare module "autorouting-dataset" {
+diff --git a/tests/utils/autorouting/planned-route-handoff.test.tsx b/tests/utils/autorouting/planned-route-handoff.test.tsx
+new file mode 100644
+index 0000000..ad18d37
+--- /dev/null
++++ b/tests/utils/autorouting/planned-route-handoff.test.tsx
+@@ -0,0 +1,108 @@
++import { expect, test } from "bun:test"
++import type {
++  AutorouterCompleteEvent,
++  AutorouterErrorEvent,
++  AutorouterProgressEvent,
++  GenericLocalAutorouter,
++} from "lib/utils/autorouting/GenericLocalAutorouter"
++import type {
++  SimpleRouteConnection,
++  SimpleRouteJson,
++  SimplifiedPcbTrace,
++} from "lib/utils/autorouting/SimpleRouteJson"
++import { getTestFixture } from "tests/fixtures/get-test-fixture"
++
++function getStraightTraces(
++  connections: SimpleRouteConnection[],
++): SimplifiedPcbTrace[] {
++  return connections.map((connection) => ({
++    type: "pcb_trace" as const,
++    pcb_trace_id: `${connection.name}_routed`,
++    connection_name: connection.name,
++    route: connection.pointsToConnect.map((point) => ({
++      route_type: "wire" as const,
++      x: point.x,
++      y: point.y,
++      layer: point.layer,
++      width: 0.2,
++    })),
++  }))
++}
++
++/** A router that routes straight wires and, like a router that looks ahead,
++ * also plans the next request and returns that plan when it completes. */
++class PlanningAutorouter implements GenericLocalAutorouter {
++  isRouting = false
++  private emitComplete?: (event: AutorouterCompleteEvent) => void
++  constructor(public input: SimpleRouteJson) {}
++  start(): void {
++    const [nextRequest] = this.input.pendingRoutingAccess ?? []
++    setTimeout(() => {
++      this.emitComplete?.({
++        type: "complete",
++        traces: getStraightTraces(this.input.connections),
++        nextRequestPlannedRoute: nextRequest && {
++          requestKey: `planned by ${this.input.connections[0]!.name}`,
++          traces: getStraightTraces(nextRequest.connections),
++        },
++      })
++    }, 0)
++  }
++  stop(): void {}
++  on(
++    event: "complete" | "error" | "progress",
++    callback:
++      | ((event: AutorouterCompleteEvent) => void)
++      | ((event: AutorouterErrorEvent) => void)
++      | ((event: AutorouterProgressEvent) => void),
++  ): void {
++    if (event === "complete")
++      this.emitComplete = callback as (event: AutorouterCompleteEvent) => void
++  }
++  solveSync(): SimplifiedPcbTrace[] {
++    throw new Error("PlanningAutorouter only routes asynchronously")
++  }
++}
++
++test("a router's plan for the next phase is handed to that phase's request", async () => {
++  const { circuit } = getTestFixture()
++  const requests: SimpleRouteJson[] = []
++  circuit.add(
++    <board
++      width={20}
++      height={12}
++      autorouter={{
++        algorithmFn: async (simpleRouteJson: SimpleRouteJson) => {
++          requests.push(structuredClone(simpleRouteJson))
++          return new PlanningAutorouter(simpleRouteJson)
++        },
++      }}
++    >
++      <resistor name="L0" resistance="1k" footprint="0402" pcbX={-6} pcbY={3} />
++      <resistor name="R0" resistance="1k" footprint="0402" pcbX={6} pcbY={3} />
++      <resistor
++        name="L1"
++        resistance="1k"
++        footprint="0402"
++        pcbX={-6}
++        pcbY={-3}
++      />
++      <resistor name="R1" resistance="1k" footprint="0402" pcbX={6} pcbY={-3} />
++      <trace from="L0.1" to="R0.1" routingPhaseIndex={0} />
++      <trace from="L1.1" to="R1.1" routingPhaseIndex={1} />
++      <autoroutingphase phaseIndex={0} />
++      <autoroutingphase phaseIndex={1} />
++    </board>,
++  )
++  await circuit.renderUntilSettled()
++
++  expect(circuit.db.pcb_autorouting_error.list()).toEqual([])
++  const [first, second] = requests
++  // Nothing planned the first request; the first router planned the second.
++  expect(first!.plannedRoute).toBeUndefined()
++  expect(second!.plannedRoute).toEqual({
++    requestKey: `planned by ${first!.connections[0]!.name}`,
++    traces: getStraightTraces(second!.connections),
++  })
++  await expect(circuit).toMatchPcbSnapshot(import.meta.path)
++})
