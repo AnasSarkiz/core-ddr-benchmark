@@ -511,10 +511,18 @@ index 0b7b7c6..3b68441 100644
 +  return sealed
 +}
 diff --git a/lib/types.ts b/lib/types.ts
-index b6d1144..9f6a5f0 100644
+index b6d1144..e9465af 100644
 --- a/lib/types.ts
 +++ b/lib/types.ts
-@@ -110,7 +110,29 @@ export interface SimpleRouteJson {
+@@ -17,6 +17,7 @@ export interface Connection {
+   width?: number
+ }
+ export type ConnectionName = Connection["name"]
++export type PcbPortId = NonNullable<Terminal["pcb_port_id"]>
+ export interface BusLengthMatchingPath {
+   connectionName: ConnectionName
+   pcbPortIds: [string, string]
+@@ -110,6 +111,26 @@ export interface SimpleRouteJson {
      traceGap?: number
      maxUncoupledLength?: number
    }>
@@ -525,7 +533,7 @@ index b6d1144..9f6a5f0 100644
 +   * caller hands it over unchanged; it is used only when its key is this
 +   * request's key. */
 +  plannedRoute?: PlannedRoute
- }
++}
 +export type PendingRoutingAccess = Pick<
 +  SimpleRouteJson,
 +  "connections" | "buses"
@@ -538,12 +546,9 @@ index b6d1144..9f6a5f0 100644
 +export interface PlannedRoute {
 +  requestKey: RoutingRequestKey
 +  traces: Trace[]
-+}
-+/** `pcb_port_id` of the Circuit JSON port a pad or terminal belongs to. */
-+export type PcbPortId = string
+ }
  export interface SolverOptions {
    /** Recover narrow passages analytically after all raster layers fail. */
-   analyticFallback?: boolean
 diff --git a/tests/a13-pending-mask-access.test.ts b/tests/a13-pending-mask-access.test.ts
 index 90b6db8..3387876 100644
 --- a/tests/a13-pending-mask-access.test.ts
@@ -1061,10 +1066,10 @@ index 0000000..375504d
 \ No newline at end of file
 diff --git a/tests/repros/a13-ram-bytes-pending-pad-escape.test.ts b/tests/repros/a13-ram-bytes-pending-pad-escape.test.ts
 new file mode 100644
-index 0000000..d8859a3
+index 0000000..bc4bdc7
 --- /dev/null
 +++ b/tests/repros/a13-ram-bytes-pending-pad-escape.test.ts
-@@ -0,0 +1,160 @@
+@@ -0,0 +1,157 @@
 +import "bun-match-svg"
 +import { expect, test } from "bun:test"
 +import { readFileSync } from "node:fs"
@@ -1084,9 +1089,6 @@ index 0000000..d8859a3
 +import { nativeValidationSrj } from "../fixtures/expect-completed-routing"
 +import { getPadEscape } from "../../lib/pad-escape"
 +
-+/** What a later Core routing phase still routes on this board. */
-+type LaterPhase = Pick<SimpleRouteJson, "connections" | "buses">
-+type PhaseRequest = SimpleRouteJson & { pendingRoutingAccess: LaterPhase[] }
 +type SealedPad = { connection: Connection; terminal: Terminal }
 +
 +// Olimex A13 DDR3, Core's `routing` attempt: the request Core hands to the
@@ -1103,20 +1105,20 @@ index 0000000..d8859a3
 +  gunzipSync(
 +    readFileSync(fixtureUrl("ram-byte0-request.srj.json.gz")),
 +  ).toString(),
-+) as PhaseRequest
++) as SimpleRouteJson
 +const fixedConnections = JSON.parse(
 +  readFileSync(fixtureUrl("fixed-connections.json"), "utf8"),
 +) as Connection[]
 +
 +test("A13 RAM bytes leave every pad of the remaining phase an escape", async (): Promise<void> => {
-+  const [ramByte1Phase, remainingPhase] = ramByte0Request.pendingRoutingAccess
++  const [ramByte1Phase, remainingPhase] = ramByte0Request.pendingRoutingAccess!
 +  // Core hands each phase request to the solver without options.
 +  const first = new BusLanesPipelineSolver(ramByte0Request)
 +  first.solve()
 +  expect(first.error).toBeNull()
 +  expect(first.solved).toBe(true)
 +
-+  const ramByte1Request: PhaseRequest = {
++  const ramByte1Request: SimpleRouteJson = {
 +    ...ramByte0Request,
 +    connections: ramByte1Phase!.connections,
 +    buses: ramByte1Phase!.buses,
