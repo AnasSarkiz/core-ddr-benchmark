@@ -1,5 +1,5 @@
 diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
-index 9daa264..a9048c4 100644
+index 9daa264..27a0b72 100644
 --- a/lib/bus-lanes-pipeline-solver.ts
 +++ b/lib/bus-lanes-pipeline-solver.ts
 @@ -65,6 +65,8 @@ import {
@@ -11,7 +11,7 @@ index 9daa264..a9048c4 100644
  import { BaseSolver } from "@tscircuit/solver-utils"
  import {
    getCopperLayerNames,
-@@ -76,6 +78,7 @@ import {
+@@ -76,12 +78,20 @@ import {
  } from "./bus-lanes-solver"
  import type {
    Connection,
@@ -19,52 +19,84 @@ index 9daa264..a9048c4 100644
    SimpleRouteJson,
    SolverOptions,
    Terminal,
-@@ -139,6 +142,8 @@ export class BusLanesPipelineSolver extends BaseSolver {
+   Trace,
+ } from "./types"
+ 
++/** Keeping a via site out makes a bus harder to route, and it is not always
++ * possible. A protected route may search this many times as long as the plain
++ * plan before the plain routes are kept. On the ten Core DDR boards the one
++ * protection that succeeds (A13) needs 1.1 times; unbounded attempts on A64
++ * ran for minutes without finding a route. */
++const PROTECTED_ROUTE_SEARCH_FACTOR = 4
++
+ export interface BusLanesPipelineOptions extends SolverOptions {
+   fanout?: "auto" | "none"
+   /** Elapsed routing budget, checked at each cooperative solver step. Native
+@@ -139,6 +149,9 @@ export class BusLanesPipelineSolver extends BaseSolver {
    private routingDeadline = Infinity
    private nativeGroupsActive = false
    private acceptedTraces?: Trace[]
 +  /** The route an earlier request on this board planned for this one. */
 +  private plannedTraces?: Trace[]
++  private nextRequestPlanning?: Generator<void, void>
    private envelopeOptimization?: Generator<void, void>
    /** Runs only after a complete accepted route exists. A budget interrupt or
     * exception restores that private snapshot, never mutable work-in-progress. */
-@@ -408,6 +413,8 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -408,13 +421,116 @@ export class BusLanesPipelineSolver extends BaseSolver {
      )
        throw Error("Final pad-to-pad signal geometry is invalid")
      this.traces = structuredClone(this.acceptedTraces)
-+    if (!early && this.input.pendingRoutingAccess?.[0]?.buses?.length)
-+      this.planNextRequest()
++    this.stats = { ...this.stats, optimizationStoppedEarly: early }
++    if (!early && this.input.pendingRoutingAccess?.[0]?.buses?.length) {
++      this.nextRequestPlanning = this.planNextRequest()
++      this.phase = "plan_next_request"
++      return
++    }
++    this.finishSolved()
++  }
++
++  private finishSolved(): void {
++    this.nextRequestPlanning = undefined
      this.solved = true
      this.failed = false
      this.error = null
-@@ -417,6 +424,85 @@ export class BusLanesPipelineSolver extends BaseSolver {
-     this.stats = { ...this.stats, optimizationStoppedEarly: early }
-   }
- 
+     this.failureCode = null
+     this.phase = "solved"
+     this.progress = 1
+-    this.stats = { ...this.stats, optimizationStoppedEarly: early }
++  }
++
++  /** Routes `request` as a child of this solver, one step per step of this
++   * one, within this solver's remaining time. Null if it does not route. */
++  private *routeChild(
++    request: SimpleRouteJson,
++    maxIterations = Infinity,
++  ): Generator<void, BusLanesPipelineSolver | null> {
++    const solver = new BusLanesPipelineSolver(
++      { ...request, pendingRoutingAccess: undefined },
++      {
++        ...this.options,
++        maxRoutingTimeMs: Number.isFinite(this.routingDeadline)
++          ? Math.max(1, this.routingDeadline - performance.now())
++          : undefined,
++      },
++    )
++    solver.MAX_ITERATIONS = Math.min(solver.MAX_ITERATIONS, maxIterations)
++    this.MAX_ITERATIONS += solver.MAX_ITERATIONS
++    while (!solver.solved && !solver.failed) {
++      solver.step()
++      yield
++    }
++    return solver.solved ? solver : null
++  }
++
 +  /** Routes the next bus on the board this request leaves and keeps that
 +   * route for its request. While the two buses seal a pad a later request
 +   * starts from, one via site of that pad is kept out of both: the next bus
 +   * is planned again and this bus is rerouted around the plan. */
-+  private planNextRequest(): void {
++  private *planNextRequest(): Generator<void, void> {
 +    const [next, ...later] = this.input.pendingRoutingAccess!
 +    const supplied = this.input.traces ?? []
-+    const route = (
-+      request: SimpleRouteJson,
-+      maxIterations = Infinity,
-+    ): BusLanesPipelineSolver | null => {
-+      const solver = new BusLanesPipelineSolver(
-+        { ...request, pendingRoutingAccess: undefined },
-+        {
-+          ...this.options,
-+          maxRoutingTimeMs: Number.isFinite(this.routingDeadline)
-+            ? Math.max(1, this.routingDeadline - performance.now())
-+            : undefined,
-+        },
-+      )
-+      solver.MAX_ITERATIONS = Math.min(solver.MAX_ITERATIONS, maxIterations)
-+      solver.solve()
-+      return solver.solved ? solver : null
-+    }
 +    const nextRequest = (
 +      own: Trace[],
 +      keepouts: Obstacle[] = [],
@@ -75,11 +107,11 @@ index 9daa264..a9048c4 100644
 +      differentialPairs: undefined,
 +      obstacles: [...this.input.obstacles, ...keepouts],
 +      traces: [...supplied, ...own],
++      pendingRoutingAccess: later,
 +    })
-+    const plain = route(nextRequest(this.traces))
++    const plain = yield* this.routeChild(nextRequest(this.traces))
 +    if (!plain) return
-+    // A protected route may search this many times as long as the plain one.
-+    const maxIterations = 4 * plain.iterations
++    const maxIterations = PROTECTED_ROUTE_SEARCH_FACTOR * plain.iterations
 +    const keepouts: Obstacle[] = []
 +    const protectedPads: string[] = []
 +    let own = this.traces
@@ -96,20 +128,27 @@ index 9daa264..a9048c4 100644
 +      if (!sealed.length) break
 +      keepouts.push(...sealed.flatMap((pad) => pad.viaSiteKeepouts))
 +      protectedPads.push(...sealed.map((pad) => pad.port))
-+      const protectedPlan = route(nextRequest([], keepouts), maxIterations)
++      const protectedPlan = yield* this.routeChild(
++        nextRequest([], keepouts),
++        maxIterations,
++      )
 +      const reroute =
 +        protectedPlan &&
-+        route(
++        (yield* this.routeChild(
 +          {
 +            ...this.input,
 +            obstacles: [...this.input.obstacles, ...keepouts],
 +            traces: [...supplied, ...protectedPlan.traces],
 +          },
 +          maxIterations,
-+        )
++        ))
 +      if (!reroute) {
 +        // No route keeps these pads open: the plain routes stay.
-+        storeNextRequestPlan(nextRequest(this.traces), plain.traces)
++        storeNextRequestPlan(
++          nextRequest(this.traces),
++          this.options,
++          plain.traces,
++        )
 +        return
 +      }
 +      own = reroute.traces
@@ -117,21 +156,19 @@ index 9daa264..a9048c4 100644
 +    }
 +    if (protectedPads.length) this.stats = { ...this.stats, protectedPads }
 +    this.traces = own
-+    storeNextRequestPlan(nextRequest(own), planned)
-+  }
-+
++    storeNextRequestPlan(nextRequest(own), this.options, planned)
+   }
+ 
    private sharedPackages?: Generator<void, RepairedBusDogbones | null>
-   private backwardPackages?: Generator<void, RepairedBusDogbones | null>
-   private child?: BusLanesSolver
-@@ -473,6 +559,7 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -473,6 +589,7 @@ export class BusLanesPipelineSolver extends BaseSolver {
      this.routingInput = routingInput
      this.options = { smoothTuning: true, denseSearch: true, ...options }
      this.stats = { carrierStrategy: this.carrierStrategy.name }
-+    this.plannedTraces = takeNextRequestPlan(this.input)
++    this.plannedTraces = takeNextRequestPlan(this.input, this.options)
      // Surface routing negotiates carrier layers and owned approaches before
      // matching and control repair. Its aggregate work reserve includes those
      // stages; an explicitly supplied search budget remains authoritative.
-@@ -1338,6 +1425,13 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -1338,6 +1455,18 @@ export class BusLanesPipelineSolver extends BaseSolver {
      })
    }
    _step() {
@@ -142,15 +179,20 @@ index 9daa264..a9048c4 100644
 +      this.finishAccepted(false)
 +      return
 +    }
++    if (this.nextRequestPlanning) {
++      // The accepted route stands whatever planning finds, deadline included.
++      if (this.nextRequestPlanning.next().done) this.finishSolved()
++      return
++    }
      if (performance.now() >= this.routingDeadline) {
        this.nativeSingleCarrier?.return(null)
        this.nativeSingleCarrier = undefined
 diff --git a/lib/next-request-plan.ts b/lib/next-request-plan.ts
 new file mode 100644
-index 0000000..d65c86d
+index 0000000..cf15db1
 --- /dev/null
 +++ b/lib/next-request-plan.ts
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,66 @@
 +import type { SimpleRouteJson, Trace } from "./types"
 +
 +const requestCollections = new Set([
@@ -162,10 +204,12 @@ index 0000000..d65c86d
 +  "pendingRoutingAccess",
 +])
 +
-+/** Identifies a routing problem: its rules, pads, supplied copper and the
-+ * connections to route. Supplied traces count by geometry alone, so labels a
-+ * caller adds to them (ids, `isFixed`) do not change the key. */
-+function getRoutingRequestKey(input: SimpleRouteJson): string {
++/** Identifies a routing problem: its rules, pads, supplied copper, the
++ * connections to route, the requests still to come and the solver options.
++ * Supplied traces count by geometry alone, so labels a caller adds to them
++ * (ids, `isFixed`) do not change the key. The time budget is not part of the
++ * problem. */
++function getRoutingRequestKey(input: SimpleRouteJson, options: object): string {
 +  const suppliedRoutes = (input.traces ?? [])
 +    .map((trace) => JSON.stringify(trace.route))
 +    .sort()
@@ -176,30 +220,43 @@ index 0000000..d65c86d
 +    input.connections,
 +    input.buses ?? [],
 +    input.differentialPairs ?? [],
++    input.pendingRoutingAccess ?? [],
++    { ...options, maxRoutingTimeMs: undefined },
 +  ])
 +}
 +
-+// A request that plans the bus after it has already routed that bus on the
-+// board it returns. Only the latest plan is kept; the request it was made for
-+// takes it, and any other request leaves it unused.
-+let nextRequestPlan: { key: string; traces: Trace[] } | undefined
++/** A caller that routes several boards in turn has one plan waiting per
++ * board. Older plans are dropped first once this many wait. */
++const MAX_WAITING_PLANS = 16
 +
-+/** Keeps `traces` as the route of `request`, the next one on this board. */
++// A request that plans the bus after it has already routed that bus on the
++// board it returns. The plan waits here for the request it was made for.
++const nextRequestPlans = new Map<string, Trace[]>()
++
++/** Keeps `traces` as the route of `request`, the next one on its board. */
 +export function storeNextRequestPlan(
 +  request: SimpleRouteJson,
++  options: object,
 +  traces: Trace[],
 +): void {
-+  nextRequestPlan = { key: getRoutingRequestKey(request), traces }
++  const key = getRoutingRequestKey(request, options)
++  nextRequestPlans.delete(key)
++  nextRequestPlans.set(key, traces)
++  for (const oldest of nextRequestPlans.keys()) {
++    if (nextRequestPlans.size <= MAX_WAITING_PLANS) break
++    nextRequestPlans.delete(oldest)
++  }
 +}
 +
 +/** The route an earlier request planned for exactly this request, if any. */
 +export function takeNextRequestPlan(
 +  request: SimpleRouteJson,
++  options: object,
 +): Trace[] | undefined {
-+  if (!nextRequestPlan) return undefined
-+  if (nextRequestPlan.key !== getRoutingRequestKey(request)) return undefined
-+  const { traces } = nextRequestPlan
-+  nextRequestPlan = undefined
++  if (!nextRequestPlans.size) return undefined
++  const key = getRoutingRequestKey(request, options)
++  const traces = nextRequestPlans.get(key)
++  nextRequestPlans.delete(key)
 +  return traces
 +}
 diff --git a/tests/fixtures/pad-escapes.ts b/lib/pad-escape.ts
@@ -863,10 +920,10 @@ HcmV?d00001
 
 diff --git a/tests/next-request-plan.test.ts b/tests/next-request-plan.test.ts
 new file mode 100644
-index 0000000..1d1f79d
+index 0000000..d630186
 --- /dev/null
 +++ b/tests/next-request-plan.test.ts
-@@ -0,0 +1,59 @@
+@@ -0,0 +1,71 @@
 +import { expect, test } from "bun:test"
 +import {
 +  storeNextRequestPlan,
@@ -884,7 +941,7 @@ index 0000000..1d1f79d
 +  ],
 +})
 +
-+const request: SimpleRouteJson = {
++const request = (suppliedY: number): SimpleRouteJson => ({
 +  layerCount: 2,
 +  minTraceWidth: 0.1,
 +  bounds: { minX: -1, maxX: 6, minY: -1, maxY: 3 },
@@ -898,33 +955,45 @@ index 0000000..1d1f79d
 +      ],
 +    },
 +  ],
-+  traces: [wire("earlier", 0)],
-+}
++  traces: [wire("earlier", suppliedY)],
++})
 +
 +test("a planned route is taken once, by the request it was planned for", (): void => {
-+  const planned = [wire("next", 2)]
++  const options = { smoothTuning: true }
++  const boardA = request(0)
++  const boardB = request(1)
++  const planA = [wire("next", 2)]
++  const planB = [wire("next", 2.5)]
 +
-+  // A different board (other supplied copper) is another routing problem.
-+  storeNextRequestPlan(request, planned)
++  // Two boards routed in turn each keep their own plan.
++  storeNextRequestPlan(boardA, options, planA)
++  storeNextRequestPlan(boardB, options, planB)
++
++  // Other solver options, or other requests still to come, are another
++  // routing problem.
++  expect(takeNextRequestPlan(boardA, { smoothTuning: false })).toBeUndefined()
 +  expect(
-+    takeNextRequestPlan({ ...request, traces: [wire("earlier", 1)] }),
++    takeNextRequestPlan(
++      { ...boardA, pendingRoutingAccess: [{ connections: [] }] },
++      options,
++    ),
 +  ).toBeUndefined()
 +
-+  // Core relabels the copper it hands back and lists the phases still to
-+  // come; neither changes the problem.
-+  const relabeled = request.traces!.map((trace) => ({
++  // Core relabels the copper it hands back, and each request has its own
++  // time budget; neither changes the problem.
++  const relabeled = boardA.traces!.map((trace) => ({
 +    ...trace,
 +    pcb_trace_id: "renamed",
 +    isFixed: true,
 +  }))
 +  expect(
-+    takeNextRequestPlan({
-+      ...request,
-+      traces: relabeled,
-+      pendingRoutingAccess: [{ connections: [] }],
-+    }),
-+  ).toEqual(planned)
-+  expect(takeNextRequestPlan(request)).toBeUndefined()
++    takeNextRequestPlan(
++      { ...boardA, traces: relabeled },
++      { ...options, maxRoutingTimeMs: 5_000 },
++    ),
++  ).toBe(planA)
++  expect(takeNextRequestPlan(boardA, options)).toBeUndefined()
++  expect(takeNextRequestPlan(boardB, options)).toBe(planB)
 +})
 diff --git a/tests/repros/__snapshots__/a13-ram-bytes-pending-pad-escape.snap.svg b/tests/repros/__snapshots__/a13-ram-bytes-pending-pad-escape.snap.svg
 new file mode 100644
