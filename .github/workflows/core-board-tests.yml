@@ -15,8 +15,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [repro/phases-future-routing-intent, fix/phases-future-routing-intent]
-        board: [a13, a64]
+        include:
+          - { name: repro, ref: repro/phases-future-routing-intent }
+          - { name: fix, ref: fix/phases-future-routing-intent }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,19 +33,19 @@ jobs:
       - name: Test
         run: |
           cd core && git log --oneline -1 && bun install > /dev/null 2>&1
-          cp ../harness-repo/harness/core-exp/board-tests/repro-${{ matrix.board }}-*.test.tsx tests/repros/
-          t=$(ls tests/repros/repro-${{ matrix.board }}-ddr-bus-phases-*.test.tsx)
-          bunx biome format --write $t > /dev/null 2>&1 || true
-          BUN_UPDATE_SNAPSHOTS=1 bun test $t 2>&1 | grep -E "DISCOVER|\(pass\)|\(fail\)|error:|Expected|Received|^ +[0-9]+ (pass|fail)" | cut -c1-900 | head -30
-          bun test $t 2>&1 | grep -E "\(pass\)|\(fail\)|does not match" | head -5
-          if [ "${{ matrix.board }}" = a13 ]; then bunx tsc --noEmit 2>&1 | head -20; echo TSC_DONE; fi
+          git apply ../harness-repo/harness/core-exp/board-tests/${{ matrix.name }}.patch && git add -A
+          tests="tests/repros/h3-routing-phase-future-intent.test.tsx tests/repros/repro-a13-ddr-byte-buses-then-remaining.test.tsx tests/repros/repro-a64-ddr-byte-buses-then-remaining.test.tsx"
+          bunx biome format --write $tests tests/fixtures/native-ddr-routing-board.tsx 2>&1 | tail -2
+          bunx tsc --noEmit 2>&1 | head -20; echo TSC_DONE
+          bun test tests/repros/h3-routing-phase-future-intent.test.tsx 2>&1 | grep -E "\(pass\)|\(fail\)|error:|does not match" | head -5
+          BUN_UPDATE_SNAPSHOTS=1 bun test tests/repros/repro-a13-ddr-byte-buses-then-remaining.test.tsx tests/repros/repro-a64-ddr-byte-buses-then-remaining.test.tsx 2>&1 | grep -E "\(pass\)|\(fail\)|error:|Expected|Received|^ +[0-9]+ (pass|fail)" | cut -c1-400 | head -30
           git add -A && git status --short
-          mkdir -p ../out && git diff --cached --binary > ../out/board-$(echo "${{ matrix.ref }}" | cut -d/ -f1)-${{ matrix.board }}.patch
+          mkdir -p ../out && git diff --cached --binary > ../out/board-${{ matrix.name }}.result.patch
       - name: Publish
         run: |
           cd harness-repo
           git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
           for i in 1 2 3 4 5; do
             if git fetch -q origin diag/core-board-tests 2>/dev/null; then git checkout -q -B s FETCH_HEAD; else git checkout -q --orphan s; git rm -rq --cached .; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +; fi
-            cp ../out/* . && git add -A && git commit -qm "${{ matrix.ref }} ${{ matrix.board }}" && git push -q origin HEAD:diag/core-board-tests && break; sleep 9
+            cp ../out/* . && git add -A && git commit -qm "${{ matrix.name }}" && git push -q origin HEAD:diag/core-board-tests && break; sleep 9
           done

@@ -1,0 +1,198 @@
+diff --git a/tests/fixtures/h3-routing-phase-intent/board.tsx b/tests/fixtures/native-ddr-routing-board.tsx
+similarity index 74%
+rename from tests/fixtures/h3-routing-phase-intent/board.tsx
+rename to tests/fixtures/native-ddr-routing-board.tsx
+index 4ed4e6c..5efabb9 100644
+--- a/tests/fixtures/h3-routing-phase-intent/board.tsx
++++ b/tests/fixtures/native-ddr-routing-board.tsx
+@@ -3,8 +3,8 @@ import { NativePart } from "@tscircuit/core-ddr-benchmark/circuits/native-part"
+ import type { BoardProps, BusProps } from "@tscircuit/props"
+ import type { SimpleRouteJson } from "lib/utils/autorouting/SimpleRouteJson"
+ 
+-/** The immutable native H3 fixture fields used by this phase diagnostic. */
+-export type NativeH3Source = {
++/** The native board fields the DDR benchmark's routing attempt uses. */
++export type NativeDdrSource = {
+   title: string
+   width: number
+   height: number
+@@ -25,25 +25,29 @@ export type NativeH3Source = {
+   }[]
+ }
+ 
+-const phaseNames = ["byte0", "byte1", "remaining"]
+-const byteGroups = ["byte0", "byte1"]
+-
+-/** Native board-world points in mm, +X right, +Y up and +Z above.
+- * The first callback captures Core's actual request and deliberately aborts.
++/** A native DDR board routed as the DDR benchmark routes it: one bus-lanes
++ * phase per byte group in name order, then the remaining signals. Native
++ * board-world points in mm, +X right, +Y up and +Z above.
++ * `captureFirstPhase` receives Core's request for the first phase in place of
++ * its router.
+  */
+-export function H3RoutingPhaseIntentBoard({
++export function NativeDdrRoutingBoard({
+   source,
+   captureFirstPhase,
+ }: {
+-  source: NativeH3Source
+-  captureFirstPhase: (simpleRouteJson: SimpleRouteJson) => Promise<never>
++  source: NativeDdrSource
++  captureFirstPhase?: (simpleRouteJson: SimpleRouteJson) => Promise<never>
+ }): ReactElement {
++  const byteGroups = [...new Set(source.traces.map((trace) => trace.group))]
++    .filter((group) => group !== "remaining")
++    .sort()
++  const phaseNames = [...byteGroups, "remaining"]
+   return (
+     <board
+       title={source.title}
+       width={source.width}
+       height={source.height}
+-      layers={2}
++      layers={source.layers}
+       schematicDisabled
+       routeRemaining={false}
+       isViaInPadAllowed={false}
+@@ -72,6 +76,7 @@ export function H3RoutingPhaseIntentBoard({
+       ))}
+       {source.traces.map((trace) => (
+         <net
++          key={trace.name}
+           name={trace.name}
+           connectsTo={trace.path}
+           nominalTraceWidth={trace.width}
+@@ -80,6 +85,7 @@ export function H3RoutingPhaseIntentBoard({
+       ))}
+       {byteGroups.map((group) => (
+         <bus
++          key={group}
+           name={`DDR_BUS_${group}`}
+           routingPhaseIndex={phaseNames.indexOf(group)}
+           connections={source.traces
+diff --git a/tests/repros/h3-routing-phase-future-intent.test.tsx b/tests/repros/h3-routing-phase-future-intent.test.tsx
+index 054a852..fe6320f 100644
+--- a/tests/repros/h3-routing-phase-future-intent.test.tsx
++++ b/tests/repros/h3-routing-phase-future-intent.test.tsx
+@@ -5,9 +5,9 @@ import { readFileSync } from "node:fs"
+ import { gunzipSync } from "node:zlib"
+ import { getTestFixture } from "tests/fixtures/get-test-fixture"
+ import {
+-  H3RoutingPhaseIntentBoard,
+-  type NativeH3Source,
+-} from "tests/fixtures/h3-routing-phase-intent/board"
++  NativeDdrRoutingBoard,
++  type NativeDdrSource,
++} from "tests/fixtures/native-ddr-routing-board"
+ import { getH3RoutingPhaseIntentSnapshot } from "tests/fixtures/h3-routing-phase-intent/snapshot"
+ import type { SimpleRouteJson } from "lib/utils/autorouting/SimpleRouteJson"
+ 
+@@ -21,7 +21,7 @@ test("native H3 byte 0 routing input preserves every later phase request", async
+   expect(createHash("sha256").update(fixtureBytes).digest("hex")).toBe(
+     "5eb3790b04c95ea93001e979bc8d4823b43573532d899a94588a946a5176a209",
+   )
+-  const source: NativeH3Source = JSON.parse(
++  const source: NativeDdrSource = JSON.parse(
+     gunzipSync(fixtureBytes).toString("utf8"),
+   )
+   const { circuit } = getTestFixture()
+@@ -29,7 +29,7 @@ test("native H3 byte 0 routing input preserves every later phase request", async
+   const stopAfterCapture =
+     "Stopped deliberately after capturing the H3 byte 0 request"
+   circuit.add(
+-    <H3RoutingPhaseIntentBoard
++    <NativeDdrRoutingBoard
+       source={source}
+       captureFirstPhase={async (simpleRouteJson) => {
+         capturedPhaseInputs.push(structuredClone(simpleRouteJson))
+diff --git a/tests/repros/repro-a13-ddr-byte-buses-then-remaining.test.tsx b/tests/repros/repro-a13-ddr-byte-buses-then-remaining.test.tsx
+new file mode 100644
+index 0000000..1d9931b
+--- /dev/null
++++ b/tests/repros/repro-a13-ddr-byte-buses-then-remaining.test.tsx
+@@ -0,0 +1,39 @@
++import { expect, test } from "bun:test"
++import { readFileSync } from "node:fs"
++import { gunzipSync } from "node:zlib"
++import { getTestFixture } from "tests/fixtures/get-test-fixture"
++import {
++  NativeDdrRoutingBoard,
++  type NativeDdrSource,
++} from "tests/fixtures/native-ddr-routing-board"
++
++test("A13 DDR byte buses leave room for the remaining phase", async () => {
++  const source: NativeDdrSource = JSON.parse(
++    gunzipSync(
++      readFileSync(
++        new URL(
++          "./circuits/a13.json.gz",
++          import.meta.resolve("@tscircuit/core-ddr-benchmark/package.json"),
++        ),
++      ),
++    ).toString("utf8"),
++  )
++  const { circuit } = getTestFixture()
++  circuit.add(<NativeDdrRoutingBoard source={source} />)
++  await circuit.renderUntilSettled()
++
++  // All 96 DDR nets are requested. The four byte buses route their 32 and
++  // keep the remaining phase's pads open, so it routes its 64.
++  expect(circuit.db.source_net.list()).toHaveLength(96)
++  expect(circuit.db.pcb_trace.list()).toHaveLength(96)
++  expect(circuit.db.pcb_autorouting_error.list()).toEqual([])
++  await expect(circuit).toMatchPcbSnapshot(import.meta.path, {
++    backgroundColor: "white",
++    width: 1400,
++    height: 1000,
++    shouldDrawErrors: false,
++    shouldDrawRatsNest: false,
++    showPcbGroups: false,
++    showDebugObjects: false,
++  })
++}, 600_000)
+diff --git a/tests/repros/repro-a64-ddr-byte-buses-then-remaining.test.tsx b/tests/repros/repro-a64-ddr-byte-buses-then-remaining.test.tsx
+new file mode 100644
+index 0000000..b5c8b61
+--- /dev/null
++++ b/tests/repros/repro-a64-ddr-byte-buses-then-remaining.test.tsx
+@@ -0,0 +1,39 @@
++import { expect, test } from "bun:test"
++import { readFileSync } from "node:fs"
++import { gunzipSync } from "node:zlib"
++import { getTestFixture } from "tests/fixtures/get-test-fixture"
++import {
++  NativeDdrRoutingBoard,
++  type NativeDdrSource,
++} from "tests/fixtures/native-ddr-routing-board"
++
++test("A64 DDR byte buses followed by a failed remaining phase", async () => {
++  const source: NativeDdrSource = JSON.parse(
++    gunzipSync(
++      readFileSync(
++        new URL(
++          "./circuits/a64.json.gz",
++          import.meta.resolve("@tscircuit/core-ddr-benchmark/package.json"),
++        ),
++      ),
++    ).toString("utf8"),
++  )
++  const { circuit } = getTestFixture()
++  circuit.add(<NativeDdrRoutingBoard source={source} />)
++  await circuit.renderUntilSettled()
++
++  // All 77 DDR nets are requested. The four byte buses route their 32; the
++  // remaining phase fails on its 45.
++  expect(circuit.db.source_net.list()).toHaveLength(77)
++  expect(circuit.db.pcb_trace.list()).toHaveLength(32)
++  expect(circuit.db.pcb_autorouting_error.list()).toHaveLength(1)
++  await expect(circuit).toMatchPcbSnapshot(import.meta.path, {
++    backgroundColor: "white",
++    width: 1400,
++    height: 1000,
++    shouldDrawErrors: false,
++    shouldDrawRatsNest: false,
++    showPcbGroups: false,
++    showDebugObjects: false,
++  })
++}, 600_000)
