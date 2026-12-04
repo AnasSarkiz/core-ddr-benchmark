@@ -5,6 +5,9 @@ on:
     branches: [ci/a13-validation]
     paths: ['harness/ddr-pin.trigger']
 
+permissions:
+  contents: write
+
 jobs:
   board:
     runs-on: ubuntu-latest
@@ -13,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         circuit: [h3, a64, stmp157, a13, orangecrab, h616, glider, imx6, icepi, butterstick]
-        variant: [fix/phases-future-routing-intent, feat/phases-planned-route-handoff]
+        variant: [main, feat/phases-planned-route-handoff]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -50,3 +53,39 @@ jobs:
           echo "=====TARBALL-BEGIN====="
           tar -czf - progress.json assessment.json findings.json $(ls phase-*.srj.json 2>/dev/null) | base64 -w 160
           echo "=====TARBALL-END====="
+      - name: Route fingerprint and A13 picture
+        if: always()
+        run: |
+          cd core
+          cat > /tmp/fingerprint.ts <<'TS'
+          import { createHash } from "node:crypto"
+          import { convertCircuitJsonToPcbSvg } from "circuit-to-svg"
+          const [circuitJsonPath, svgPath] = process.argv.slice(2)
+          const circuitJson = JSON.parse(await Bun.file(circuitJsonPath!).text())
+          const routes = circuitJson
+            .filter((element: any) => element.type === "pcb_trace")
+            .map((trace: any) => JSON.stringify(trace.route.map((p: any) => [p.route_type, p.x, p.y, p.layer, p.from_layer, p.to_layer])))
+            .sort()
+          console.log("ROUTES", routes.length, createHash("sha256").update(routes.join("|")).digest("hex").slice(0, 16))
+          if (svgPath) await Bun.write(svgPath, convertCircuitJsonToPcbSvg(circuitJson))
+          TS
+          sed -i 's/^          //' /tmp/fingerprint.ts
+          mkdir -p ../out
+          name=$(echo "${{ matrix.variant }}" | tr '/' '_')
+          svg=""; [ "${{ matrix.circuit }}" = a13 ] && svg="../out/a13-$name.svg"
+          cp /tmp/fingerprint.ts ./fingerprint-tmp.ts
+          bun fingerprint-tmp.ts ddr-benchmark-results/${{ matrix.circuit }}/circuit.json $svg
+          ls -la ../out
+      - uses: actions/checkout@v4
+        if: matrix.circuit == 'a13'
+        with: { path: harness-repo }
+      - name: Publish the A13 picture
+        if: matrix.circuit == 'a13'
+        run: |
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4; do
+            if git fetch -q origin diag/core-a13-visual 2>/dev/null; then git checkout -q -B v FETCH_HEAD; else git checkout -q --orphan v; git rm -rq --cached . ; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +; fi
+            cp ../out/*.svg . && git add -A && git commit -qm "A13 picture ${{ matrix.variant }}" && git push -q origin HEAD:diag/core-a13-visual && break; sleep 7
+          done
+          git rev-parse HEAD
