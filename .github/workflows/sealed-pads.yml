@@ -1,0 +1,28 @@
+name: Sealed pads at the start of the remaining phase
+
+on:
+  push:
+    branches: [ci/a13-validation]
+    paths: ['harness/sealed-pads.trigger']
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/bus-lanes-solver
+          ref: main
+          path: bl
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - name: Count
+        run: |
+          cd bl && git log --oneline -1 && bun install > /dev/null 2>&1
+          cp ../harness-repo/harness/bl-exp/sealed-pads.ts .
+          bun sealed-pads.ts ../harness-repo/harness/sealed/*.gz 2>&1 | grep -E "^SEALED|rror" | cut -c1-600

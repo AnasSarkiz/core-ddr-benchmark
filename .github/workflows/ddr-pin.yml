@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        circuit: [h3, a64, stmp157, a13, orangecrab, h616, glider, imx6, icepi, butterstick]
+        circuit: [a64]
         variant: [main, feat/phases-planned-route-handoff]
     steps:
       - uses: actions/checkout@v4
@@ -72,15 +72,15 @@ jobs:
           sed -i 's/^          //' /tmp/fingerprint.ts
           mkdir -p ../out
           name=$(echo "${{ matrix.variant }}" | tr '/' '_')
-          svg=""; [ "${{ matrix.circuit }}" = a13 ] && svg="../out/a13-$name.svg"
+          svg="../out/${{ matrix.circuit }}-$name.svg"
           cp /tmp/fingerprint.ts ./fingerprint-tmp.ts
           bun fingerprint-tmp.ts ddr-benchmark-results/${{ matrix.circuit }}/circuit.json $svg
           ls -la ../out
       - uses: actions/checkout@v4
-        if: matrix.circuit == 'a13'
+        if: always()
         with: { path: harness-repo }
       - name: Publish the A13 picture
-        if: matrix.circuit == 'a13'
+        if: always()
         run: |
           cd harness-repo
           git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
