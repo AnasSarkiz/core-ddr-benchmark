@@ -1,0 +1,50 @@
+name: Core full-board DDR repro tests
+
+on:
+  push:
+    branches: [ci/a13-validation]
+    paths: ['harness/core-board-tests.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [repro/phases-future-routing-intent, fix/phases-future-routing-intent]
+        board: [a13, a64]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: ${{ matrix.ref }}
+          path: core
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Test
+        run: |
+          cd core && git log --oneline -1 && bun install > /dev/null 2>&1
+          cp ../harness-repo/harness/core-exp/board-tests/repro-${{ matrix.board }}-*.test.tsx tests/repros/
+          t=$(ls tests/repros/repro-${{ matrix.board }}-ddr-bus-phases-*.test.tsx)
+          bunx biome format --write $t > /dev/null 2>&1 || true
+          BUN_UPDATE_SNAPSHOTS=1 bun test $t 2>&1 | grep -E "DISCOVER|\(pass\)|\(fail\)|error:|Expected|Received|^ +[0-9]+ (pass|fail)" | cut -c1-900 | head -30
+          bun test $t 2>&1 | grep -E "\(pass\)|\(fail\)|does not match" | head -5
+          if [ "${{ matrix.board }}" = a13 ]; then bunx tsc --noEmit 2>&1 | head -20; echo TSC_DONE; fi
+          git add -A && git status --short
+          mkdir -p ../out && git diff --cached --binary > ../out/board-$(echo "${{ matrix.ref }}" | cut -d/ -f1)-${{ matrix.board }}.patch
+      - name: Publish
+        run: |
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5; do
+            if git fetch -q origin diag/core-board-tests 2>/dev/null; then git checkout -q -B s FETCH_HEAD; else git checkout -q --orphan s; git rm -rq --cached .; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +; fi
+            cp ../out/* . && git add -A && git commit -qm "${{ matrix.ref }} ${{ matrix.board }}" && git push -q origin HEAD:diag/core-board-tests && break; sleep 9
+          done
