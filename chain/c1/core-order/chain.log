@@ -1,0 +1,19 @@
+CHAIN t=0.1s request-byte0 phase=lanes_route iter=1
+CHAIN t=0.4s request-byte0 phase=lanes_match iter=507
+CHAIN t=2.1s request-byte0 phase=lanes_validate_output iter=508
+CHAIN t=2.4s request-byte0 phase=optimize_envelope iter=509
+CHAIN t=3.3s request-byte0 phase=solved iter=517
+CHAIN request-byte0 solved=true failed=false seconds=3.3 failureCode=null error=null
+CHAIN request-byte0 bus=DDR_original_U12_byte0 min=32.328112 tolerance=1.1063689999999997 skew=3.516547053550312e-10 matched=true aboveMinimum=true shortest=32.328 longest=32.328
+CHAIN request-byte0 bus=U12 DQS0 pair (UG388) min=32.328112 tolerance=0.24558100000000035 skew=5.684341886080802e-14 matched=true aboveMinimum=true shortest=32.328 longest=32.328
+CHAIN t=3.9s request-byte1 phase=lanes_route iter=1
+CHAIN t=5.1s request-byte1 phase=lanes_match iter=2216
+CHAIN t=10.6s request-byte1 phase=optimize_envelope iter=2217
+CHAIN t=12.3s request-byte1 phase=solved iter=2227
+CHAIN request-byte1 solved=true failed=false seconds=9.0 failureCode=null error=null
+CHAIN request-byte1 bus=DDR_original_U12_byte1 min=27.842655 tolerance=0.7970430000000012 skew=0.7970419999479326 matched=true aboveMinimum=true shortest=28.405 longest=29.202
+CHAIN request-byte1 bus=U12 DQS1 pair (UG388) min=27.842655 tolerance=0.254 skew=4.973799150320701e-14 matched=true aboveMinimum=true shortest=27.843 longest=27.843
+CHAIN t=14.1s request-address-command phase=lanes_route iter=1
+CHAIN t=912.3s request-address-command phase=failed iter=728688
+CHAIN request-address-command solved=false failed=true seconds=900.0 failureCode=routing_timeout error=Routing exceeded its elapsed-time budget
+CHAIN done t=912.3s traces=22
