@@ -1,0 +1,67 @@
+name: STM32 validation - BGA solver inputs of the ten boards
+
+on:
+  push:
+    branches: [ci/stm32-validation]
+    paths: ['harness/stm32-bga-inputs.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [stmp157, a13, a64, h3, orangecrab, h616, glider, imx6, icepi, butterstick]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Read the run configuration
+        id: cfg
+        run: |
+          cd harness-repo
+          cat harness/stm32-bga-inputs.trigger
+          for key in autorouter_ref run_label; do
+            echo "$key=$(grep "^$key=" harness/stm32-bga-inputs.trigger | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+          done
+          git fetch -q origin stm32/results
+          mkdir -p ../results && git archive FETCH_HEAD runs | tar -x -C ../results
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/tscircuit-autorouter
+          ref: ${{ steps.cfg.outputs.autorouter_ref }}
+          path: autorouter
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.3'
+      - name: Capture
+        run: |
+          cd autorouter
+          bun install > /dev/null 2>&1
+          cp ../harness-repo/harness/stm32/dump-bga-input.ts scripts/stm32-dump-bga-input.ts
+          src=../results/runs/${{ steps.cfg.outputs.run_label }}/base/${{ matrix.circuit }}
+          mkdir -p ../out/bga-inputs/${{ steps.cfg.outputs.run_label }}
+          python3 - "$src/progress.json" > stages.txt <<'PY'
+          import json, sys
+          for phase in json.load(open(sys.argv[1]))["phases"]:
+              if phase["solver"].startswith("AutoroutingPipelineSolver9"):
+                  print(phase["stage"] + 1, phase["phase"])
+          PY
+          cat stages.txt
+          while read -r number name; do
+            bun scripts/stm32-dump-bga-input.ts "${{ matrix.circuit }}:$name" "$src/phase-$number-start.srj.json.gz" "../out/bga-inputs/${{ steps.cfg.outputs.run_label }}/${{ matrix.circuit }}-$name.bga-input.json.gz" 2>&1 | grep -E "^BGAIN|rror" | cut -c1-900 | tee -a ../out/bga-inputs/${{ steps.cfg.outputs.run_label }}/${{ matrix.circuit }}-$name.txt
+          done < stages.txt
+      - name: Publish
+        if: always()
+        run: |
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin stm32/results && git checkout -q -B r FETCH_HEAD
+            cp -r ../out/. . && git add -A bga-inputs && git commit -qm "bga inputs ${{ matrix.circuit }}" && git push -q origin HEAD:stm32/results && break
+            sleep $((RANDOM % 10 + 3))
+          done
