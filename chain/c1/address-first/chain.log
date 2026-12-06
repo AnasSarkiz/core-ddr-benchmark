@@ -1,0 +1,11 @@
+CHAIN t=0.1s request-address-command phase=lanes_route iter=1
+CHAIN t=20.1s request-address-command phase=lanes_match iter=103567
+CHAIN t=127.9s request-address-command phase=lanes_validate_output iter=103568
+CHAIN t=128.7s request-address-command phase=optimize_envelope iter=103569
+CHAIN t=135.4s request-address-command phase=solved iter=103598
+CHAIN request-address-command solved=true failed=false seconds=135.4 failureCode=null error=null
+CHAIN request-address-command bus=DDR_original_U12_address_command min=35.972369 tolerance=0.985039000000003 skew=0.9850380100867824 matched=true aboveMinimum=true shortest=55.442 longest=56.427
+CHAIN t=137.3s request-byte0 phase=lanes_route iter=1
+CHAIN t=137.5s request-byte0 phase=finish_native_surface_carriers iter=43
+CHAIN request-byte0 solved=false failed=true seconds=135.4 failureCode=search_budget_exhausted error=BusLanesPipelineSolver ran out of iterations
+CHAIN done t=270.9s traces=22
