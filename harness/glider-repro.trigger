@@ -1,0 +1,3 @@
+core_ref=90602266c2e86bd626319ad6cc0646a0615fef74
+circuit=glider
+run_label=base-core-9060226
