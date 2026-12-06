@@ -1,0 +1,99 @@
+name: STM32 validation - ten DDR boards through Core
+
+on:
+  push:
+    branches: [ci/stm32-validation]
+    paths: ['harness/stm32-ten.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [stmp157, a13, a64, h3, orangecrab, h616, glider, imx6, icepi, butterstick]
+        variant: [base]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Read the run configuration
+        id: cfg
+        run: |
+          cd harness-repo
+          cat harness/stm32-ten.trigger
+          for key in core_ref autorouter_ref bga_ref run_label; do
+            echo "$key=$(grep "^$key=" harness/stm32-ten.trigger | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: ${{ steps.cfg.outputs.core_ref }}
+          path: core
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.3'
+      - name: Install Core
+        run: |
+          cd core
+          git log --oneline -1
+          bun install --ignore-scripts > /dev/null
+          grep '"version"' node_modules/@tscircuit/capacity-autorouter/package.json node_modules/@tscircuit/bus-lanes-solver/package.json
+      - uses: actions/checkout@v4
+        if: matrix.variant == 'fix'
+        with:
+          repository: tscircuit/tscircuit-autorouter
+          ref: ${{ steps.cfg.outputs.autorouter_ref }}
+          path: autorouter
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: matrix.variant == 'fix'
+        with:
+          repository: tscircuit/bga-escape-routing-solver
+          ref: ${{ steps.cfg.outputs.bga_ref }}
+          path: bga
+          persist-credentials: false
+      - name: Build the autorouter with the BGA solver under test and place it in Core
+        if: matrix.variant == 'fix'
+        run: |
+          cd autorouter
+          git log --oneline -1
+          bun install > /dev/null 2>&1
+          rm -rf node_modules/@tscircuit/bga-escape-routing-solver/lib
+          cp -r ../bga/lib node_modules/@tscircuit/bga-escape-routing-solver/lib
+          git -C ../bga log --oneline -1
+          bun run build > build.log 2>&1; tail -3 build.log
+          rm -rf ../core/node_modules/@tscircuit/capacity-autorouter/dist
+          cp -r dist ../core/node_modules/@tscircuit/capacity-autorouter/dist
+      - name: Route
+        run: |
+          cd core
+          bun run benchmark:ddr --circuit ${{ matrix.circuit }} --timeout 300 > route.log 2>&1 || true
+          tail -12 route.log
+          echo "=====REPORT====="
+          cat ddr-benchmark-results/report.md
+          echo "=====END-REPORT====="
+          grep -iE "No path|no_path|ran out|AutorouterError|BGA" ddr-benchmark-results/${{ matrix.circuit }}/render.log | cut -c1-300 | head -20
+      - name: Publish results
+        if: always()
+        run: |
+          src=core/ddr-benchmark-results
+          dest=out/${{ steps.cfg.outputs.run_label }}/${{ matrix.variant }}/${{ matrix.circuit }}
+          mkdir -p "$dest"
+          cp $src/results.json $src/report.md "$dest"/ 2>/dev/null || true
+          cd $src/${{ matrix.circuit }}
+          tail -c 200000 render.log > "$GITHUB_WORKSPACE/$dest/render-tail.log" 2>/dev/null || true
+          for f in progress.json assessment.json findings.json; do cp $f "$GITHUB_WORKSPACE/$dest"/ 2>/dev/null || true; done
+          for f in phase-*.srj.json circuit.json; do [ -f "$f" ] && gzip -9c "$f" > "$GITHUB_WORKSPACE/$dest/$f.gz"; done
+          ls -la "$GITHUB_WORKSPACE/$dest"
+          cd "$GITHUB_WORKSPACE/harness-repo"
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5 6 7 8; do
+            if git fetch -q origin stm32/results 2>/dev/null; then git checkout -q -B r FETCH_HEAD; else git checkout -q --orphan r && git rm -rqf . ; fi
+            mkdir -p runs && cp -r ../out/. runs/ && git add -A runs && git commit -qm "results ${{ steps.cfg.outputs.run_label }} ${{ matrix.variant }} ${{ matrix.circuit }}" && git push -q origin HEAD:stm32/results && break
+            sleep $((RANDOM % 10 + 3))
+          done
