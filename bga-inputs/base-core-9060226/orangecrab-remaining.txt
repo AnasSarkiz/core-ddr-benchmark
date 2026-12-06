@@ -1,0 +1,1 @@
+BGAIN orangecrab:remaining selected=true connections=34 pointPairs=36 fixedTraces=16 layers=6 signal=0,1,2,3,4,5 pitch=0.5 solved=false failure=no_via_site error=No clear through-via escape for pcb_port_239 stats={"stage":"count_escape_sites","countedTerminals":66,"reservedEscapes":0,"routedPointPairs":0} ms=63
