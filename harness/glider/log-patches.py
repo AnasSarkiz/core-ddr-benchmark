@@ -52,3 +52,23 @@ patch(
     "    const currentUnit = queue.shift()!",
     "    if (iteration % 400 === 0) console.log(`DIAG negotiate iteration=${iteration} pass=${pass} queue=${queue.length} routed=${JSON.stringify([...routed.keys()].map((n) => n.replace('source_net_', '')))} visits=${JSON.stringify([...visits].map(([n, v]) => n.replace('source_net_', '') + ':' + v))} limit=${[...limits.values()][0]?.toFixed(2)} layers=${JSON.stringify([...routed.values()].reduce((m: Record<string, number>, t) => { const l = (t.route[0] as Wire).layer; m[l] = (m[l] ?? 0) + 1; return m }, {}))}`)\n    const currentUnit = queue.shift()!",
 )
+
+# Experiments (not logging). Chosen by the EXPERIMENT environment variable.
+import os
+
+experiment = os.environ.get("EXPERIMENT", "")
+compact = "      1.5 * 0.99 * Math.max(...members.map((c) => length(c.pointsToConnect)))\n"
+if experiment == "minlen":
+    # The lane length envelope is never below what the bus itself requires.
+    patch(
+        "lib/negotiate-lanes.ts",
+        compact,
+        "      Math.max(1.5 * 0.99 * Math.max(...members.map((c) => length(c.pointsToConnect))), (bus.minLength ?? 0) + (bus.maxLengthSkew ?? 0))\n",
+    )
+if experiment == "nolimit":
+    patch(
+        "lib/negotiate-lanes.ts",
+        "      limits.set(member.name, Math.min(limit, hardLimit))\n      ceilings.set(member.name, Math.min((limit * 4) / 3, hardLimit))",
+        "      limits.set(member.name, hardLimit)\n      ceilings.set(member.name, hardLimit)",
+    )
+print("experiment:", experiment or "none")
