@@ -47,3 +47,8 @@ patch(
     "    console.log(`DIAG site-negotiation expandAllGridSites=${expandAllGridSites} allowPadEdgeSites=${allowPadEdgeSites} routed=${Boolean(routed)}`)\n    if (routed) return routed",
     required=False,
 )
+patch(
+    "lib/negotiate-lanes.ts",
+    "    const currentUnit = queue.shift()!",
+    "    if (iteration % 400 === 0) console.log(`DIAG negotiate iteration=${iteration} pass=${pass} queue=${queue.length} routed=${JSON.stringify([...routed.keys()].map((n) => n.replace('source_net_', '')))} visits=${JSON.stringify([...visits].map(([n, v]) => n.replace('source_net_', '') + ':' + v))} limit=${[...limits.values()][0]?.toFixed(2)} layers=${JSON.stringify([...routed.values()].reduce((m: Record<string, number>, t) => { const l = (t.route[0] as Wire).layer; m[l] = (m[l] ?? 0) + 1; return m }, {}))}`)\n    const currentUnit = queue.shift()!",
+)

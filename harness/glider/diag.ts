@@ -72,6 +72,7 @@ let lastChild: unknown
 let finishingSeen = 0
 let steps = 0
 let lastBeat = performance.now()
+let beats = 0
 const summarize = (stats: any) =>
   JSON.stringify(stats ?? {}, (key, value) =>
     Array.isArray(value) && value.length > 6 ? `[${value.length} items]` : value,
@@ -82,9 +83,12 @@ while (!solver.solved && !solver.failed) {
   steps++
   if (performance.now() - lastBeat > 15000) {
     lastBeat = performance.now()
+    beats++
     console.log(
-      `DIAG beat t=${elapsed()}s step=${steps} iter=${solver.iterations} phase=${solver.phase} childPhase=${solver.child?.phase} childIter=${solver.child?.iterations} stats=${summarize(solver.stats)}`,
+      `DIAG beat t=${elapsed()}s step=${steps} iter=${solver.iterations} phase=${solver.phase} childPhase=${solver.child?.phase} lane=${solver.stats?.lane}/${solver.stats?.totalLanes} pass=${solver.stats?.congestionPass} conflicts=${solver.stats?.conflictingLanes}`,
     )
+    if (beats % 4 === 1 && beats < 30)
+      dump(`provisional-${beats}`, { lanes: solver.child?.traces ?? [], escapes: solver.escapes })
   }
   if (solver.phase !== lastPhase || solver.attempt !== lastAttempt) {
     console.log(
