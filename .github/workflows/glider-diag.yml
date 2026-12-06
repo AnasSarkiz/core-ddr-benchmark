@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        input: [address-command-bl73, address-command-bl73-reserve]
+        input: [address-command-alone, address-command-after-byte0]
         include:
           - name: main
             ref: main
@@ -51,7 +51,7 @@ jobs:
           python3 ../harness-repo/harness/glider/log-patches.py
           cp ../harness-repo/harness/glider/diag.ts .
           mkdir -p ../out
-          timeout 420 bun diag.ts ../harness-repo/harness/glider/${{ matrix.input }}.srj.json.gz ../out > ../out/diag.log 2>&1 || echo "exit $?" >> ../out/diag.log
+          timeout 900 bun diag.ts ../harness-repo/harness/glider/${{ matrix.input }}.srj.json.gz ../out > ../out/diag.log 2>&1 || echo "exit $?" >> ../out/diag.log
           grep -E "^DIAG|rror|exit" ../out/diag.log | grep -v 'joined-length\|final-length\|DIAG stats' | cut -c1-600 | head -300
       - name: Publish results
         if: always()
