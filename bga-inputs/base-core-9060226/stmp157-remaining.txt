@@ -1,0 +1,1 @@
+BGAIN stmp157:remaining selected=true connections=42 pointPairs=99 fixedTraces=32 layers=8 signal=0,2,4,5,7 pitch=0.8 solved=false failure=no_path error=BGA track search no_path for source_net_15_mst2 (pcb_port_11 to pcb_port_455) stats={"stage":"route_connections","countedTerminals":141,"reservedEscapes":141,"routedPointPairs":88} ms=5875
