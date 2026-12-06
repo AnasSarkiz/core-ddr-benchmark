@@ -1,0 +1,1 @@
+BGAIN h3:remaining selected=false pipelineFailed=true error=Static reachability precheck failed: 1 route(s) have no legal path under the current reservation and start-region rules source_net_45 (pcb_port_32->pcb_port_363 hdReached=false
