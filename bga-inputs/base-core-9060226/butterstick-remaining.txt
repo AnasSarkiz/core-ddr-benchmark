@@ -1,0 +1,1 @@
+BGAIN butterstick:remaining selected=false pipelineFailed=false error=null hdReached=true
