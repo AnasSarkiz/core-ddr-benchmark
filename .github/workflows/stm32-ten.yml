@@ -16,7 +16,10 @@ jobs:
       fail-fast: false
       matrix:
         circuit: [stmp157, a13, a64, h3, orangecrab, h616, glider, imx6, icepi, butterstick]
-        variant: [base]
+        variant: [passes]
+        include:
+          - circuit: stmp157
+            variant: pr9
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -44,21 +47,21 @@ jobs:
           bun install --ignore-scripts > /dev/null
           grep '"version"' node_modules/@tscircuit/capacity-autorouter/package.json node_modules/@tscircuit/bus-lanes-solver/package.json
       - uses: actions/checkout@v4
-        if: matrix.variant == 'fix'
+        if: matrix.variant != 'base'
         with:
           repository: tscircuit/tscircuit-autorouter
           ref: ${{ steps.cfg.outputs.autorouter_ref }}
           path: autorouter
           persist-credentials: false
       - uses: actions/checkout@v4
-        if: matrix.variant == 'fix'
+        if: matrix.variant != 'base'
         with:
           repository: tscircuit/bga-escape-routing-solver
           ref: ${{ steps.cfg.outputs.bga_ref }}
           path: bga
           persist-credentials: false
       - name: Build the autorouter with the BGA solver under test and place it in Core
-        if: matrix.variant == 'fix'
+        if: matrix.variant != 'base'
         run: |
           cd autorouter
           git log --oneline -1
@@ -66,9 +69,11 @@ jobs:
           rm -rf node_modules/@tscircuit/bga-escape-routing-solver/lib
           cp -r ../bga/lib node_modules/@tscircuit/bga-escape-routing-solver/lib
           git -C ../bga log --oneline -1
+          if [ "${{ matrix.variant }}" = passes ]; then cp -r ../harness-repo/harness/stm32/bga-overlay/lib/. node_modules/@tscircuit/bga-escape-routing-solver/lib/; fi
           bun run build > build.log 2>&1; tail -3 build.log
           rm -rf ../core/node_modules/@tscircuit/capacity-autorouter/dist
           cp -r dist ../core/node_modules/@tscircuit/capacity-autorouter/dist
+          echo "promotedNets markers in dist: $(grep -o promotedNets dist/index.js | wc -l), blockedNets: $(grep -o blockedNets dist/index.js | wc -l)"
       - name: Route
         run: |
           cd core
