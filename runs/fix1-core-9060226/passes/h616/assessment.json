@@ -1,0 +1,1141 @@
+{
+  "requestedNets": 53,
+  "connectedNets": 53,
+  "unconnectedNets": [],
+  "pcbTraces": 57,
+  "vias": 100,
+  "wireLengthMm": 595.4297571947737,
+  "findings": {
+    "missing_traces": 0,
+    "disconnected_ports": 0,
+    "trace_overlap": 0,
+    "pad_trace": 0,
+    "via_trace": 0,
+    "via_pad": 0,
+    "via_spacing": 0,
+    "contiguous": 0,
+    "via_in_pad": 0,
+    "hole_trace": 0,
+    "width": 0,
+    "ddr_constraints": 6,
+    "ddr_matching": 3,
+    "ddr_package_matching": 0,
+    "ddr_delay_matching": 0
+  },
+  "geometryErrors": [],
+  "validationMs": 445.09279200000003,
+  "ddrSkew": {
+    "U2 byte0": {
+      "lengthsMm": {
+        "/DRAM/DQ0": 9.794650788387049,
+        "/DRAM/DQ1": 8.718305191657988,
+        "/DRAM/DQ2": 12.60678282274301,
+        "/DRAM/DQ3": 7.268305191657987,
+        "/DRAM/DQ4": 14.047461822892318,
+        "/DRAM/DQ5": 8.85028570699745,
+        "/DRAM/DQ6": 13.588153672641486,
+        "/DRAM/DQ7": 10.574726653025651,
+        "/DRAM/SDQM1": 7.748239539759038,
+        "/DRAM/SDQS1P": 13.088371538471927,
+        "/DRAM/SDQS1N": 9.742946861536412
+      },
+      "minLengthMm": 7.268305191657987,
+      "maxLengthMm": 14.047461822892318,
+      "skewMm": 6.779156631234331,
+      "maxSkewMm": 15.093796,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 7.5468969999999995,
+      "referenceDeltaMm": -0.7677403687656685,
+      "matchingStatus": "preserved"
+    },
+    "U2 DQS0": {
+      "lengthsMm": {
+        "/DRAM/SDQS1P": 13.088371538471927,
+        "/DRAM/SDQS1N": 9.742946861536412
+      },
+      "minLengthMm": 9.742946861536412,
+      "maxLengthMm": 13.088371538471927,
+      "skewMm": 3.345424676935515,
+      "maxSkewMm": 0.359685,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 0.3596830000000004,
+      "referenceDeltaMm": 2.9857416769355147,
+      "matchingStatus": "regressed"
+    },
+    "U2 byte1": {
+      "lengthsMm": {
+        "/DRAM/DQ8": 7.682518754031081,
+        "/DRAM/DQ9": 11.408254685319159,
+        "/DRAM/DQ10": 4.684089537243824,
+        "/DRAM/DQ11": 14.937795870085935,
+        "/DRAM/DQ12": 6.39545829510126,
+        "/DRAM/DQ13": 12.601442276647827,
+        "/DRAM/DQ14": 4.948605481358882,
+        "/DRAM/DQ15": 11.738067601604747,
+        "/DRAM/SDQM0": 11.665601665182807,
+        "/DRAM/SDQS0P": 7.440249095389833,
+        "/DRAM/SDQS0N": 8.783666150100082
+      },
+      "minLengthMm": 4.684089537243824,
+      "maxLengthMm": 14.937795870085935,
+      "skewMm": 10.25370633284211,
+      "maxSkewMm": 10.763496,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 6.418863000000002,
+      "referenceDeltaMm": 3.8348433328421088,
+      "matchingStatus": "regressed"
+    },
+    "U2 DQS1": {
+      "lengthsMm": {
+        "/DRAM/SDQS0P": 7.440249095389833,
+        "/DRAM/SDQS0N": 8.783666150100082
+      },
+      "minLengthMm": 7.440249095389833,
+      "maxLengthMm": 8.783666150100082,
+      "skewMm": 1.3434170547102493,
+      "maxSkewMm": 2.615682,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 2.615680000000001,
+      "referenceDeltaMm": -1.2722629452897518,
+      "matchingStatus": "preserved"
+    },
+    "U2 clock": {
+      "lengthsMm": {
+        "/DRAM/SCKP": 7.248092574684441,
+        "/DRAM/SCKN": 6.186692033681626
+      },
+      "minLengthMm": 6.186692033681626,
+      "maxLengthMm": 7.248092574684441,
+      "skewMm": 1.061400541002815,
+      "maxSkewMm": 0.096629,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 0.09662700000000157,
+      "referenceDeltaMm": 0.9647735410028133,
+      "matchingStatus": "regressed"
+    },
+    "U2 address/command": {
+      "lengthsMm": {
+        "/DRAM/SA0": 15.845232717020252,
+        "/DRAM/SA1": 9.029914406108288,
+        "/DRAM/SA10": 6.883203056801707,
+        "/DRAM/SA11": 6.0966418903860085,
+        "/DRAM/SA12": 11.259587087969132,
+        "/DRAM/SA13": 16.139141384933275,
+        "/DRAM/SA14": 13.243644653674258,
+        "/DRAM/SA15": 6.485701049594467,
+        "/DRAM/SA2": 14.484646454661464,
+        "/DRAM/SA3": 20.215658584518504,
+        "/DRAM/SA4": 5.416803508732562,
+        "/DRAM/SA5": 14.280028131046638,
+        "/DRAM/SA6": 13.349130521042495,
+        "/DRAM/SA7": 12.23087766972378,
+        "/DRAM/SA8": 4.558103603600665,
+        "/DRAM/SA9": 11.760138815889716,
+        "/DRAM/SBA0": 17.012581180400932,
+        "/DRAM/SBA1": 5.320026497808438,
+        "/DRAM/SBA2": 10.677485197892638,
+        "/DRAM/SCAS": 14.524417047641242,
+        "/DRAM/SCKE0": 4.441029952095596,
+        "/DRAM/SCKE1": 6.474326013382348,
+        "/DRAM/SCS0": 16.60813041118104,
+        "/DRAM/SCS1": 18.208639494962274,
+        "/DRAM/SODT0": 20.94852292256158,
+        "/DRAM/SODT1": 20.96638259672762,
+        "/DRAM/SRAS": 16.702636552796825,
+        "/DRAM/SWE": 10.705995923927686
+      },
+      "minLengthMm": 4.441029952095596,
+      "maxLengthMm": 20.96638259672762,
+      "skewMm": 16.525352644632022,
+      "maxSkewMm": 31.814684,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 19.717942999999998,
+      "referenceDeltaMm": -3.192590355367976,
+      "matchingStatus": "preserved"
+    }
+  },
+  "ddrConstraints": [
+    {
+      "name": "ADDR_LEN",
+      "nets": [
+        "/DRAM/SA0",
+        "/DRAM/SA1",
+        "/DRAM/SA10",
+        "/DRAM/SA11",
+        "/DRAM/SA12",
+        "/DRAM/SA13",
+        "/DRAM/SA14",
+        "/DRAM/SA15",
+        "/DRAM/SA2",
+        "/DRAM/SA3",
+        "/DRAM/SA4",
+        "/DRAM/SA5",
+        "/DRAM/SA6",
+        "/DRAM/SA7",
+        "/DRAM/SA8",
+        "/DRAM/SA9"
+      ],
+      "sourcePath": "Hardware/H616_DDR3/H616_devboard.kicad_dru",
+      "severity": "error",
+      "maxLengthSkew": 6.35,
+      "skewReference": "mean",
+      "lengthsMm": {
+        "/DRAM/SA0": 15.845232717020252,
+        "/DRAM/SA1": 9.029914406108288,
+        "/DRAM/SA10": 6.883203056801707,
+        "/DRAM/SA11": 6.0966418903860085,
+        "/DRAM/SA12": 11.259587087969132,
+        "/DRAM/SA13": 16.139141384933275,
+        "/DRAM/SA14": 13.243644653674258,
+        "/DRAM/SA15": 6.485701049594467,
+        "/DRAM/SA2": 14.484646454661464,
+        "/DRAM/SA3": 20.215658584518504,
+        "/DRAM/SA4": 5.416803508732562,
+        "/DRAM/SA5": 14.280028131046638,
+        "/DRAM/SA6": 13.349130521042495,
+        "/DRAM/SA7": 12.23087766972378,
+        "/DRAM/SA8": 4.558103603600665,
+        "/DRAM/SA9": 11.760138815889716
+      },
+      "actualMinMm": 4.558103603600665,
+      "actualMaxMm": 20.215658584518504,
+      "actualSkewMm": 8.885755238537053,
+      "marginMm": -2.535755238537053,
+      "routerSkippedNets": [],
+      "status": "exceeded"
+    },
+    {
+      "name": "L_BYTE_LANE_LEN",
+      "nets": [
+        "/DRAM/DQ0",
+        "/DRAM/DQ2",
+        "/DRAM/DQ3",
+        "/DRAM/DQ4",
+        "/DRAM/DQ5",
+        "/DRAM/DQ6",
+        "/DRAM/DQ7"
+      ],
+      "sourcePath": "Hardware/H616_DDR3/H616_devboard.kicad_dru",
+      "severity": "error",
+      "maxLengthSkew": 2.54,
+      "skewReference": "mean",
+      "lengthsMm": {
+        "/DRAM/DQ0": 9.794650788387049,
+        "/DRAM/DQ2": 12.60678282274301,
+        "/DRAM/DQ3": 7.268305191657987,
+        "/DRAM/DQ4": 14.047461822892318,
+        "/DRAM/DQ5": 8.85028570699745,
+        "/DRAM/DQ6": 13.588153672641486,
+        "/DRAM/DQ7": 10.574726653025651
+      },
+      "actualMinMm": 7.268305191657987,
+      "actualMaxMm": 14.047461822892318,
+      "actualSkewMm": 3.6931757595341477,
+      "marginMm": -1.1531757595341476,
+      "routerSkippedNets": [],
+      "status": "exceeded"
+    },
+    {
+      "name": "H_BYTE_LANE_LEN",
+      "nets": [
+        "/DRAM/DQ1",
+        "/DRAM/DQ10",
+        "/DRAM/DQ11",
+        "/DRAM/DQ12",
+        "/DRAM/DQ13",
+        "/DRAM/DQ14",
+        "/DRAM/DQ15",
+        "/DRAM/DQ8",
+        "/DRAM/DQ9"
+      ],
+      "sourcePath": "Hardware/H616_DDR3/H616_devboard.kicad_dru",
+      "severity": "error",
+      "maxLengthSkew": 2.54,
+      "skewReference": "mean",
+      "lengthsMm": {
+        "/DRAM/DQ1": 8.718305191657988,
+        "/DRAM/DQ10": 4.684089537243824,
+        "/DRAM/DQ11": 14.937795870085935,
+        "/DRAM/DQ12": 6.39545829510126,
+        "/DRAM/DQ13": 12.601442276647827,
+        "/DRAM/DQ14": 4.948605481358882,
+        "/DRAM/DQ15": 11.738067601604747,
+        "/DRAM/DQ8": 7.682518754031081,
+        "/DRAM/DQ9": 11.408254685319159
+      },
+      "actualMinMm": 4.684089537243824,
+      "actualMaxMm": 14.937795870085935,
+      "actualSkewMm": 5.702847237524743,
+      "marginMm": -3.162847237524743,
+      "routerSkippedNets": [],
+      "status": "exceeded"
+    },
+    {
+      "name": "INTER_CLASS_1",
+      "nets": [
+        "/DRAM/DQ0",
+        "/DRAM/DQ2",
+        "/DRAM/DQ3",
+        "/DRAM/DQ4",
+        "/DRAM/DQ5",
+        "/DRAM/DQ6",
+        "/DRAM/DQ7",
+        "/DRAM/SA0",
+        "/DRAM/SA1",
+        "/DRAM/SA10",
+        "/DRAM/SA11",
+        "/DRAM/SA12",
+        "/DRAM/SA13",
+        "/DRAM/SA14",
+        "/DRAM/SA15",
+        "/DRAM/SA2",
+        "/DRAM/SA3",
+        "/DRAM/SA4",
+        "/DRAM/SA5",
+        "/DRAM/SA6",
+        "/DRAM/SA7",
+        "/DRAM/SA8",
+        "/DRAM/SA9"
+      ],
+      "sourcePath": "Hardware/H616_DDR3/H616_devboard.kicad_dru",
+      "severity": "warning",
+      "maxLengthSkew": 4.445,
+      "skewReference": "mean",
+      "sourceCondition": "A.NetClass == 'DDR3_ADDR' || B.NetClass == 'DDR3_DATA_LB",
+      "appliedCondition": "A.NetClass == 'DDR3_ADDR' || A.NetClass == 'DDR3_DATA_LB'",
+      "assessmentOnly": true,
+      "sourceSeverity": "error",
+      "derivation": "Comparison-only interpretation of a malformed source selector. Preserve its numeric target and named class union, but do not turn a rule the original project could not apply into a new hard requirement.",
+      "lengthsMm": {
+        "/DRAM/DQ0": 9.794650788387049,
+        "/DRAM/DQ2": 12.60678282274301,
+        "/DRAM/DQ3": 7.268305191657987,
+        "/DRAM/DQ4": 14.047461822892318,
+        "/DRAM/DQ5": 8.85028570699745,
+        "/DRAM/DQ6": 13.588153672641486,
+        "/DRAM/DQ7": 10.574726653025651,
+        "/DRAM/SA0": 15.845232717020252,
+        "/DRAM/SA1": 9.029914406108288,
+        "/DRAM/SA10": 6.883203056801707,
+        "/DRAM/SA11": 6.0966418903860085,
+        "/DRAM/SA12": 11.259587087969132,
+        "/DRAM/SA13": 16.139141384933275,
+        "/DRAM/SA14": 13.243644653674258,
+        "/DRAM/SA15": 6.485701049594467,
+        "/DRAM/SA2": 14.484646454661464,
+        "/DRAM/SA3": 20.215658584518504,
+        "/DRAM/SA4": 5.416803508732562,
+        "/DRAM/SA5": 14.280028131046638,
+        "/DRAM/SA6": 13.349130521042495,
+        "/DRAM/SA7": 12.23087766972378,
+        "/DRAM/SA8": 4.558103603600665,
+        "/DRAM/SA9": 11.760138815889716
+      },
+      "actualMinMm": 4.558103603600665,
+      "actualMaxMm": 20.215658584518504,
+      "actualSkewMm": 8.997883793472932,
+      "marginMm": -4.552883793472931,
+      "routerSkippedNets": [],
+      "status": "exceeded"
+    },
+    {
+      "name": "INTER_CLASS_2",
+      "nets": [
+        "/DRAM/DQ1",
+        "/DRAM/DQ10",
+        "/DRAM/DQ11",
+        "/DRAM/DQ12",
+        "/DRAM/DQ13",
+        "/DRAM/DQ14",
+        "/DRAM/DQ15",
+        "/DRAM/DQ8",
+        "/DRAM/DQ9",
+        "/DRAM/SA0",
+        "/DRAM/SA1",
+        "/DRAM/SA10",
+        "/DRAM/SA11",
+        "/DRAM/SA12",
+        "/DRAM/SA13",
+        "/DRAM/SA14",
+        "/DRAM/SA15",
+        "/DRAM/SA2",
+        "/DRAM/SA3",
+        "/DRAM/SA4",
+        "/DRAM/SA5",
+        "/DRAM/SA6",
+        "/DRAM/SA7",
+        "/DRAM/SA8",
+        "/DRAM/SA9"
+      ],
+      "sourcePath": "Hardware/H616_DDR3/H616_devboard.kicad_dru",
+      "severity": "warning",
+      "maxLengthSkew": 4.445,
+      "skewReference": "mean",
+      "sourceCondition": "A.NetClass == 'DDR3_ADDR' || B.NetClass == 'DDR3_DATA_HB",
+      "appliedCondition": "A.NetClass == 'DDR3_ADDR' || A.NetClass == 'DDR3_DATA_HB'",
+      "assessmentOnly": true,
+      "sourceSeverity": "error",
+      "derivation": "Comparison-only interpretation of a malformed source selector. Preserve its numeric target and named class union, but do not turn a rule the original project could not apply into a new hard requirement.",
+      "lengthsMm": {
+        "/DRAM/DQ1": 8.718305191657988,
+        "/DRAM/DQ10": 4.684089537243824,
+        "/DRAM/DQ11": 14.937795870085935,
+        "/DRAM/DQ12": 6.39545829510126,
+        "/DRAM/DQ13": 12.601442276647827,
+        "/DRAM/DQ14": 4.948605481358882,
+        "/DRAM/DQ15": 11.738067601604747,
+        "/DRAM/DQ8": 7.682518754031081,
+        "/DRAM/DQ9": 11.408254685319159,
+        "/DRAM/SA0": 15.845232717020252,
+        "/DRAM/SA1": 9.029914406108288,
+        "/DRAM/SA10": 6.883203056801707,
+        "/DRAM/SA11": 6.0966418903860085,
+        "/DRAM/SA12": 11.259587087969132,
+        "/DRAM/SA13": 16.139141384933275,
+        "/DRAM/SA14": 13.243644653674258,
+        "/DRAM/SA15": 6.485701049594467,
+        "/DRAM/SA2": 14.484646454661464,
+        "/DRAM/SA3": 20.215658584518504,
+        "/DRAM/SA4": 5.416803508732562,
+        "/DRAM/SA5": 14.280028131046638,
+        "/DRAM/SA6": 13.349130521042495,
+        "/DRAM/SA7": 12.23087766972378,
+        "/DRAM/SA8": 4.558103603600665,
+        "/DRAM/SA9": 11.760138815889716
+      },
+      "actualMinMm": 4.558103603600665,
+      "actualMaxMm": 20.215658584518504,
+      "actualSkewMm": 9.639938935368347,
+      "marginMm": -5.194938935368347,
+      "routerSkippedNets": [],
+      "status": "exceeded"
+    },
+    {
+      "name": "INTER_CLASS_3",
+      "nets": [
+        "/DRAM/DQ0",
+        "/DRAM/DQ1",
+        "/DRAM/DQ10",
+        "/DRAM/DQ11",
+        "/DRAM/DQ12",
+        "/DRAM/DQ13",
+        "/DRAM/DQ14",
+        "/DRAM/DQ15",
+        "/DRAM/DQ2",
+        "/DRAM/DQ3",
+        "/DRAM/DQ4",
+        "/DRAM/DQ5",
+        "/DRAM/DQ6",
+        "/DRAM/DQ7",
+        "/DRAM/DQ8",
+        "/DRAM/DQ9"
+      ],
+      "sourcePath": "Hardware/H616_DDR3/H616_devboard.kicad_dru",
+      "severity": "warning",
+      "maxLengthSkew": 3.175,
+      "skewReference": "mean",
+      "sourceCondition": "A.NetClass == 'DDR3_DATA_LB' || B.NetClass == 'DDR3_DATA_HB",
+      "appliedCondition": "A.NetClass == 'DDR3_DATA_LB' || A.NetClass == 'DDR3_DATA_HB'",
+      "assessmentOnly": true,
+      "sourceSeverity": "error",
+      "derivation": "Comparison-only interpretation of a malformed source selector. Preserve its numeric target and named class union, but do not turn a rule the original project could not apply into a new hard requirement.",
+      "lengthsMm": {
+        "/DRAM/DQ0": 9.794650788387049,
+        "/DRAM/DQ1": 8.718305191657988,
+        "/DRAM/DQ10": 4.684089537243824,
+        "/DRAM/DQ11": 14.937795870085935,
+        "/DRAM/DQ12": 6.39545829510126,
+        "/DRAM/DQ13": 12.601442276647827,
+        "/DRAM/DQ14": 4.948605481358882,
+        "/DRAM/DQ15": 11.738067601604747,
+        "/DRAM/DQ2": 12.60678282274301,
+        "/DRAM/DQ3": 7.268305191657987,
+        "/DRAM/DQ4": 14.047461822892318,
+        "/DRAM/DQ5": 8.85028570699745,
+        "/DRAM/DQ6": 13.588153672641486,
+        "/DRAM/DQ7": 10.574726653025651,
+        "/DRAM/DQ8": 7.682518754031081,
+        "/DRAM/DQ9": 11.408254685319159
+      },
+      "actualMinMm": 4.684089537243824,
+      "actualMaxMm": 14.937795870085935,
+      "actualSkewMm": 5.306216984718406,
+      "marginMm": -2.1312169847184066,
+      "routerSkippedNets": [],
+      "status": "exceeded"
+    },
+    {
+      "name": "U2 byte0 DQ/DM to DQS (original matching)",
+      "nets": [
+        "/DRAM/DQ0",
+        "/DRAM/DQ1",
+        "/DRAM/DQ2",
+        "/DRAM/DQ3",
+        "/DRAM/DQ4",
+        "/DRAM/DQ5",
+        "/DRAM/DQ6",
+        "/DRAM/DQ7",
+        "/DRAM/SDQM1",
+        "/DRAM/SDQS1P",
+        "/DRAM/SDQS1N"
+      ],
+      "memoryRef": "U2",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "Hardware/H616_DDR3/H616_devboard.kicad_pcb",
+      "sourceSha256": "000e11b99a3446da47099c9f1c698cb2266668149edc368152b7d63dcc8a530d",
+      "severity": "error",
+      "maxLengthSkew": 7.546898,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "skewReference": "references",
+      "referenceNets": [
+        "/DRAM/SDQS1P",
+        "/DRAM/SDQS1N"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/DRAM/DQ0": 9.794650788387049,
+        "/DRAM/DQ1": 8.718305191657988,
+        "/DRAM/DQ2": 12.60678282274301,
+        "/DRAM/DQ3": 7.268305191657987,
+        "/DRAM/DQ4": 14.047461822892318,
+        "/DRAM/DQ5": 8.85028570699745,
+        "/DRAM/DQ6": 13.588153672641486,
+        "/DRAM/DQ7": 10.574726653025651,
+        "/DRAM/SDQM1": 7.748239539759038,
+        "/DRAM/SDQS1P": 13.088371538471927,
+        "/DRAM/SDQS1N": 9.742946861536412
+      },
+      "actualMinMm": 7.268305191657987,
+      "actualMaxMm": 14.047461822892318,
+      "actualSkewMm": 5.82006634681394,
+      "marginMm": 1.7268316531860597,
+      "routerSkippedNets": [],
+      "status": "met"
+    },
+    {
+      "name": "U2 DQS0 pair (original matching)",
+      "nets": [
+        "/DRAM/SDQS1P",
+        "/DRAM/SDQS1N"
+      ],
+      "memoryRef": "U2",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "Hardware/H616_DDR3/H616_devboard.kicad_pcb",
+      "sourceSha256": "000e11b99a3446da47099c9f1c698cb2266668149edc368152b7d63dcc8a530d",
+      "severity": "error",
+      "maxLengthSkew": 0.359685,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "lengthsMm": {
+        "/DRAM/SDQS1P": 13.088371538471927,
+        "/DRAM/SDQS1N": 9.742946861536412
+      },
+      "actualMinMm": 9.742946861536412,
+      "actualMaxMm": 13.088371538471927,
+      "actualSkewMm": 3.345424676935515,
+      "marginMm": -2.9857396769355153,
+      "routerSkippedNets": [],
+      "status": "exceeded"
+    },
+    {
+      "name": "U2 byte1 DQ/DM to DQS (original matching)",
+      "nets": [
+        "/DRAM/DQ8",
+        "/DRAM/DQ9",
+        "/DRAM/DQ10",
+        "/DRAM/DQ11",
+        "/DRAM/DQ12",
+        "/DRAM/DQ13",
+        "/DRAM/DQ14",
+        "/DRAM/DQ15",
+        "/DRAM/SDQM0",
+        "/DRAM/SDQS0P",
+        "/DRAM/SDQS0N"
+      ],
+      "memoryRef": "U2",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "Hardware/H616_DDR3/H616_devboard.kicad_pcb",
+      "sourceSha256": "000e11b99a3446da47099c9f1c698cb2266668149edc368152b7d63dcc8a530d",
+      "severity": "error",
+      "maxLengthSkew": 5.381748,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "skewReference": "references",
+      "referenceNets": [
+        "/DRAM/SDQS0P",
+        "/DRAM/SDQS0N"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/DRAM/DQ8": 7.682518754031081,
+        "/DRAM/DQ9": 11.408254685319159,
+        "/DRAM/DQ10": 4.684089537243824,
+        "/DRAM/DQ11": 14.937795870085935,
+        "/DRAM/DQ12": 6.39545829510126,
+        "/DRAM/DQ13": 12.601442276647827,
+        "/DRAM/DQ14": 4.948605481358882,
+        "/DRAM/DQ15": 11.738067601604747,
+        "/DRAM/SDQM0": 11.665601665182807,
+        "/DRAM/SDQS0P": 7.440249095389833,
+        "/DRAM/SDQS0N": 8.783666150100082
+      },
+      "actualMinMm": 4.684089537243824,
+      "actualMaxMm": 14.937795870085935,
+      "actualSkewMm": 7.497546774696103,
+      "marginMm": -2.1157987746961027,
+      "routerSkippedNets": [],
+      "status": "exceeded"
+    },
+    {
+      "name": "U2 DQS1 pair (original matching)",
+      "nets": [
+        "/DRAM/SDQS0P",
+        "/DRAM/SDQS0N"
+      ],
+      "memoryRef": "U2",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "Hardware/H616_DDR3/H616_devboard.kicad_pcb",
+      "sourceSha256": "000e11b99a3446da47099c9f1c698cb2266668149edc368152b7d63dcc8a530d",
+      "severity": "error",
+      "maxLengthSkew": 2.615682,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "lengthsMm": {
+        "/DRAM/SDQS0P": 7.440249095389833,
+        "/DRAM/SDQS0N": 8.783666150100082
+      },
+      "actualMinMm": 7.440249095389833,
+      "actualMaxMm": 8.783666150100082,
+      "actualSkewMm": 1.3434170547102493,
+      "marginMm": 1.2722649452897508,
+      "routerSkippedNets": [],
+      "status": "met"
+    },
+    {
+      "name": "U2 clock pair (original matching)",
+      "nets": [
+        "/DRAM/SCKP",
+        "/DRAM/SCKN"
+      ],
+      "memoryRef": "U2",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "Hardware/H616_DDR3/H616_devboard.kicad_pcb",
+      "sourceSha256": "000e11b99a3446da47099c9f1c698cb2266668149edc368152b7d63dcc8a530d",
+      "severity": "error",
+      "maxLengthSkew": 0.096629,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "lengthsMm": {
+        "/DRAM/SCKP": 7.248092574684441,
+        "/DRAM/SCKN": 6.186692033681626
+      },
+      "actualMinMm": 6.186692033681626,
+      "actualMaxMm": 7.248092574684441,
+      "actualSkewMm": 1.061400541002815,
+      "marginMm": -0.9647715410028149,
+      "routerSkippedNets": [
+        "/DRAM/SCKP",
+        "/DRAM/SCKN"
+      ],
+      "status": "exceeded"
+    },
+    {
+      "name": "U2 address/command to CK (original matching)",
+      "nets": [
+        "/DRAM/SA0",
+        "/DRAM/SA1",
+        "/DRAM/SA10",
+        "/DRAM/SA11",
+        "/DRAM/SA12",
+        "/DRAM/SA13",
+        "/DRAM/SA14",
+        "/DRAM/SA15",
+        "/DRAM/SA2",
+        "/DRAM/SA3",
+        "/DRAM/SA4",
+        "/DRAM/SA5",
+        "/DRAM/SA6",
+        "/DRAM/SA7",
+        "/DRAM/SA8",
+        "/DRAM/SA9",
+        "/DRAM/SBA0",
+        "/DRAM/SBA1",
+        "/DRAM/SBA2",
+        "/DRAM/SCAS",
+        "/DRAM/SCKE0",
+        "/DRAM/SCKE1",
+        "/DRAM/SCS0",
+        "/DRAM/SCS1",
+        "/DRAM/SODT0",
+        "/DRAM/SODT1",
+        "/DRAM/SRAS",
+        "/DRAM/SWE",
+        "/DRAM/SCKP",
+        "/DRAM/SCKN"
+      ],
+      "memoryRef": "U2",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "Hardware/H616_DDR3/H616_devboard.kicad_pcb",
+      "sourceSha256": "000e11b99a3446da47099c9f1c698cb2266668149edc368152b7d63dcc8a530d",
+      "severity": "error",
+      "maxLengthSkew": 15.907342,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "skewReference": "references",
+      "referenceNets": [
+        "/DRAM/SCKP",
+        "/DRAM/SCKN"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/DRAM/SA0": 15.845232717020252,
+        "/DRAM/SA1": 9.029914406108288,
+        "/DRAM/SA10": 6.883203056801707,
+        "/DRAM/SA11": 6.0966418903860085,
+        "/DRAM/SA12": 11.259587087969132,
+        "/DRAM/SA13": 16.139141384933275,
+        "/DRAM/SA14": 13.243644653674258,
+        "/DRAM/SA15": 6.485701049594467,
+        "/DRAM/SA2": 14.484646454661464,
+        "/DRAM/SA3": 20.215658584518504,
+        "/DRAM/SA4": 5.416803508732562,
+        "/DRAM/SA5": 14.280028131046638,
+        "/DRAM/SA6": 13.349130521042495,
+        "/DRAM/SA7": 12.23087766972378,
+        "/DRAM/SA8": 4.558103603600665,
+        "/DRAM/SA9": 11.760138815889716,
+        "/DRAM/SBA0": 17.012581180400932,
+        "/DRAM/SBA1": 5.320026497808438,
+        "/DRAM/SBA2": 10.677485197892638,
+        "/DRAM/SCAS": 14.524417047641242,
+        "/DRAM/SCKE0": 4.441029952095596,
+        "/DRAM/SCKE1": 6.474326013382348,
+        "/DRAM/SCS0": 16.60813041118104,
+        "/DRAM/SCS1": 18.208639494962274,
+        "/DRAM/SODT0": 20.94852292256158,
+        "/DRAM/SODT1": 20.96638259672762,
+        "/DRAM/SRAS": 16.702636552796825,
+        "/DRAM/SWE": 10.705995923927686,
+        "/DRAM/SCKP": 7.248092574684441,
+        "/DRAM/SCKN": 6.186692033681626
+      },
+      "actualMinMm": 4.441029952095596,
+      "actualMaxMm": 20.96638259672762,
+      "actualSkewMm": 14.779690563045992,
+      "marginMm": 1.1276514369540074,
+      "routerSkippedNets": [
+        "/DRAM/SCKP",
+        "/DRAM/SCKN"
+      ],
+      "status": "met"
+    }
+  ],
+  "ddrConstraintNotes": [
+    "Necessary DQ/DM-to-DQS, P/N and address/control-to-CK relationships without published numeric budgets use this board's original measured mismatch as benchmark preservation targets. No half-H3 budgets, cross-byte equalization or unverified DQS-to-CK rule is added. All original vendor/project requirements remain separate. Full paths sum both sides of series resistors."
+  ],
+  "ddrRoutingTargets": [
+    {
+      "name": "L_BYTE_LANE_LEN",
+      "group": "byte0",
+      "connections": [
+        ".U1 > .pin275",
+        ".U1 > .pin224",
+        ".U1 > .pin226",
+        ".U1 > .pin191",
+        ".U1 > .pin209",
+        ".U1 > .pin208",
+        ".U1 > .pin192"
+      ],
+      "maxLengthSkew": 5.08
+    },
+    {
+      "name": "H_BYTE_LANE_LEN",
+      "group": "byte0",
+      "connections": [
+        ".U1 > .pin210",
+        ".U1 > .pin256",
+        ".U1 > .pin206",
+        ".U1 > .pin235",
+        ".U1 > .pin190",
+        ".U1 > .pin255",
+        ".U1 > .pin189",
+        ".U1 > .pin237",
+        ".U1 > .pin205"
+      ],
+      "maxLengthSkew": 5.08
+    },
+    {
+      "name": "ADDR_LEN",
+      "group": "remaining",
+      "connections": [
+        ".U1 > .pin218",
+        ".U1 > .pin229",
+        ".U1 > .pin270",
+        ".U1 > .pin268",
+        ".U1 > .pin217",
+        ".U1 > .pin230",
+        ".U1 > .pin216",
+        ".U1 > .pin269",
+        ".U1 > .pin250",
+        ".U1 > .pin231",
+        ".U1 > .pin267",
+        ".U1 > .pin232",
+        ".U1 > .pin198",
+        ".U1 > .pin252",
+        ".U1 > .pin281",
+        ".U1 > .pin251"
+      ],
+      "maxLengthSkew": 12.7
+    },
+    {
+      "name": "DDR_original_U2_address_command",
+      "group": "remaining",
+      "connections": [
+        ".U1 > .pin219",
+        ".U1 > .pin266",
+        ".U1 > .pin271",
+        ".U1 > .pin200",
+        ".U1 > .pin280",
+        ".U1 > .pin215",
+        ".U1 > .pin220",
+        ".U1 > .pin202",
+        ".U1 > .pin203",
+        ".U1 > .pin204",
+        ".U1 > .pin248",
+        ".U1 > .pin283"
+      ],
+      "minLength": 27.34692,
+      "maxLengthSkew": 19.717944
+    },
+    {
+      "name": "DDR_original_U2_byte1",
+      "group": "byte1",
+      "connections": [
+        ".U1 > .pin253"
+      ],
+      "minLength": 16.785873000000002,
+      "maxLengthSkew": 6.418864000000002
+    },
+    {
+      "name": "DDR_original_U2_byte0",
+      "group": "byte0",
+      "connections": [
+        ".U1 > .pin223"
+      ],
+      "minLength": 16.860838,
+      "maxLengthSkew": 7.546898
+    },
+    {
+      "name": "U2 DQS1 pair (original matching)",
+      "group": "byte1",
+      "connections": [
+        ".U1 > .pin221",
+        ".U1 > .pin222"
+      ],
+      "minLength": 16.785873000000002,
+      "maxLengthSkew": 2.6156810000000013
+    },
+    {
+      "name": "U2 DQS0 pair (original matching)",
+      "group": "byte0",
+      "connections": [
+        ".U1 > .pin274",
+        ".U1 > .pin254"
+      ],
+      "minLength": 16.860838,
+      "maxLengthSkew": 0.3596840000000004
+    }
+  ],
+  "ddrLaneAudit": {
+    "lanes": [
+      {
+        "group": "U2 byte0",
+        "signals": [
+          "/DRAM/DQ0",
+          "/DRAM/DQ1",
+          "/DRAM/DQ2",
+          "/DRAM/DQ3",
+          "/DRAM/DQ4",
+          "/DRAM/DQ5",
+          "/DRAM/DQ6",
+          "/DRAM/DQ7",
+          "/DRAM/SDQM1",
+          "/DRAM/SDQS1P",
+          "/DRAM/SDQS1N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "L_BYTE_LANE_LEN",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 2.54,
+            "unit": "mm"
+          },
+          {
+            "name": "H_BYTE_LANE_LEN",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 2.54,
+            "unit": "mm"
+          },
+          {
+            "name": "INTER_CLASS_1",
+            "basis": "reference",
+            "severity": "warning",
+            "maxSkew": 4.445,
+            "unit": "mm"
+          },
+          {
+            "name": "INTER_CLASS_2",
+            "basis": "reference",
+            "severity": "warning",
+            "maxSkew": 4.445,
+            "unit": "mm"
+          },
+          {
+            "name": "INTER_CLASS_3",
+            "basis": "reference",
+            "severity": "warning",
+            "maxSkew": 3.175,
+            "unit": "mm"
+          },
+          {
+            "name": "U2 byte0 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 7.546898,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 DQS0",
+        "signals": [
+          "/DRAM/SDQS1P",
+          "/DRAM/SDQS1N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U2 byte0 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 7.546898,
+            "unit": "mm"
+          },
+          {
+            "name": "U2 DQS0 pair (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 0.359685,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 byte1",
+        "signals": [
+          "/DRAM/DQ8",
+          "/DRAM/DQ9",
+          "/DRAM/DQ10",
+          "/DRAM/DQ11",
+          "/DRAM/DQ12",
+          "/DRAM/DQ13",
+          "/DRAM/DQ14",
+          "/DRAM/DQ15",
+          "/DRAM/SDQM0",
+          "/DRAM/SDQS0P",
+          "/DRAM/SDQS0N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "H_BYTE_LANE_LEN",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 2.54,
+            "unit": "mm"
+          },
+          {
+            "name": "INTER_CLASS_2",
+            "basis": "reference",
+            "severity": "warning",
+            "maxSkew": 4.445,
+            "unit": "mm"
+          },
+          {
+            "name": "INTER_CLASS_3",
+            "basis": "reference",
+            "severity": "warning",
+            "maxSkew": 3.175,
+            "unit": "mm"
+          },
+          {
+            "name": "U2 byte1 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 5.381748,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 DQS1",
+        "signals": [
+          "/DRAM/SDQS0P",
+          "/DRAM/SDQS0N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U2 byte1 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 5.381748,
+            "unit": "mm"
+          },
+          {
+            "name": "U2 DQS1 pair (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 2.615682,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 clock",
+        "signals": [
+          "/DRAM/SCKP",
+          "/DRAM/SCKN"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U2 clock pair (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 0.096629,
+            "unit": "mm"
+          },
+          {
+            "name": "U2 address/command to CK (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 15.907342,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 address/command",
+        "signals": [
+          "/DRAM/SA0",
+          "/DRAM/SA1",
+          "/DRAM/SA10",
+          "/DRAM/SA11",
+          "/DRAM/SA12",
+          "/DRAM/SA13",
+          "/DRAM/SA14",
+          "/DRAM/SA15",
+          "/DRAM/SA2",
+          "/DRAM/SA3",
+          "/DRAM/SA4",
+          "/DRAM/SA5",
+          "/DRAM/SA6",
+          "/DRAM/SA7",
+          "/DRAM/SA8",
+          "/DRAM/SA9",
+          "/DRAM/SBA0",
+          "/DRAM/SBA1",
+          "/DRAM/SBA2",
+          "/DRAM/SCAS",
+          "/DRAM/SCKE0",
+          "/DRAM/SCKE1",
+          "/DRAM/SCS0",
+          "/DRAM/SCS1",
+          "/DRAM/SODT0",
+          "/DRAM/SODT1",
+          "/DRAM/SRAS",
+          "/DRAM/SWE"
+        ],
+        "requirement": "Address/control to associated CK",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "ADDR_LEN",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 6.35,
+            "unit": "mm"
+          },
+          {
+            "name": "INTER_CLASS_1",
+            "basis": "reference",
+            "severity": "warning",
+            "maxSkew": 4.445,
+            "unit": "mm"
+          },
+          {
+            "name": "INTER_CLASS_2",
+            "basis": "reference",
+            "severity": "warning",
+            "maxSkew": 4.445,
+            "unit": "mm"
+          },
+          {
+            "name": "U2 address/command to CK (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 15.907342,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      }
+    ],
+    "relationships": [
+      {
+        "memory": "U2",
+        "relationship": "Between byte strobes",
+        "decision": "No additional cross-byte equalization target; bytes retain their independent matching goals."
+      },
+      {
+        "memory": "U2",
+        "relationship": "DQS to clock",
+        "decision": "No separate DQS-to-CK cap added: the reference does not publish one."
+      }
+    ],
+    "excludedSignals": [
+      {
+        "signal": "/DRAM/SRST",
+        "decision": "Asynchronous RESET: no new lane-skew limit; retain only any explicit original-project rule",
+        "originalChecks": []
+      }
+    ]
+  }
+}
