@@ -1,0 +1,67 @@
+name: Glider matching - bus-lanes requests in a chosen order
+
+on:
+  push:
+    branches: [ci/glider-matching]
+    paths: ['harness/glider-chain.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: address-first
+            order: request-address-command request-byte0 request-byte1
+          - name: core-order
+            order: request-byte0 request-byte1 request-address-command
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Read the run configuration
+        id: cfg
+        run: |
+          cd harness-repo
+          cat harness/glider-chain.trigger
+          for key in ref run_label; do
+            echo "$key=$(grep "^$key=" harness/glider-chain.trigger | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/bus-lanes-solver
+          ref: ${{ steps.cfg.outputs.ref }}
+          path: bl
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.3'
+      - name: Route the chain
+        run: |
+          cd bl
+          git log --oneline -1
+          bun install --ignore-scripts > /dev/null 2>&1
+          cp ../harness-repo/harness/glider/chain.ts .
+          mkdir -p ../out
+          requests=""
+          for request in ${{ matrix.order }}; do requests="$requests ../harness-repo/harness/glider/$request.srj.json.gz"; done
+          timeout 2700 bun chain.ts ../out $requests > ../out/chain.log 2>&1 || echo "exit $?" >> ../out/chain.log
+          grep -E "^CHAIN|rror|exit" ../out/chain.log | cut -c1-500
+      - name: Publish results
+        if: always()
+        run: |
+          dest=pub/chain/${{ steps.cfg.outputs.run_label }}/${{ matrix.name }}
+          mkdir -p "$dest" && cp -r out/. "$dest"/ 2>/dev/null || true
+          git -C bl rev-parse HEAD > "$dest/bus-lanes-commit.txt"
+          ls -la "$dest"
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5 6 7 8; do
+            if git fetch -q origin glider-matching/results 2>/dev/null; then git checkout -q -B r FETCH_HEAD; else git checkout -q --orphan r && git rm -rqf . ; fi
+            cp -r ../pub/. . && git add -A chain && git commit -qm "chain ${{ steps.cfg.outputs.run_label }} ${{ matrix.name }}" && git push -q origin HEAD:glider-matching/results && break
+            sleep $((RANDOM % 10 + 3))
+          done
