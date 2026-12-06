@@ -1,0 +1,76 @@
+name: Glider matching - bus-lanes diagnosis of the failing phase
+
+on:
+  push:
+    branches: [ci/glider-matching]
+    paths: ['harness/glider-diag.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: pinned-0.0.70
+            ref: e0a0c9f
+          - name: main
+            ref: main
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Read the run configuration
+        id: cfg
+        run: |
+          cd harness-repo
+          cat harness/glider-diag.trigger
+          for key in input run_label overlay; do
+            echo "$key=$(grep "^$key=" harness/glider-diag.trigger | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/bus-lanes-solver
+          ref: ${{ matrix.ref }}
+          path: bl
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.3'
+      - name: Diagnose
+        run: |
+          cd bl
+          git checkout -q ${{ matrix.ref }}
+          git log --oneline -1
+          bun install --ignore-scripts > /dev/null 2>&1
+          overlay=../harness-repo/harness/glider/overlay/${{ steps.cfg.outputs.overlay }}
+          if [ -n "${{ steps.cfg.outputs.overlay }}" ] && [ -d "$overlay" ]; then cp -rv "$overlay"/. .; fi
+          python3 - <<'EOF'
+          path = "lib/bus-lanes-pipeline-solver.ts"
+          source = open(path).read()
+          anchor = "    } catch (error) {\n      if (this.acceptedTraces) {"
+          assert source.count(anchor) == 1
+          open(path, "w").write(source.replace(anchor, "    } catch (error) {\n      console.log(`DIAG caught attempt=${this.attempt} phase=${this.phase} childFailed=${this.child?.failed} childCode=${this.child?.failureCode}: ${error}`)\n      if (this.acceptedTraces) {"))
+          EOF
+          cp ../harness-repo/harness/glider/diag.ts .
+          mkdir -p ../out
+          timeout 1800 bun diag.ts ../harness-repo/harness/glider/${{ steps.cfg.outputs.input }} ../out > ../out/diag.log 2>&1 || echo "exit $?" >> ../out/diag.log
+          grep -E "^DIAG|rror|exit" ../out/diag.log | cut -c1-600 | head -200
+      - name: Publish results
+        if: always()
+        run: |
+          dest=pub/diag/${{ steps.cfg.outputs.run_label }}/${{ matrix.name }}
+          mkdir -p "$dest" && cp -r out/. "$dest"/ 2>/dev/null || true
+          git -C bl rev-parse HEAD > "$dest/bus-lanes-commit.txt"
+          ls -la "$dest"
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5 6 7 8; do
+            if git fetch -q origin glider-matching/results 2>/dev/null; then git checkout -q -B r FETCH_HEAD; else git checkout -q --orphan r && git rm -rqf . ; fi
+            cp -r ../pub/. . && git add -A diag && git commit -qm "diag ${{ steps.cfg.outputs.run_label }} ${{ matrix.name }}" && git push -q origin HEAD:glider-matching/results && break
+            sleep $((RANDOM % 10 + 3))
+          done
