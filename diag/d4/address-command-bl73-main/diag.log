@@ -1,0 +1,36 @@
+DIAG options={"smoothTuning":true,"denseSearch":true} MAX_ITERATIONS=800000
+DIAG no-local-via source_net_8
+DIAG no-local-via source_net_43
+DIAG dogbones attempt=0 strategy=preferred escapes=40 targets={"source_net_0":"inner2","source_net_1":"inner2","source_net_2":"inner2","source_net_3":"inner2","source_net_4":"inner2","source_net_5":"inner2","source_net_6":"inner2","source_net_7":"inner2","source_net_8":"inner2","source_net_9":"inner2","source_net_10":"inner2","source_net_11":"inner2","source_net_12":"inner2","source_net_13":"inner2","source_net_14":"inner2","source_net_15":"inner2","source_net_16":"inner2","source_net_17":"inner2","source_net_18":"inner2","source_net_42":"inner2","source_net_43":"inner2","source_net_48":"inner2"} native=["source_net_8","source_net_43"]
+DIAG t=1.36s step=1 iter=1 attempt=0 phase=lanes_route strategy=preferred stage=all_signals
+DIAG t=1.36s new child connections=22 MAX_ITERATIONS=799999
+DIAG negotiate iteration=0 pass=0 queue=22 routed=[] visits=[] limit=35.31 layers={}
+DIAG beat t=15.02s step=26583 iter=26583 phase=lanes_route childPhase=route lane=15/22 pass=91 conflicts=7
+DIAG beat t=30.02s step=44034 iter=44034 phase=lanes_route childPhase=route lane=15/22 pass=116 conflicts=7
+DIAG beat t=45.10s step=64514 iter=64514 phase=lanes_route childPhase=route lane=12/22 pass=149 conflicts=10
+DIAG beat t=60.10s step=81056 iter=81056 phase=lanes_route childPhase=route lane=14/22 pass=171 conflicts=8
+DIAG beat t=75.11s step=98533 iter=98533 phase=lanes_route childPhase=route lane=11/22 pass=196 conflicts=11
+DIAG beat t=90.12s step=115186 iter=115186 phase=lanes_route childPhase=route lane=15/22 pass=222 conflicts=7
+DIAG beat t=105.22s step=132545 iter=132545 phase=lanes_route childPhase=route lane=13/22 pass=252 conflicts=9
+DIAG beat t=120.24s step=150539 iter=150539 phase=lanes_route childPhase=route lane=9/22 pass=280 conflicts=13
+DIAG beat t=135.24s step=165735 iter=165735 phase=lanes_route childPhase=route lane=12/22 pass=303 conflicts=10
+DIAG beat t=150.25s step=181589 iter=181589 phase=lanes_route childPhase=route lane=16/22 pass=322 conflicts=6
+DIAG beat t=165.25s step=205417 iter=205417 phase=lanes_route childPhase=route lane=19/22 pass=331 conflicts=4
+DIAG beat t=180.29s step=224298 iter=224298 phase=lanes_route childPhase=route lane=15/22 pass=361 conflicts=7
+DIAG negotiate iteration=400 pass=72 queue=10 routed=["43","8","7","1","17","14","0","11","48","3","6","5"] visits=["48:16","17:13","7:12","14:4","15:23","12:13","10:29","8:2","18:27","42:20","16:18","13:23","43:1","3:31","5:19","0:22","4:24","11:32","6:17","2:21","9:18","1:15"] limit=36.19 layers={"top":2,"inner2":4,"bottom":6}
+DIAG beat t=195.30s step=245030 iter=245030 phase=lanes_route childPhase=route lane=12/22 pass=405 conflicts=10
+DIAG beat t=210.41s step=262216 iter=262216 phase=lanes_route childPhase=route lane=11/22 pass=427 conflicts=11
+DIAG beat t=225.41s step=279708 iter=279708 phase=lanes_route childPhase=route lane=12/22 pass=453 conflicts=10
+DIAG beat t=240.46s step=298309 iter=298309 phase=lanes_route childPhase=route lane=10/22 pass=477 conflicts=12
+DIAG beat t=255.49s step=314902 iter=314902 phase=lanes_route childPhase=route lane=15/22 pass=499 conflicts=7
+DIAG beat t=270.49s step=331072 iter=331072 phase=lanes_route childPhase=route lane=13/22 pass=520 conflicts=9
+DIAG beat t=285.49s step=348346 iter=348346 phase=lanes_route childPhase=route lane=11/22 pass=541 conflicts=11
+DIAG beat t=300.52s step=365482 iter=365482 phase=lanes_route childPhase=route lane=10/22 pass=562 conflicts=12
+DIAG beat t=315.54s step=382076 iter=382076 phase=lanes_route childPhase=route lane=11/22 pass=586 conflicts=11
+DIAG beat t=330.55s step=398231 iter=398231 phase=lanes_route childPhase=route lane=12/22 pass=605 conflicts=10
+DIAG beat t=345.56s step=414176 iter=414176 phase=lanes_route childPhase=route lane=13/22 pass=624 conflicts=9
+DIAG beat t=360.57s step=431473 iter=431473 phase=lanes_route childPhase=route lane=15/22 pass=650 conflicts=7
+DIAG beat t=375.64s step=449357 iter=449357 phase=lanes_route childPhase=route lane=12/22 pass=672 conflicts=10
+DIAG beat t=390.65s step=465808 iter=465808 phase=lanes_route childPhase=route lane=14/22 pass=693 conflicts=8
+DIAG beat t=405.66s step=483393 iter=483393 phase=lanes_route childPhase=route lane=14/22 pass=716 conflicts=8
+exit 124
