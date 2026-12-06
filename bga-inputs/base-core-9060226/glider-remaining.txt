@@ -1,0 +1,1 @@
+BGAIN glider:remaining selected=false pipelineFailed=false error=null hdReached=true
