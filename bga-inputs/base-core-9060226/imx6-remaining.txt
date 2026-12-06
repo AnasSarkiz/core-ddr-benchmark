@@ -1,0 +1,1 @@
+BGAIN imx6:remaining selected=true connections=37 pointPairs=49 fixedTraces=17 layers=6 signal=0,1,2,3,4,5 pitch=0.8 solved=true failure=none error=null stats={"stage":"route_connections","countedTerminals":86,"reservedEscapes":86,"routedPointPairs":49} ms=2329
