@@ -1,3 +1,3 @@
-core_ref=90602266c2e86bd626319ad6cc0646a0615fef74
+core_ref=d6545c7c766a4f12a805255ae2e376702d9e225c
 circuit=glider
-run_label=base-core-9060226
+run_label=pr5978-core-d6545c7
