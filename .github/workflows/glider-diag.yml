@@ -17,7 +17,7 @@ jobs:
       matrix:
         include:
           - name: pinned-0.0.70
-            ref: e0a0c9f
+            ref: e0a0c9fdb1b30b371b6b005d014c27e5928958fd
           - name: main
             ref: main
     steps:
@@ -49,17 +49,11 @@ jobs:
           bun install --ignore-scripts > /dev/null 2>&1
           overlay=../harness-repo/harness/glider/overlay/${{ steps.cfg.outputs.overlay }}
           if [ -n "${{ steps.cfg.outputs.overlay }}" ] && [ -d "$overlay" ]; then cp -rv "$overlay"/. .; fi
-          python3 - <<'EOF'
-          path = "lib/bus-lanes-pipeline-solver.ts"
-          source = open(path).read()
-          anchor = "    } catch (error) {\n      if (this.acceptedTraces) {"
-          assert source.count(anchor) == 1
-          open(path, "w").write(source.replace(anchor, "    } catch (error) {\n      console.log(`DIAG caught attempt=${this.attempt} phase=${this.phase} childFailed=${this.child?.failed} childCode=${this.child?.failureCode}: ${error}`)\n      if (this.acceptedTraces) {"))
-          EOF
+          python3 ../harness-repo/harness/glider/log-patches.py
           cp ../harness-repo/harness/glider/diag.ts .
           mkdir -p ../out
           timeout 1800 bun diag.ts ../harness-repo/harness/glider/${{ steps.cfg.outputs.input }} ../out > ../out/diag.log 2>&1 || echo "exit $?" >> ../out/diag.log
-          grep -E "^DIAG|rror|exit" ../out/diag.log | cut -c1-600 | head -200
+          grep -E "^DIAG|rror|exit" ../out/diag.log | grep -v joined-length | cut -c1-600 | head -300
       - name: Publish results
         if: always()
         run: |
