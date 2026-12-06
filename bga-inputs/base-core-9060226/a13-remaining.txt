@@ -1,0 +1,1 @@
+BGAIN a13:remaining selected=false pipelineFailed=true error=Static reachability precheck failed: 1 route(s) have no legal path under the current reservation and start-region rules source_net_77 (pcb_port_76->pcb_port_367 hdReached=false
