@@ -71,10 +71,21 @@ let lastAttempt = -1
 let lastChild: unknown
 let finishingSeen = 0
 let steps = 0
+let lastBeat = performance.now()
+const summarize = (stats: any) =>
+  JSON.stringify(stats ?? {}, (key, value) =>
+    Array.isArray(value) && value.length > 6 ? `[${value.length} items]` : value,
+  ).slice(0, 700)
 while (!solver.solved && !solver.failed) {
   const hadFinishing = Boolean(solver.surfaceFinishing)
   solver.step()
   steps++
+  if (performance.now() - lastBeat > 15000) {
+    lastBeat = performance.now()
+    console.log(
+      `DIAG beat t=${elapsed()}s step=${steps} iter=${solver.iterations} phase=${solver.phase} childPhase=${solver.child?.phase} childIter=${solver.child?.iterations} stats=${summarize(solver.stats)}`,
+    )
+  }
   if (solver.phase !== lastPhase || solver.attempt !== lastAttempt) {
     console.log(
       `DIAG t=${elapsed()}s step=${steps} iter=${solver.iterations} attempt=${solver.attempt} phase=${solver.phase} strategy=${solver.carrierStrategy?.name} stage=${solver.stats?.routingStage}`,
