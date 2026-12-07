@@ -1,0 +1,1110 @@
+{
+  "requestedNets": 74,
+  "connectedNets": 32,
+  "unconnectedNets": [
+    "/S0SA0",
+    "/S0SA1",
+    "/S0SA10",
+    "/S0SA11",
+    "/S0SA12",
+    "/S0SA13",
+    "/S0SA14",
+    "/S0SA15",
+    "/S0SA2",
+    "/S0SA3",
+    "/S0SA4",
+    "/S0SA5",
+    "/S0SA6",
+    "/S0SA7",
+    "/S0SA8",
+    "/S0SA9",
+    "/S0SBA0",
+    "/S0SBA1",
+    "/S0SBA2",
+    "/S0SCAS",
+    "/S0SCKE0",
+    "/S0SCK_N",
+    "/S0SCK_P",
+    "/S0SCS0",
+    "/S0SDQM0",
+    "/S0SDQM1",
+    "/S0SDQM2",
+    "/S0SDQM3",
+    "/S0SDQS0_N",
+    "/S0SDQS0_P",
+    "/S0SDQS1_N",
+    "/S0SDQS1_P",
+    "/S0SDQS2_N",
+    "/S0SDQS2_P",
+    "/S0SDQS3_N",
+    "/S0SDQS3_P",
+    "/S0SODT0",
+    "/S0SRAS",
+    "/S0SRST",
+    "/S0SWE",
+    "Net-(R2-Pad2)",
+    "Net-(R3-Pad2)"
+  ],
+  "pcbTraces": 32,
+  "vias": 56,
+  "wireLengthMm": 475.5950615938858,
+  "findings": {
+    "missing_traces": 0,
+    "disconnected_ports": 141,
+    "trace_overlap": 0,
+    "pad_trace": 0,
+    "via_trace": 0,
+    "via_pad": 0,
+    "via_spacing": 0,
+    "contiguous": 0,
+    "via_in_pad": 0,
+    "hole_trace": 0,
+    "width": 0,
+    "ddr_constraints": 0,
+    "ddr_matching": 0,
+    "ddr_package_matching": 0,
+    "ddr_delay_matching": 0
+  },
+  "geometryErrors": [],
+  "validationMs": 219.68372600000004,
+  "ddrSkew": {
+    "U2 byte0": {
+      "lengthsMm": {
+        "/S0SDQ5": 12.432590180780446,
+        "/S0SDQ7": 13.038477631085012,
+        "/S0SDQ2": 12.763961030678919,
+        "/S0SDQ1": 11.438477631085014,
+        "/S0SDQ6": 13.291168824543131,
+        "/S0SDQ3": 14.16984848098349,
+        "/S0SDQ4": 13.23259018078044,
+        "/S0SDQ0": 13.701219330881965,
+        "/S0SDQM0": null,
+        "/S0SDQS0_P": null,
+        "/S0SDQS0_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 0.9035229999999999,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U2 DQS0": {
+      "lengthsMm": {
+        "/S0SDQS0_P": null,
+        "/S0SDQS0_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 0.164829000000001,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete",
+      "preservationComparisonOnly": true
+    },
+    "U2 byte1": {
+      "lengthsMm": {
+        "/S0SDQ8": 10.612489168102773,
+        "/S0SDQ15": 12.045832926597923,
+        "/S0SDQ9": 15.123723469494909,
+        "/S0SDQ12": 11.412489168102773,
+        "/S0SDQ13": 10.371145155800484,
+        "/S0SDQ11": 9.949747468305821,
+        "/S0SDQ10": 10.264590898655449,
+        "/S0SDQ14": 10.143860018001254,
+        "/S0SDQM1": null,
+        "/S0SDQS1_P": null,
+        "/S0SDQS1_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 0.7748619999999988,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U2 DQS1": {
+      "lengthsMm": {
+        "/S0SDQS1_P": null,
+        "/S0SDQS1_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 0.04718799999999845,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete",
+      "preservationComparisonOnly": true
+    },
+    "U2 clock": {
+      "lengthsMm": {
+        "/S0SCK_P": null,
+        "/S0SCK_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 0.06892899999999713,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete",
+      "preservationComparisonOnly": true
+    },
+    "U2 address/command": {
+      "lengthsMm": {
+        "/S0SA0": null,
+        "/S0SA1": null,
+        "/S0SA10": null,
+        "/S0SA11": null,
+        "/S0SA12": null,
+        "/S0SA13": null,
+        "/S0SA14": null,
+        "/S0SA15": null,
+        "/S0SA2": null,
+        "/S0SA3": null,
+        "/S0SA4": null,
+        "/S0SA5": null,
+        "/S0SA6": null,
+        "/S0SA7": null,
+        "/S0SA8": null,
+        "/S0SA9": null,
+        "/S0SBA0": null,
+        "/S0SBA1": null,
+        "/S0SBA2": null,
+        "/S0SCAS": null,
+        "/S0SCKE0": null,
+        "/S0SCS0": null,
+        "/S0SODT0": null,
+        "/S0SRAS": null,
+        "/S0SWE": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 1.835716999999999,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U3 byte0": {
+      "lengthsMm": {
+        "/S0SDQ22": 23.414927829866727,
+        "/S0SDQ16": 22.115436272369344,
+        "/S0SDQ21": 31.7634772867158,
+        "/S0SDQ19": 21.346298679765205,
+        "/S0SDQ17": 28.59475395468971,
+        "/S0SDQ20": 23.103983850907287,
+        "/S0SDQ18": 28.967448427553474,
+        "/S0SDQ23": 23.593115526325786,
+        "/S0SDQM2": null,
+        "/S0SDQS2_P": null,
+        "/S0SDQS2_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 0.6049939999999978,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U3 DQS0": {
+      "lengthsMm": {
+        "/S0SDQS2_P": null,
+        "/S0SDQS2_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 0.048272999999998234,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete",
+      "preservationComparisonOnly": true
+    },
+    "U3 byte1": {
+      "lengthsMm": {
+        "/S0SDQ30": 9.291168824543131,
+        "/S0SDQ28": 10.36396103067892,
+        "/S0SDQ24": 9.563961030678911,
+        "/S0SDQ27": 11.163961030678916,
+        "/S0SDQ25": 10.03259018078044,
+        "/S0SDQ29": 10.953956592789657,
+        "/S0SDQ31": 8.101219330881964,
+        "/S0SDQ26": 9.232590180780443,
+        "/S0SDQM3": null,
+        "/S0SDQS3_P": null,
+        "/S0SDQS3_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 0.8242400000000014,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U3 DQS1": {
+      "lengthsMm": {
+        "/S0SDQS3_P": null,
+        "/S0SDQS3_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 0.1865060000000014,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete",
+      "preservationComparisonOnly": true
+    },
+    "U3 clock": {
+      "lengthsMm": {
+        "/S0SCK_P": null,
+        "/S0SCK_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 0.030291999999995767,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete",
+      "preservationComparisonOnly": true
+    },
+    "U3 address/command": {
+      "lengthsMm": {
+        "/S0SA0": null,
+        "/S0SA1": null,
+        "/S0SA10": null,
+        "/S0SA11": null,
+        "/S0SA12": null,
+        "/S0SA13": null,
+        "/S0SA14": null,
+        "/S0SA15": null,
+        "/S0SA2": null,
+        "/S0SA3": null,
+        "/S0SA4": null,
+        "/S0SA5": null,
+        "/S0SA6": null,
+        "/S0SA7": null,
+        "/S0SA8": null,
+        "/S0SA9": null,
+        "/S0SBA0": null,
+        "/S0SBA1": null,
+        "/S0SBA2": null,
+        "/S0SCAS": null,
+        "/S0SCKE0": null,
+        "/S0SCS0": null,
+        "/S0SODT0": null,
+        "/S0SRAS": null,
+        "/S0SWE": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 1.5909580000000005,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    }
+  },
+  "ddrConstraints": [],
+  "ddrConstraintNotes": [
+    "The pinned reference files declare no numeric DDR length/skew target. No hardware maximum is inferred from an absent optional field; original-copper preservation is benchmarked separately.",
+    "ST AN5122 package + via + PCB constraints are assessed separately using the AA/LFBGA448 workbook and complete series-clock paths. The original board supplies total thickness but no inner-layer stackup, so via depth is bounded rather than guessed: https://www.st.com/resource/en/application_note/dm00462392-stm32mp1-series-ddr-memory-routing-guidelines-stmicroelectronics.pdf"
+  ],
+  "ddrPackageMatching": {
+    "sourceUrl": "https://www.st.com/resource/en/application_note/an5122-stm32mp1-series-ddrmemory-routing-guidelines-stmicroelectronics.pdf#page=24",
+    "packageSourceUrl": "https://github.com/prashant87/MP_board/blob/f4bb25a20af6a2da35cce5eac72a03aeddcc6956/STM32MP1_routing_examples/STM32MP15XXAA/Memory_length_equalization_in_mm_for_STM32MP15XXAA.xls",
+    "packageSha256": "36a4f468804060a41ad040ebb3ca6a9b8618b413d46aafab11ee2019bc683514",
+    "boardThicknessMm": 1.68,
+    "lengthsMm": {
+      "U2:/S0SDQ5": [
+        17.742590180780446,
+        21.102590180780446
+      ],
+      "U2:/S0SDQ7": [
+        17.998477631085013,
+        21.358477631085012
+      ],
+      "U2:/S0SDQ2": [
+        18.473961030678918,
+        21.833961030678918
+      ],
+      "U2:/S0SDQ1": [
+        17.668477631085015,
+        21.028477631085014
+      ],
+      "U2:/S0SDQ6": [
+        20.071168824543133,
+        23.431168824543132
+      ],
+      "U2:/S0SDQ3": [
+        20.57984848098349,
+        23.93984848098349
+      ],
+      "U2:/S0SDQ4": [
+        18.892590180780438,
+        22.25259018078044
+      ],
+      "U2:/S0SDQ0": [
+        20.391219330881967,
+        23.751219330881966
+      ],
+      "U2:/S0SDQM0": null,
+      "U2:/S0SDQS0_P": null,
+      "U2:/S0SDQS0_N": null,
+      "U2:/S0SDQ8": [
+        18.322489168102774,
+        21.682489168102773
+      ],
+      "U2:/S0SDQ15": [
+        18.70583292659792,
+        22.06583292659792
+      ],
+      "U2:/S0SDQ9": [
+        20.94372346949491,
+        20.94372346949491
+      ],
+      "U2:/S0SDQ12": [
+        21.28248916810277,
+        21.28248916810277
+      ],
+      "U2:/S0SDQ13": [
+        15.441145155800484,
+        15.441145155800484
+      ],
+      "U2:/S0SDQ11": [
+        15.439747468305821,
+        18.79974746830582
+      ],
+      "U2:/S0SDQ10": [
+        16.344590898655447,
+        16.344590898655447
+      ],
+      "U2:/S0SDQ14": [
+        19.863860018001255,
+        19.863860018001255
+      ],
+      "U2:/S0SDQM1": null,
+      "U2:/S0SDQS1_P": null,
+      "U2:/S0SDQS1_N": null,
+      "U2:/S0SCK_P": null,
+      "U2:/S0SCK_N": null,
+      "U2:/S0SA0": null,
+      "U2:/S0SA1": null,
+      "U2:/S0SA10": null,
+      "U2:/S0SA11": null,
+      "U2:/S0SA12": null,
+      "U2:/S0SA13": null,
+      "U2:/S0SA14": null,
+      "U2:/S0SA15": null,
+      "U2:/S0SA2": null,
+      "U2:/S0SA3": null,
+      "U2:/S0SA4": null,
+      "U2:/S0SA5": null,
+      "U2:/S0SA6": null,
+      "U2:/S0SA7": null,
+      "U2:/S0SA8": null,
+      "U2:/S0SA9": null,
+      "U2:/S0SBA0": null,
+      "U2:/S0SBA1": null,
+      "U2:/S0SBA2": null,
+      "U2:/S0SCAS": null,
+      "U2:/S0SCKE0": null,
+      "U2:/S0SCS0": null,
+      "U2:/S0SODT0": null,
+      "U2:/S0SRAS": null,
+      "U2:/S0SWE": null,
+      "U3:/S0SDQ22": [
+        30.40492782986673,
+        33.76492782986673
+      ],
+      "U3:/S0SDQ16": [
+        33.575436272369345,
+        33.575436272369345
+      ],
+      "U3:/S0SDQ21": [
+        39.0734772867158,
+        39.0734772867158
+      ],
+      "U3:/S0SDQ19": [
+        28.766298679765207,
+        32.126298679765206
+      ],
+      "U3:/S0SDQ17": [
+        35.62475395468971,
+        38.98475395468971
+      ],
+      "U3:/S0SDQ20": [
+        31.283983850907287,
+        34.64398385090729
+      ],
+      "U3:/S0SDQ18": [
+        36.74744842755347,
+        40.10744842755347
+      ],
+      "U3:/S0SDQ23": [
+        36.183115526325786,
+        36.183115526325786
+      ],
+      "U3:/S0SDQM2": null,
+      "U3:/S0SDQS2_P": null,
+      "U3:/S0SDQS2_N": null,
+      "U3:/S0SDQ30": [
+        17.071168824543133,
+        20.431168824543132
+      ],
+      "U3:/S0SDQ28": [
+        22.07396103067892,
+        22.07396103067892
+      ],
+      "U3:/S0SDQ24": [
+        17.19396103067891,
+        20.55396103067891
+      ],
+      "U3:/S0SDQ27": [
+        22.993961030678918,
+        22.993961030678918
+      ],
+      "U3:/S0SDQ25": [
+        17.14259018078044,
+        20.50259018078044
+      ],
+      "U3:/S0SDQ29": [
+        18.603956592789658,
+        21.963956592789657
+      ],
+      "U3:/S0SDQ31": [
+        15.121219330881964,
+        18.481219330881963
+      ],
+      "U3:/S0SDQ26": [
+        17.992590180780443,
+        21.352590180780442
+      ],
+      "U3:/S0SDQM3": null,
+      "U3:/S0SDQS3_P": null,
+      "U3:/S0SDQS3_N": null,
+      "U3:/S0SCK_P": null,
+      "U3:/S0SCK_N": null,
+      "U3:/S0SA0": null,
+      "U3:/S0SA1": null,
+      "U3:/S0SA10": null,
+      "U3:/S0SA11": null,
+      "U3:/S0SA12": null,
+      "U3:/S0SA13": null,
+      "U3:/S0SA14": null,
+      "U3:/S0SA15": null,
+      "U3:/S0SA2": null,
+      "U3:/S0SA3": null,
+      "U3:/S0SA4": null,
+      "U3:/S0SA5": null,
+      "U3:/S0SA6": null,
+      "U3:/S0SA7": null,
+      "U3:/S0SA8": null,
+      "U3:/S0SA9": null,
+      "U3:/S0SBA0": null,
+      "U3:/S0SBA1": null,
+      "U3:/S0SBA2": null,
+      "U3:/S0SCAS": null,
+      "U3:/S0SCKE0": null,
+      "U3:/S0SCS0": null,
+      "U3:/S0SODT0": null,
+      "U3:/S0SRAS": null,
+      "U3:/S0SWE": null
+    },
+    "constraints": [
+      {
+        "name": "U2 byte0 DQ/DM − mean DQS",
+        "minMm": -1.016,
+        "maxMm": 1.016,
+        "actualMinMm": null,
+        "actualMaxMm": null,
+        "marginMinMm": null,
+        "marginMaxMm": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U2 DQS0 mean DQS − mean CK",
+        "minMm": -14.986,
+        "maxMm": 0,
+        "actualMinMm": null,
+        "actualMaxMm": null,
+        "marginMinMm": null,
+        "marginMaxMm": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U2 byte1 DQ/DM − mean DQS",
+        "minMm": -1.016,
+        "maxMm": 1.016,
+        "actualMinMm": null,
+        "actualMaxMm": null,
+        "marginMinMm": null,
+        "marginMaxMm": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U2 DQS1 mean DQS − mean CK",
+        "minMm": -14.986,
+        "maxMm": 0,
+        "actualMinMm": null,
+        "actualMaxMm": null,
+        "marginMinMm": null,
+        "marginMaxMm": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U2 address/command − mean CK",
+        "minMm": -1.016,
+        "maxMm": 0,
+        "actualMinMm": null,
+        "actualMaxMm": null,
+        "marginMinMm": null,
+        "marginMaxMm": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U2 clock mean length",
+        "minMm": null,
+        "maxMm": 120,
+        "actualMinMm": null,
+        "actualMaxMm": null,
+        "marginMinMm": null,
+        "marginMaxMm": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U3 byte0 DQ/DM − mean DQS",
+        "minMm": -1.016,
+        "maxMm": 1.016,
+        "actualMinMm": null,
+        "actualMaxMm": null,
+        "marginMinMm": null,
+        "marginMaxMm": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U3 DQS0 mean DQS − mean CK",
+        "minMm": -14.986,
+        "maxMm": 0,
+        "actualMinMm": null,
+        "actualMaxMm": null,
+        "marginMinMm": null,
+        "marginMaxMm": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U3 byte1 DQ/DM − mean DQS",
+        "minMm": -1.016,
+        "maxMm": 1.016,
+        "actualMinMm": null,
+        "actualMaxMm": null,
+        "marginMinMm": null,
+        "marginMaxMm": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U3 DQS1 mean DQS − mean CK",
+        "minMm": -14.986,
+        "maxMm": 0,
+        "actualMinMm": null,
+        "actualMaxMm": null,
+        "marginMinMm": null,
+        "marginMaxMm": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U3 address/command − mean CK",
+        "minMm": -1.016,
+        "maxMm": 0,
+        "actualMinMm": null,
+        "actualMaxMm": null,
+        "marginMinMm": null,
+        "marginMaxMm": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U3 clock mean length",
+        "minMm": null,
+        "maxMm": 120,
+        "actualMinMm": null,
+        "actualMaxMm": null,
+        "marginMinMm": null,
+        "marginMaxMm": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "Inter-memory data length difference",
+        "minMm": -33.02,
+        "maxMm": 33.02,
+        "actualMinMm": null,
+        "actualMaxMm": null,
+        "marginMinMm": null,
+        "marginMaxMm": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "Inter-memory address/clock length difference",
+        "minMm": -33.02,
+        "maxMm": 33.02,
+        "actualMinMm": null,
+        "actualMaxMm": null,
+        "marginMinMm": null,
+        "marginMaxMm": null,
+        "status": "incomplete"
+      }
+    ]
+  },
+  "ddrRoutingTargets": [
+    {
+      "name": "DDR_original_U2_byte0",
+      "group": "byte0",
+      "connections": [
+        ".U1 > .pin326",
+        ".U1 > .pin320",
+        ".U1 > .pin290",
+        ".U1 > .pin314",
+        ".U1 > .pin211",
+        ".U1 > .pin316",
+        ".U1 > .pin297",
+        ".U1 > .pin351",
+        ".U1 > .pin319"
+      ],
+      "minLength": 16.974223000000002,
+      "maxLengthSkew": 0.9035239999999999
+    },
+    {
+      "name": "DDR_original_U2_byte1",
+      "group": "byte1",
+      "connections": [
+        ".U1 > .pin141",
+        ".U1 > .pin142",
+        ".U1 > .pin86",
+        ".U1 > .pin140",
+        ".U1 > .pin29",
+        ".U1 > .pin111",
+        ".U1 > .pin217",
+        ".U1 > .pin225",
+        ".U1 > .pin265"
+      ],
+      "minLength": 16.163539,
+      "maxLengthSkew": 0.7748629999999989
+    },
+    {
+      "name": "DDR_original_U3_byte0",
+      "group": "byte2",
+      "connections": [
+        ".U1 > .pin418",
+        ".U1 > .pin379",
+        ".U1 > .pin376",
+        ".U1 > .pin414",
+        ".U1 > .pin430",
+        ".U1 > .pin327",
+        ".U1 > .pin378",
+        ".U1 > .pin429",
+        ".U1 > .pin384"
+      ],
+      "minLength": 30.79578,
+      "maxLengthSkew": 0.6049949999999978
+    },
+    {
+      "name": "DDR_original_U3_byte1",
+      "group": "byte3",
+      "connections": [
+        ".U1 > .pin73",
+        ".U1 > .pin131",
+        ".U1 > .pin4",
+        ".U1 > .pin5",
+        ".U1 > .pin51",
+        ".U1 > .pin54",
+        ".U1 > .pin53",
+        ".U1 > .pin31",
+        ".U1 > .pin36"
+      ],
+      "minLength": 16.389034000000002,
+      "maxLengthSkew": 0.8242410000000014
+    },
+    {
+      "name": "DDR_BUS_byte0",
+      "group": "byte0",
+      "connections": [
+        ".U2 > .pin58",
+        ".U2 > .pin68"
+      ]
+    },
+    {
+      "name": "DDR_BUS_byte1",
+      "group": "byte1",
+      "connections": [
+        ".U2 > .pin91",
+        ".U2 > .pin85"
+      ]
+    },
+    {
+      "name": "DDR_BUS_byte2",
+      "group": "byte2",
+      "connections": [
+        ".U1 > .pin419",
+        ".U1 > .pin383"
+      ]
+    },
+    {
+      "name": "DDR_BUS_byte3",
+      "group": "byte3",
+      "connections": [
+        ".U1 > .pin69",
+        ".U1 > .pin95"
+      ]
+    }
+  ],
+  "ddrLaneAudit": {
+    "lanes": [
+      {
+        "group": "U2 byte0",
+        "signals": [
+          "/S0SDQ5",
+          "/S0SDQ7",
+          "/S0SDQ2",
+          "/S0SDQ1",
+          "/S0SDQ6",
+          "/S0SDQ3",
+          "/S0SDQ4",
+          "/S0SDQ0",
+          "/S0SDQM0",
+          "/S0SDQS0_P",
+          "/S0SDQS0_N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U2 byte0 DQ/DM − mean DQS",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": -1.016,
+            "maxLength": 1.016,
+            "unit": "mm (package + PCB)"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 DQS0",
+        "signals": [
+          "/S0SDQS0_P",
+          "/S0SDQS0_N"
+        ],
+        "requirement": "Coupled P/N routing; use mean pair length; no independent P/N tuning",
+        "decision": "no_independent_pair_limit",
+        "checks": [
+          {
+            "name": "U2 DQS0 mean DQS − mean CK",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": -14.986,
+            "maxLength": 0,
+            "unit": "mm (package + PCB)"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 byte1",
+        "signals": [
+          "/S0SDQ8",
+          "/S0SDQ15",
+          "/S0SDQ9",
+          "/S0SDQ12",
+          "/S0SDQ13",
+          "/S0SDQ11",
+          "/S0SDQ10",
+          "/S0SDQ14",
+          "/S0SDQM1",
+          "/S0SDQS1_P",
+          "/S0SDQS1_N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U2 byte1 DQ/DM − mean DQS",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": -1.016,
+            "maxLength": 1.016,
+            "unit": "mm (package + PCB)"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 DQS1",
+        "signals": [
+          "/S0SDQS1_P",
+          "/S0SDQS1_N"
+        ],
+        "requirement": "Coupled P/N routing; use mean pair length; no independent P/N tuning",
+        "decision": "no_independent_pair_limit",
+        "checks": [
+          {
+            "name": "U2 DQS1 mean DQS − mean CK",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": -14.986,
+            "maxLength": 0,
+            "unit": "mm (package + PCB)"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 clock",
+        "signals": [
+          "/S0SCK_P",
+          "/S0SCK_N"
+        ],
+        "requirement": "Coupled P/N routing; use mean pair length; no independent P/N tuning",
+        "decision": "no_independent_pair_limit",
+        "checks": [
+          {
+            "name": "U2 clock mean length",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": null,
+            "maxLength": 120,
+            "unit": "mm (package + PCB)"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 address/command",
+        "signals": [
+          "/S0SA0",
+          "/S0SA1",
+          "/S0SA10",
+          "/S0SA11",
+          "/S0SA12",
+          "/S0SA13",
+          "/S0SA14",
+          "/S0SA15",
+          "/S0SA2",
+          "/S0SA3",
+          "/S0SA4",
+          "/S0SA5",
+          "/S0SA6",
+          "/S0SA7",
+          "/S0SA8",
+          "/S0SA9",
+          "/S0SBA0",
+          "/S0SBA1",
+          "/S0SBA2",
+          "/S0SCAS",
+          "/S0SCKE0",
+          "/S0SCS0",
+          "/S0SODT0",
+          "/S0SRAS",
+          "/S0SWE"
+        ],
+        "requirement": "Address/control to associated CK",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U2 address/command − mean CK",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": -1.016,
+            "maxLength": 0,
+            "unit": "mm (package + PCB)"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U3 byte0",
+        "signals": [
+          "/S0SDQ22",
+          "/S0SDQ16",
+          "/S0SDQ21",
+          "/S0SDQ19",
+          "/S0SDQ17",
+          "/S0SDQ20",
+          "/S0SDQ18",
+          "/S0SDQ23",
+          "/S0SDQM2",
+          "/S0SDQS2_P",
+          "/S0SDQS2_N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U3 byte0 DQ/DM − mean DQS",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": -1.016,
+            "maxLength": 1.016,
+            "unit": "mm (package + PCB)"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U3 DQS0",
+        "signals": [
+          "/S0SDQS2_P",
+          "/S0SDQS2_N"
+        ],
+        "requirement": "Coupled P/N routing; use mean pair length; no independent P/N tuning",
+        "decision": "no_independent_pair_limit",
+        "checks": [
+          {
+            "name": "U3 DQS0 mean DQS − mean CK",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": -14.986,
+            "maxLength": 0,
+            "unit": "mm (package + PCB)"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U3 byte1",
+        "signals": [
+          "/S0SDQ30",
+          "/S0SDQ28",
+          "/S0SDQ24",
+          "/S0SDQ27",
+          "/S0SDQ25",
+          "/S0SDQ29",
+          "/S0SDQ31",
+          "/S0SDQ26",
+          "/S0SDQM3",
+          "/S0SDQS3_P",
+          "/S0SDQS3_N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U3 byte1 DQ/DM − mean DQS",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": -1.016,
+            "maxLength": 1.016,
+            "unit": "mm (package + PCB)"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U3 DQS1",
+        "signals": [
+          "/S0SDQS3_P",
+          "/S0SDQS3_N"
+        ],
+        "requirement": "Coupled P/N routing; use mean pair length; no independent P/N tuning",
+        "decision": "no_independent_pair_limit",
+        "checks": [
+          {
+            "name": "U3 DQS1 mean DQS − mean CK",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": -14.986,
+            "maxLength": 0,
+            "unit": "mm (package + PCB)"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U3 clock",
+        "signals": [
+          "/S0SCK_P",
+          "/S0SCK_N"
+        ],
+        "requirement": "Coupled P/N routing; use mean pair length; no independent P/N tuning",
+        "decision": "no_independent_pair_limit",
+        "checks": [
+          {
+            "name": "U3 clock mean length",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": null,
+            "maxLength": 120,
+            "unit": "mm (package + PCB)"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U3 address/command",
+        "signals": [
+          "/S0SA0",
+          "/S0SA1",
+          "/S0SA10",
+          "/S0SA11",
+          "/S0SA12",
+          "/S0SA13",
+          "/S0SA14",
+          "/S0SA15",
+          "/S0SA2",
+          "/S0SA3",
+          "/S0SA4",
+          "/S0SA5",
+          "/S0SA6",
+          "/S0SA7",
+          "/S0SA8",
+          "/S0SA9",
+          "/S0SBA0",
+          "/S0SBA1",
+          "/S0SBA2",
+          "/S0SCAS",
+          "/S0SCKE0",
+          "/S0SCS0",
+          "/S0SODT0",
+          "/S0SRAS",
+          "/S0SWE"
+        ],
+        "requirement": "Address/control to associated CK",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U3 address/command − mean CK",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": -1.016,
+            "maxLength": 0,
+            "unit": "mm (package + PCB)"
+          }
+        ],
+        "uncoveredSignals": []
+      }
+    ],
+    "relationships": [
+      {
+        "memory": "U2",
+        "relationship": "Between byte strobes",
+        "decision": "Do not equalize all bytes across the fly-by chain; retain AN5122's 33.02 mm inter-memory allowance."
+      },
+      {
+        "memory": "U2",
+        "relationship": "DQS to clock",
+        "decision": "Apply AN5122's signed mean-DQS minus mean-CK window [-14.986, 0] mm, including package and via lengths."
+      },
+      {
+        "memory": "U3",
+        "relationship": "Between byte strobes",
+        "decision": "Do not equalize all bytes across the fly-by chain; retain AN5122's 33.02 mm inter-memory allowance."
+      },
+      {
+        "memory": "U3",
+        "relationship": "DQS to clock",
+        "decision": "Apply AN5122's signed mean-DQS minus mean-CK window [-14.986, 0] mm, including package and via lengths."
+      }
+    ],
+    "excludedSignals": [
+      {
+        "signal": "/S0SRST",
+        "decision": "Asynchronous RESET: no new lane-skew limit; retain only any explicit original-project rule",
+        "originalChecks": []
+      }
+    ]
+  }
+}
