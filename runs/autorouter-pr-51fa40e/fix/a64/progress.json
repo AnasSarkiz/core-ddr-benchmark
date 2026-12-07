@@ -1,0 +1,108 @@
+{
+  "renderCompleted": true,
+  "renderMs": 55368.153233000005,
+  "phases": [
+    {
+      "phase": "byte0",
+      "stage": 0,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 1722.711762,
+      "durationMs": 333.22725599999967,
+      "connections": 8,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "byte1",
+      "stage": 1,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 2143.706707,
+      "durationMs": 415.9107939999999,
+      "connections": 8,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "byte2",
+      "stage": 2,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 2637.2526209999996,
+      "durationMs": 20536.538639,
+      "connections": 8,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "byte3",
+      "stage": 3,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 23256.498991999997,
+      "durationMs": 3223.3907959999997,
+      "connections": 8,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "remaining",
+      "stage": 4,
+      "solver": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+      "status": "failed",
+      "startedMs": 26558.474037,
+      "durationMs": 28322.795269000002,
+      "connections": 45,
+      "cacheStatus": "disabled"
+    }
+  ],
+  "errors": [
+    "SK ran out of iterations (capacity-autorouter@0.0.1165)",
+    "AutorouterError: SK ran out of iterations (capacity-autorouter@0.0.1165)"
+  ],
+  "solverEvents": [
+    {
+      "type": "solver:started",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#705 />",
+      "elapsedMs": 1147.429151
+    },
+    {
+      "type": "solver:ended",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#705 />",
+      "solved": true,
+      "failed": false,
+      "iterations": 25,
+      "error": null,
+      "elapsedMs": 1149.24952
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#705 />",
+      "elapsedMs": 1727.7971890000001
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#705 />",
+      "elapsedMs": 2148.8782669999996
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#705 />",
+      "elapsedMs": 2642.195602
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#705 />",
+      "elapsedMs": 23262.249471
+    },
+    {
+      "type": "solver:started",
+      "solverName": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+      "componentName": "<board#705 />",
+      "elapsedMs": 26571.56639
+    }
+  ]
+}
