@@ -1,0 +1,79 @@
+diff --git a/tests/repros/repro-orangecrab-length-matched-control-bus.test.tsx b/tests/repros/repro-orangecrab-length-matched-control-bus.test.tsx
+new file mode 100644
+index 0000000..6ce208a
+--- /dev/null
++++ b/tests/repros/repro-orangecrab-length-matched-control-bus.test.tsx
+@@ -0,0 +1,73 @@
++import { expect, test } from "bun:test"
++import { readFileSync } from "node:fs"
++import { gunzipSync } from "node:zlib"
++import { NativeDdrBoard } from "@tscircuit/core-ddr-benchmark/circuits/native-ddr-board"
++import type { SolverStartedEvent } from "lib/events"
++import type { BusLanesAutorouter } from "lib/utils/autorouting/BusLanesAutorouter"
++import { getTestFixture } from "tests/fixtures/get-test-fixture"
++
++test("OrangeCrab's length-matched data bytes are routed without keeping escape sites for the control bus", async () => {
++  const source: Parameters<typeof NativeDdrBoard>[0]["source"] = JSON.parse(
++    gunzipSync(
++      readFileSync(
++        new URL(
++          "./circuits/orangecrab.json.gz",
++          import.meta.resolve("@tscircuit/core-ddr-benchmark/package.json"),
++        ),
++      ),
++    ).toString("utf8"),
++  )
++  const { circuit } = getTestFixture()
++  const busLanesStarts: SolverStartedEvent[] = []
++  // With both data bytes tuned, the control bus has no route: three of its
++  // balls have no escape via site left. Its router then searches for more
++  // than four minutes without routing it, so the test stops when it starts.
++  const stopAtControlBus =
++    "Stopped deliberately when the OrangeCrab control bus router starts"
++  circuit.on("solver:started", (event) => {
++    if (event.solverName !== "BusLanesPipelineSolver") return
++    busLanesStarts.push(structuredClone(event))
++    if (busLanesStarts.length === 3) throw new Error(stopAtControlBus)
++  })
++  // The board as the DDR benchmark routes its length-matched attempt: the two
++  // data bytes, then the control bus, then the remaining signals.
++  circuit.add(<NativeDdrBoard source={source} matchLengths />)
++  await circuit.renderUntilSettled()
++
++  const busLanesRouterArgs = busLanesStarts.map(
++    (busLanesStart) =>
++      busLanesStart.solverConstructorArgs as ConstructorParameters<
++        typeof BusLanesAutorouter
++      >,
++  )
++  expect(
++    busLanesRouterArgs.map(
++      ([phaseSimpleRouteJson]) => phaseSimpleRouteJson.connections.length,
++    ),
++  ).toEqual([11, 11, 25])
++  // Every bus of this board has a largest skew between its members, and no
++  // router is asked to keep escape sites for the pads later phases connect.
++  expect(
++    busLanesRouterArgs.map(([phaseSimpleRouteJson]) =>
++      phaseSimpleRouteJson.buses?.map((bus) => bus.maxLengthSkew !== undefined),
++    ),
++  ).toEqual([[true], [true], [true]])
++  for (const [, routerOptions] of busLanesRouterArgs)
++    expect(Object.keys(routerOptions ?? {})).not.toContain("reserveEscapeSites")
++
++  // Only the two data bytes are routed: 22 of the board's 50 DDR nets.
++  expect(circuit.db.source_net.list()).toHaveLength(50)
++  expect(circuit.db.pcb_trace.list()).toHaveLength(22)
++  expect(
++    circuit.db.pcb_autorouting_error.list().map((error) => error.message),
++  ).toEqual([stopAtControlBus])
++  await expect(circuit).toMatchPcbSnapshot(import.meta.path, {
++    backgroundColor: "white",
++    width: 1400,
++    height: 1000,
++    shouldDrawErrors: false,
++    shouldDrawRatsNest: false,
++    showPcbGroups: false,
++    showDebugObjects: false,
++  })
++}, 120_000)

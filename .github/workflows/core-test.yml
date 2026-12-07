@@ -1,0 +1,85 @@
+name: Core test - run one Core test with a patch applied
+
+on:
+  push:
+    branches: [ci/glider-matching]
+    paths: ['harness/core-test.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Read the run configuration
+        id: cfg
+        run: |
+          cd harness-repo
+          cat harness/core-test.trigger
+          for key in base_ref patch test_file run_label; do
+            echo "$key=$(grep "^$key=" harness/core-test.trigger | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: ${{ steps.cfg.outputs.base_ref }}
+          path: core
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - name: Apply the patch and install
+        run: |
+          cd core
+          git log --oneline -1
+          git apply --index ../harness-repo/harness/core-patches/${{ steps.cfg.outputs.patch }}
+          git status --short
+          bun install > /dev/null 2>&1
+          grep '"version"' node_modules/@tscircuit/bus-lanes-solver/package.json
+      - name: Type check, format check and class exports
+        run: |
+          cd core
+          mkdir -p ../out
+          (bunx tsc --noEmit > ../out/tsc.log 2>&1; echo "tsc exit $?" >> ../out/tsc.log) || true
+          tail -15 ../out/tsc.log
+          changed=$(git diff --cached --name-only | grep -E '\.(ts|tsx|json)$' | grep -v __snapshots__ || true)
+          (bunx biome format $changed > ../out/format.log 2>&1; echo "format exit $?" >> ../out/format.log) || true
+          tail -30 ../out/format.log
+          (bun run check:class-exports > ../out/class-exports.log 2>&1; echo "class-exports exit $?" >> ../out/class-exports.log) || true
+          tail -3 ../out/class-exports.log
+      - name: Run the test and write its snapshot
+        run: |
+          cd core
+          start=$(date +%s)
+          (BUN_UPDATE_SNAPSHOTS=1 bun test ${{ steps.cfg.outputs.test_file }} --timeout 30000 > ../out/test-update.log 2>&1; echo "test exit $?" >> ../out/test-update.log) || true
+          echo "seconds $(( $(date +%s) - start ))" >> ../out/test-update.log
+          tail -40 ../out/test-update.log
+          git status --short
+      - name: Run the test again against the written snapshot
+        run: |
+          cd core
+          start=$(date +%s)
+          (bun test ${{ steps.cfg.outputs.test_file }} --timeout 30000 > ../out/test-verify.log 2>&1; echo "test exit $?" >> ../out/test-verify.log) || true
+          echo "seconds $(( $(date +%s) - start ))" >> ../out/test-verify.log
+          tail -25 ../out/test-verify.log
+      - name: Publish results
+        if: always()
+        run: |
+          cd core
+          git status --short > ../out/git-status.txt
+          for f in $(git status --short | awk '{print $2}' | grep "__snapshots__" || true); do mkdir -p "../out/$(dirname "$f")" && cp "$f" "../out/$f"; done
+          cd ..
+          dest=pub/core-test/${{ steps.cfg.outputs.run_label }}
+          mkdir -p "$dest" && cp -r out/. "$dest"/
+          find "$dest" -type f | xargs ls -la
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5 6 7 8; do
+            if git fetch -q origin glider-matching/results 2>/dev/null; then git checkout -q -B r FETCH_HEAD; else git checkout -q --orphan r && git rm -rqf . ; fi
+            rm -rf "core-test/${{ steps.cfg.outputs.run_label }}"; cp -r ../pub/. . && git add -A core-test && git commit -qm "core-test ${{ steps.cfg.outputs.run_label }}" && git push -q origin HEAD:glider-matching/results && break
+            sleep $((RANDOM % 10 + 3))
+          done
