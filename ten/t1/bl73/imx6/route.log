@@ -1,0 +1,2 @@
+$ bun scripts/benchmark-ddr/run.ts --circuit "imx6" --timeout "300"
+imx6: passed, 53/53 nets, 200.43s, kept routing
