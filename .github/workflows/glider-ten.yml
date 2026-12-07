@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         circuit: [stmp157, a13, a64, h3, orangecrab, h616, glider, imx6, icepi, butterstick]
-        variant: [reserve]
+        variant: [reserve-matched]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -47,6 +47,7 @@ jobs:
             sed -i 's#new BusLanesPipelineSolver(getBusLanesInputFromSrj(input))#new BusLanesPipelineSolver(getBusLanesInputFromSrj(input), { reserveEscapeSites: true })#' lib/utils/autorouting/BusLanesAutorouter.ts
             grep -n "reserveEscapeSites" lib/utils/autorouting/BusLanesAutorouter.ts
           fi
+          if [ "${{ matrix.variant }}" = reserve-matched ]; then python3 ../harness-repo/harness/glider/reserve-matched.py; fi
           bun install --ignore-scripts > /dev/null
           grep '"version"' node_modules/@tscircuit/capacity-autorouter/package.json node_modules/@tscircuit/bus-lanes-solver/package.json
       - uses: actions/checkout@v4
