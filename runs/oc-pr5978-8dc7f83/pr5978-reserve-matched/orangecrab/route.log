@@ -1,0 +1,2 @@
+$ bun scripts/benchmark-ddr/run.ts --circuit orangecrab --timeout "300"
+orangecrab: passed, 50/50 nets, 96.05s, kept matching

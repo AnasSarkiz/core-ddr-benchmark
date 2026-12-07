@@ -1,0 +1,1042 @@
+{
+  "schemaVersion": 1,
+  "coreCommit": "8dc7f83dcec7f0e1cefd60bbf7a2f5aa820114af",
+  "benchmarkRevision": "sha256:9c64c1b015a971af9f7e58a864a41106e91d8dafbf6a5a352bdd6305450d9cc6",
+  "assessmentRevision": "sha256:9c64c1b015a971af9f7e58a864a41106e91d8dafbf6a5a352bdd6305450d9cc6",
+  "fixtureHashes": {
+    "orangecrab": "d4b802885c286637ea8d7166c49ba0c8d14056d8e86eb95c483abb5fe82c5e31"
+  },
+  "bunVersion": "1.4.3",
+  "platform": "linux x64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "dependencies": {
+    "@tscircuit/bus-lanes-solver": "0.0.73",
+    "@tscircuit/capacity-autorouter": "0.0.1165",
+    "@tscircuit/fanout-solver": "0.0.104",
+    "@tscircuit/checks": "0.0.285",
+    "@tscircuit/props": "0.0.747",
+    "circuit-json": "0.0.562"
+  },
+  "timeoutSeconds": 300,
+  "geometryOnly": false,
+  "cases": [
+    {
+      "circuit": "orangecrab",
+      "title": "OrangeCrab rev 0.2.1 ECP5 DDR3",
+      "wallMs": 96048.608791,
+      "peakRssMb": 1615.55078125,
+      "progress": {
+        "renderCompleted": true,
+        "renderMs": 28750.509311,
+        "phases": [
+          {
+            "phase": "byte0",
+            "stage": 0,
+            "solver": "BusLanesPipelineSolver",
+            "status": "completed",
+            "startedMs": 2035.348097,
+            "durationMs": 5755.464969,
+            "connections": 11,
+            "cacheStatus": "disabled"
+          },
+          {
+            "phase": "byte1",
+            "stage": 1,
+            "solver": "BusLanesPipelineSolver",
+            "status": "completed",
+            "startedMs": 7865.665422,
+            "durationMs": 14078.758346,
+            "connections": 11,
+            "cacheStatus": "disabled"
+          },
+          {
+            "phase": "match_DDR3_CTRL_LM1.0",
+            "stage": 2,
+            "solver": "BusLanesPipelineSolver",
+            "status": "completed",
+            "startedMs": 22023.309892,
+            "durationMs": 448.557635000001,
+            "connections": 25,
+            "cacheStatus": "disabled"
+          },
+          {
+            "phase": "remaining",
+            "stage": 3,
+            "solver": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+            "status": "completed",
+            "startedMs": 22559.618718,
+            "durationMs": 5129.996606000001,
+            "connections": 3,
+            "cacheStatus": "disabled"
+          }
+        ],
+        "errors": [],
+        "solverEvents": [
+          {
+            "type": "solver:started",
+            "solverName": "LayoutPipelineSolver",
+            "componentName": "<board#448 />",
+            "elapsedMs": 1463.1842820000002
+          },
+          {
+            "type": "solver:ended",
+            "solverName": "LayoutPipelineSolver",
+            "componentName": "<board#448 />",
+            "solved": true,
+            "failed": false,
+            "iterations": 25,
+            "error": null,
+            "elapsedMs": 1465.763666
+          },
+          {
+            "type": "solver:started",
+            "solverName": "BusLanesPipelineSolver",
+            "componentName": "<board#448 />",
+            "elapsedMs": 2039.4691990000001
+          },
+          {
+            "type": "solver:started",
+            "solverName": "BusLanesPipelineSolver",
+            "componentName": "<board#448 />",
+            "elapsedMs": 7878.197071
+          },
+          {
+            "type": "solver:started",
+            "solverName": "BusLanesPipelineSolver",
+            "componentName": "<board#448 />",
+            "elapsedMs": 22038.695771
+          },
+          {
+            "type": "solver:started",
+            "solverName": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+            "componentName": "<board#448 />",
+            "elapsedMs": 22596.987443
+          }
+        ]
+      },
+      "assessment": {
+        "requestedNets": 50,
+        "connectedNets": 50,
+        "unconnectedNets": [],
+        "pcbTraces": 52,
+        "vias": 101,
+        "wireLengthMm": 771.1571827063797,
+        "findings": {
+          "missing_traces": 0,
+          "disconnected_ports": 0,
+          "trace_overlap": 0,
+          "pad_trace": 0,
+          "via_trace": 0,
+          "via_pad": 0,
+          "via_spacing": 0,
+          "contiguous": 0,
+          "via_in_pad": 0,
+          "hole_trace": 0,
+          "width": 0,
+          "ddr_constraints": 5,
+          "ddr_matching": 5,
+          "ddr_package_matching": 0,
+          "ddr_delay_matching": 0
+        },
+        "geometryErrors": [],
+        "validationMs": 3288.1815800000004,
+        "ddrSkew": {
+          "U4 byte0": {
+            "lengthsMm": {
+              "RAM_D0": 13.082219290379127,
+              "RAM_D1": 12.382220290379124,
+              "RAM_D2": 13.356705391791193,
+              "RAM_D3": 12.382220290380285,
+              "RAM_D4": 12.382220290380083,
+              "RAM_D5": 12.382220290376958,
+              "RAM_D6": 13.066295797497729,
+              "RAM_D7": 12.356706380593714,
+              "RAM_LDM": 12.382220290379129,
+              "RAM_UDQS+": 16.25267040883587,
+              "RAM_UDQS-": 16.27400158922272
+            },
+            "minLengthMm": 12.356706380593714,
+            "maxLengthMm": 16.27400158922272,
+            "skewMm": 3.9172952086290067,
+            "maxSkewMm": 2.54,
+            "limitBasis": "length_window",
+            "limitSeverity": "error",
+            "limitOrigin": "reference",
+            "referenceSkewMm": 0.6108660000000015,
+            "referenceDeltaMm": 3.3064292086290052,
+            "matchingStatus": "regressed"
+          },
+          "U4 DQS0": {
+            "lengthsMm": {
+              "RAM_UDQS+": 16.25267040883587,
+              "RAM_UDQS-": 16.27400158922272
+            },
+            "minLengthMm": 16.25267040883587,
+            "maxLengthMm": 16.27400158922272,
+            "skewMm": 0.02133118038685211,
+            "maxSkewMm": 0.254,
+            "limitBasis": "explicit",
+            "limitSeverity": "error",
+            "limitOrigin": "reference",
+            "referenceSkewMm": 0.014357999999999649,
+            "referenceDeltaMm": 0.006973180386852462,
+            "matchingStatus": "regressed"
+          },
+          "U4 byte1": {
+            "lengthsMm": {
+              "RAM_D8": 16.274001589222717,
+              "RAM_D9": 16.274001589222706,
+              "RAM_D10": 16.274001589222717,
+              "RAM_D11": 17.252669419187626,
+              "RAM_D12": 16.271919003210165,
+              "RAM_D13": 16.2740015892214,
+              "RAM_D14": 16.252670409022734,
+              "RAM_D15": 16.274001589222717,
+              "RAM_UDM": 16.274001589232846,
+              "RAM_LDQS+": 12.38222029038211,
+              "RAM_LDQS-": 13.02192930189455
+            },
+            "minLengthMm": 12.38222029038211,
+            "maxLengthMm": 17.252669419187626,
+            "skewMm": 4.870449128805516,
+            "maxSkewMm": 2.54,
+            "limitBasis": "length_window",
+            "limitSeverity": "error",
+            "limitOrigin": "reference",
+            "referenceSkewMm": 0.39922199999999997,
+            "referenceDeltaMm": 4.471227128805516,
+            "matchingStatus": "regressed"
+          },
+          "U4 DQS1": {
+            "lengthsMm": {
+              "RAM_LDQS+": 12.38222029038211,
+              "RAM_LDQS-": 13.02192930189455
+            },
+            "minLengthMm": 12.38222029038211,
+            "maxLengthMm": 13.02192930189455,
+            "skewMm": 0.6397090115124406,
+            "maxSkewMm": 0.254,
+            "limitBasis": "explicit",
+            "limitSeverity": "error",
+            "limitOrigin": "reference",
+            "referenceSkewMm": 0.09373499999999879,
+            "referenceDeltaMm": 0.5459740115124418,
+            "matchingStatus": "regressed"
+          },
+          "U4 clock": {
+            "lengthsMm": {
+              "RAM_CK+": 14.371273400990939,
+              "RAM_CK-": 15.645503495263759
+            },
+            "minLengthMm": 14.371273400990939,
+            "maxLengthMm": 15.645503495263759,
+            "skewMm": 1.27423009427282,
+            "maxSkewMm": 0.254,
+            "limitBasis": "explicit",
+            "limitSeverity": "error",
+            "limitOrigin": "reference",
+            "referenceSkewMm": 0.8093329999999987,
+            "referenceDeltaMm": 0.4648970942728212,
+            "matchingStatus": "regressed"
+          },
+          "U4 address/command": {
+            "lengthsMm": {
+              "RAM_A0": 15.529181910911378,
+              "RAM_A1": 15.529181910911383,
+              "RAM_A10": 15.529181910911381,
+              "RAM_A11": 15.529181910911376,
+              "RAM_A12": 15.529181910911367,
+              "RAM_A13": 15.529181910911305,
+              "RAM_A14": 15.529181910911376,
+              "RAM_A15": 15.52918191091139,
+              "RAM_A2": 15.529181910911117,
+              "RAM_A3": 15.529181910911376,
+              "RAM_A4": 15.529181910911362,
+              "RAM_A5": 15.529181910910829,
+              "RAM_A6": 15.529181910911365,
+              "RAM_A7": 15.52918191091137,
+              "RAM_A8": 15.529181910911365,
+              "RAM_A9": 15.529181910911374,
+              "RAM_BA0": 15.529181910911229,
+              "RAM_BA1": 15.529181910911355,
+              "RAM_BA2": 15.529181910911358,
+              "RAM_CAS#": 15.529181910911467,
+              "RAM_CKE": 15.52918191090858,
+              "RAM_CS#": 15.529181910911465,
+              "RAM_ODT": 15.781362910911373,
+              "RAM_RAS#": 15.529181910910578,
+              "RAM_WE#": 15.529181910913204
+            },
+            "minLengthMm": 15.52918191090858,
+            "maxLengthMm": 15.781362910911373,
+            "skewMm": 0.25218100000279264,
+            "maxSkewMm": 1,
+            "limitBasis": "explicit",
+            "limitSeverity": "error",
+            "limitOrigin": "reference",
+            "referenceSkewMm": 0.2521810000000002,
+            "referenceDeltaMm": 2.7924329515371937e-12,
+            "matchingStatus": "preserved"
+          }
+        },
+        "ddrConstraints": [
+          {
+            "name": "DDR3_CTRL_LM1.0",
+            "nets": [
+              "RAM_A0",
+              "RAM_A1",
+              "RAM_A10",
+              "RAM_A11",
+              "RAM_A12",
+              "RAM_A13",
+              "RAM_A14",
+              "RAM_A15",
+              "RAM_A2",
+              "RAM_A3",
+              "RAM_A4",
+              "RAM_A5",
+              "RAM_A6",
+              "RAM_A7",
+              "RAM_A8",
+              "RAM_A9",
+              "RAM_BA0",
+              "RAM_BA1",
+              "RAM_BA2",
+              "RAM_CAS#",
+              "RAM_CKE",
+              "RAM_CS#",
+              "RAM_ODT",
+              "RAM_RAS#",
+              "RAM_WE#"
+            ],
+            "sourcePath": "lib/kicad-length-matching-checks/length_match.py",
+            "severity": "error",
+            "maxLengthSkew": 1,
+            "skewComparison": "lt",
+            "memoryRef": "U4",
+            "lengthsMm": {
+              "RAM_A0": 15.529181910911378,
+              "RAM_A1": 15.529181910911383,
+              "RAM_A10": 15.529181910911381,
+              "RAM_A11": 15.529181910911376,
+              "RAM_A12": 15.529181910911367,
+              "RAM_A13": 15.529181910911305,
+              "RAM_A14": 15.529181910911376,
+              "RAM_A15": 15.52918191091139,
+              "RAM_A2": 15.529181910911117,
+              "RAM_A3": 15.529181910911376,
+              "RAM_A4": 15.529181910911362,
+              "RAM_A5": 15.529181910910829,
+              "RAM_A6": 15.529181910911365,
+              "RAM_A7": 15.52918191091137,
+              "RAM_A8": 15.529181910911365,
+              "RAM_A9": 15.529181910911374,
+              "RAM_BA0": 15.529181910911229,
+              "RAM_BA1": 15.529181910911355,
+              "RAM_BA2": 15.529181910911358,
+              "RAM_CAS#": 15.529181910911467,
+              "RAM_CKE": 15.52918191090858,
+              "RAM_CS#": 15.529181910911465,
+              "RAM_ODT": 15.781362910911373,
+              "RAM_RAS#": 15.529181910910578,
+              "RAM_WE#": 15.529181910913204
+            },
+            "actualMinMm": 15.52918191090858,
+            "actualMaxMm": 15.781362910911373,
+            "actualSkewMm": 0.25218100000279264,
+            "marginMm": 0.7478189999972074,
+            "routerSkippedNets": [],
+            "status": "met"
+          },
+          {
+            "name": "DDR3_DQS0_LM1.0",
+            "nets": [
+              "RAM_D0",
+              "RAM_D1",
+              "RAM_D2",
+              "RAM_D3",
+              "RAM_D4",
+              "RAM_D5",
+              "RAM_D6",
+              "RAM_D7",
+              "RAM_LDM",
+              "RAM_LDQS+",
+              "RAM_LDQS-"
+            ],
+            "sourcePath": "lib/kicad-length-matching-checks/length_match.py",
+            "severity": "error",
+            "maxLengthSkew": 1,
+            "skewComparison": "lt",
+            "memoryRef": "U4",
+            "lengthsMm": {
+              "RAM_D0": 13.082219290379127,
+              "RAM_D1": 12.382220290379124,
+              "RAM_D2": 13.356705391791193,
+              "RAM_D3": 12.382220290380285,
+              "RAM_D4": 12.382220290380083,
+              "RAM_D5": 12.382220290376958,
+              "RAM_D6": 13.066295797497729,
+              "RAM_D7": 12.356706380593714,
+              "RAM_LDM": 12.382220290379129,
+              "RAM_LDQS+": 12.38222029038211,
+              "RAM_LDQS-": 13.02192930189455
+            },
+            "actualMinMm": 12.356706380593714,
+            "actualMaxMm": 13.356705391791193,
+            "actualSkewMm": 0.9999990111974792,
+            "marginMm": 9.888025207516193e-7,
+            "routerSkippedNets": [],
+            "status": "met"
+          },
+          {
+            "name": "DDR3_DQS1_LM1.0",
+            "nets": [
+              "RAM_D10",
+              "RAM_D11",
+              "RAM_D12",
+              "RAM_D13",
+              "RAM_D14",
+              "RAM_D15",
+              "RAM_D8",
+              "RAM_D9",
+              "RAM_UDM",
+              "RAM_UDQS+",
+              "RAM_UDQS-"
+            ],
+            "sourcePath": "lib/kicad-length-matching-checks/length_match.py",
+            "severity": "error",
+            "maxLengthSkew": 1,
+            "skewComparison": "lt",
+            "memoryRef": "U4",
+            "lengthsMm": {
+              "RAM_D10": 16.274001589222717,
+              "RAM_D11": 17.252669419187626,
+              "RAM_D12": 16.271919003210165,
+              "RAM_D13": 16.2740015892214,
+              "RAM_D14": 16.252670409022734,
+              "RAM_D15": 16.274001589222717,
+              "RAM_D8": 16.274001589222717,
+              "RAM_D9": 16.274001589222706,
+              "RAM_UDM": 16.274001589232846,
+              "RAM_UDQS+": 16.25267040883587,
+              "RAM_UDQS-": 16.27400158922272
+            },
+            "actualMinMm": 16.25267040883587,
+            "actualMaxMm": 17.252669419187626,
+            "actualSkewMm": 0.9999990103517575,
+            "marginMm": 9.89648242466501e-7,
+            "routerSkippedNets": [],
+            "status": "met"
+          },
+          {
+            "name": "U4 byte0 DQ/DM to DQS (§9.2)",
+            "memoryRef": "U4",
+            "nets": [
+              "RAM_D0",
+              "RAM_D1",
+              "RAM_D2",
+              "RAM_D3",
+              "RAM_D4",
+              "RAM_D5",
+              "RAM_D6",
+              "RAM_D7",
+              "RAM_LDM",
+              "RAM_UDQS+",
+              "RAM_UDQS-"
+            ],
+            "sourcePath": "FPGA-TN-02038-2.1 page 30",
+            "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+            "severity": "error",
+            "maxLengthSkew": 1.27,
+            "skewReference": "references",
+            "referenceNets": [
+              "RAM_UDQS+",
+              "RAM_UDQS-"
+            ],
+            "assessmentOnly": true,
+            "lengthsMm": {
+              "RAM_D0": 13.082219290379127,
+              "RAM_D1": 12.382220290379124,
+              "RAM_D2": 13.356705391791193,
+              "RAM_D3": 12.382220290380285,
+              "RAM_D4": 12.382220290380083,
+              "RAM_D5": 12.382220290376958,
+              "RAM_D6": 13.066295797497729,
+              "RAM_D7": 12.356706380593714,
+              "RAM_LDM": 12.382220290379129,
+              "RAM_UDQS+": 16.25267040883587,
+              "RAM_UDQS-": 16.27400158922272
+            },
+            "actualMinMm": 12.356706380593714,
+            "actualMaxMm": 16.27400158922272,
+            "actualSkewMm": 3.9172952086290067,
+            "marginMm": -2.6472952086290067,
+            "routerSkippedNets": [],
+            "status": "exceeded"
+          },
+          {
+            "name": "U4 DQS0 pair (§9.7)",
+            "memoryRef": "U4",
+            "nets": [
+              "RAM_UDQS+",
+              "RAM_UDQS-"
+            ],
+            "sourcePath": "FPGA-TN-02038-2.1 page 30",
+            "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+            "severity": "error",
+            "maxLengthSkew": 0.254,
+            "lengthsMm": {
+              "RAM_UDQS+": 16.25267040883587,
+              "RAM_UDQS-": 16.27400158922272
+            },
+            "actualMinMm": 16.25267040883587,
+            "actualMaxMm": 16.27400158922272,
+            "actualSkewMm": 0.02133118038685211,
+            "marginMm": 0.2326688196131479,
+            "routerSkippedNets": [],
+            "status": "met"
+          },
+          {
+            "name": "U4 byte1 DQ/DM to DQS (§9.2)",
+            "memoryRef": "U4",
+            "nets": [
+              "RAM_D8",
+              "RAM_D9",
+              "RAM_D10",
+              "RAM_D11",
+              "RAM_D12",
+              "RAM_D13",
+              "RAM_D14",
+              "RAM_D15",
+              "RAM_UDM",
+              "RAM_LDQS+",
+              "RAM_LDQS-"
+            ],
+            "sourcePath": "FPGA-TN-02038-2.1 page 30",
+            "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+            "severity": "error",
+            "maxLengthSkew": 1.27,
+            "skewReference": "references",
+            "referenceNets": [
+              "RAM_LDQS+",
+              "RAM_LDQS-"
+            ],
+            "assessmentOnly": true,
+            "lengthsMm": {
+              "RAM_D8": 16.274001589222717,
+              "RAM_D9": 16.274001589222706,
+              "RAM_D10": 16.274001589222717,
+              "RAM_D11": 17.252669419187626,
+              "RAM_D12": 16.271919003210165,
+              "RAM_D13": 16.2740015892214,
+              "RAM_D14": 16.252670409022734,
+              "RAM_D15": 16.274001589222717,
+              "RAM_UDM": 16.274001589232846,
+              "RAM_LDQS+": 12.38222029038211,
+              "RAM_LDQS-": 13.02192930189455
+            },
+            "actualMinMm": 12.38222029038211,
+            "actualMaxMm": 17.252669419187626,
+            "actualSkewMm": 4.870449128805516,
+            "marginMm": -3.6004491288055163,
+            "routerSkippedNets": [],
+            "status": "exceeded"
+          },
+          {
+            "name": "U4 DQS1 pair (§9.7)",
+            "memoryRef": "U4",
+            "nets": [
+              "RAM_LDQS+",
+              "RAM_LDQS-"
+            ],
+            "sourcePath": "FPGA-TN-02038-2.1 page 30",
+            "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+            "severity": "error",
+            "maxLengthSkew": 0.254,
+            "lengthsMm": {
+              "RAM_LDQS+": 12.38222029038211,
+              "RAM_LDQS-": 13.02192930189455
+            },
+            "actualMinMm": 12.38222029038211,
+            "actualMaxMm": 13.02192930189455,
+            "actualSkewMm": 0.6397090115124406,
+            "marginMm": -0.38570901151244064,
+            "routerSkippedNets": [],
+            "status": "exceeded"
+          },
+          {
+            "name": "U4 clock pair (§9.11)",
+            "memoryRef": "U4",
+            "nets": [
+              "RAM_CK+",
+              "RAM_CK-"
+            ],
+            "sourcePath": "FPGA-TN-02038-2.1 page 30",
+            "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+            "severity": "error",
+            "maxLengthSkew": 0.254,
+            "lengthsMm": {
+              "RAM_CK+": 14.371273400990939,
+              "RAM_CK-": 15.645503495263759
+            },
+            "actualMinMm": 14.371273400990939,
+            "actualMaxMm": 15.645503495263759,
+            "actualSkewMm": 1.27423009427282,
+            "marginMm": -1.02023009427282,
+            "routerSkippedNets": [
+              "RAM_CK+",
+              "RAM_CK-"
+            ],
+            "status": "exceeded"
+          },
+          {
+            "name": "U4 inter-byte DQS (§9.9)",
+            "memoryRef": "U4",
+            "nets": [
+              "RAM_UDQS+",
+              "RAM_UDQS-",
+              "RAM_LDQS+",
+              "RAM_LDQS-"
+            ],
+            "sourcePath": "FPGA-TN-02038-2.1 page 30",
+            "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+            "severity": "error",
+            "maxLengthSkew": 2.54,
+            "assessmentOnly": true,
+            "lengthsMm": {
+              "RAM_UDQS+": 16.25267040883587,
+              "RAM_UDQS-": 16.27400158922272,
+              "RAM_LDQS+": 12.38222029038211,
+              "RAM_LDQS-": 13.02192930189455
+            },
+            "actualMinMm": 12.38222029038211,
+            "actualMaxMm": 16.27400158922272,
+            "actualSkewMm": 3.891781298840611,
+            "marginMm": -1.3517812988406108,
+            "routerSkippedNets": [],
+            "status": "exceeded"
+          },
+          {
+            "name": "U4 address/command to CK (§9.10)",
+            "memoryRef": "U4",
+            "nets": [
+              "RAM_A0",
+              "RAM_A1",
+              "RAM_A10",
+              "RAM_A11",
+              "RAM_A12",
+              "RAM_A13",
+              "RAM_A14",
+              "RAM_A15",
+              "RAM_A2",
+              "RAM_A3",
+              "RAM_A4",
+              "RAM_A5",
+              "RAM_A6",
+              "RAM_A7",
+              "RAM_A8",
+              "RAM_A9",
+              "RAM_BA0",
+              "RAM_BA1",
+              "RAM_BA2",
+              "RAM_CAS#",
+              "RAM_CKE",
+              "RAM_CS#",
+              "RAM_ODT",
+              "RAM_RAS#",
+              "RAM_WE#",
+              "RAM_CK+",
+              "RAM_CK-"
+            ],
+            "sourcePath": "FPGA-TN-02038-2.1 page 30",
+            "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+            "severity": "error",
+            "maxLengthSkew": 2.54,
+            "skewReference": "references",
+            "referenceNets": [
+              "RAM_CK+",
+              "RAM_CK-"
+            ],
+            "assessmentOnly": true,
+            "lengthsMm": {
+              "RAM_A0": 15.529181910911378,
+              "RAM_A1": 15.529181910911383,
+              "RAM_A10": 15.529181910911381,
+              "RAM_A11": 15.529181910911376,
+              "RAM_A12": 15.529181910911367,
+              "RAM_A13": 15.529181910911305,
+              "RAM_A14": 15.529181910911376,
+              "RAM_A15": 15.52918191091139,
+              "RAM_A2": 15.529181910911117,
+              "RAM_A3": 15.529181910911376,
+              "RAM_A4": 15.529181910911362,
+              "RAM_A5": 15.529181910910829,
+              "RAM_A6": 15.529181910911365,
+              "RAM_A7": 15.52918191091137,
+              "RAM_A8": 15.529181910911365,
+              "RAM_A9": 15.529181910911374,
+              "RAM_BA0": 15.529181910911229,
+              "RAM_BA1": 15.529181910911355,
+              "RAM_BA2": 15.529181910911358,
+              "RAM_CAS#": 15.529181910911467,
+              "RAM_CKE": 15.52918191090858,
+              "RAM_CS#": 15.529181910911465,
+              "RAM_ODT": 15.781362910911373,
+              "RAM_RAS#": 15.529181910910578,
+              "RAM_WE#": 15.529181910913204,
+              "RAM_CK+": 14.371273400990939,
+              "RAM_CK-": 15.645503495263759
+            },
+            "actualMinMm": 14.371273400990939,
+            "actualMaxMm": 15.781362910911373,
+            "actualSkewMm": 1.410089509920434,
+            "marginMm": 1.129910490079566,
+            "routerSkippedNets": [
+              "RAM_CK+",
+              "RAM_CK-"
+            ],
+            "status": "met"
+          }
+        ],
+        "ddrConstraintNotes": [
+          "Legacy class DDR_CLK_LM1.0 has no assigned retained nets; no target is created for an empty class.",
+          "ECP5 guide §9 checks trace matching against both strobe/clock conductors. Relative and overlapping inter-group requirements are assessed only; Core has no equivalent reference-net tuning option. Via-count/stackup and non-skew hardware requirements are outside these planar checks."
+        ],
+        "ddrRoutingTargets": [
+          {
+            "name": "DDR3_CTRL_LM1.0",
+            "group": "remaining",
+            "connections": [
+              ".U3 > .pin49",
+              ".U3 > .pin18",
+              ".U3 > .pin92",
+              ".U3 > .pin17",
+              ".U3 > .pin76",
+              ".U3 > .pin2",
+              ".U3 > .pin15",
+              ".U3 > .pin94",
+              ".U3 > .pin34",
+              ".U3 > .pin31",
+              ".U3 > .pin47",
+              ".U3 > .pin50",
+              ".U3 > .pin33",
+              ".U3 > .pin16",
+              ".U3 > .pin1",
+              ".U3 > .pin3",
+              ".U3 > .pin78",
+              ".U3 > .pin93",
+              ".U3 > .pin75",
+              ".U3 > .pin198",
+              ".U3 > .pin274",
+              ".U3 > .pin178",
+              ".U3 > .pin197",
+              ".U3 > .pin180",
+              ".U3 > .pin179"
+            ],
+            "maxLengthSkew": 0.2521820000000002
+          },
+          {
+            "name": "DDR3_DQS0_LM1.0",
+            "group": "byte0",
+            "connections": [
+              ".U3 > .pin258",
+              ".U3 > .pin228",
+              ".U3 > .pin257",
+              ".U3 > .pin242",
+              ".U3 > .pin225",
+              ".U3 > .pin196",
+              ".U3 > .pin256",
+              ".U3 > .pin195",
+              ".U3 > .pin245",
+              ".U3 > .pin276",
+              ".U3 > .pin262"
+            ],
+            "maxLengthSkew": 1
+          },
+          {
+            "name": "DDR3_DQS1_LM1.0",
+            "group": "byte1",
+            "connections": [
+              ".U3 > .pin230",
+              ".U3 > .pin229",
+              ".U3 > .pin247",
+              ".U3 > .pin273",
+              ".U3 > .pin246",
+              ".U3 > .pin275",
+              ".U3 > .pin260",
+              ".U3 > .pin244",
+              ".U3 > .pin243",
+              ".U3 > .pin226",
+              ".U3 > .pin240"
+            ],
+            "maxLengthSkew": 1
+          }
+        ],
+        "ddrLaneAudit": {
+          "lanes": [
+            {
+              "group": "U4 byte0",
+              "signals": [
+                "RAM_D0",
+                "RAM_D1",
+                "RAM_D2",
+                "RAM_D3",
+                "RAM_D4",
+                "RAM_D5",
+                "RAM_D6",
+                "RAM_D7",
+                "RAM_LDM",
+                "RAM_UDQS+",
+                "RAM_UDQS-"
+              ],
+              "requirement": "DQ and DM to their own byte's DQS",
+              "decision": "matching_required",
+              "checks": [
+                {
+                  "name": "DDR3_DQS0_LM1.0",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 1,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U4 byte0 DQ/DM to DQS (§9.2)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 1.27,
+                  "unit": "mm"
+                }
+              ],
+              "uncoveredSignals": []
+            },
+            {
+              "group": "U4 DQS0",
+              "signals": [
+                "RAM_UDQS+",
+                "RAM_UDQS-"
+              ],
+              "requirement": "Differential P/N matching",
+              "decision": "matching_required",
+              "checks": [
+                {
+                  "name": "DDR3_DQS1_LM1.0",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 1,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U4 byte0 DQ/DM to DQS (§9.2)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 1.27,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U4 DQS0 pair (§9.7)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 0.254,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U4 inter-byte DQS (§9.9)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 2.54,
+                  "unit": "mm"
+                }
+              ],
+              "uncoveredSignals": []
+            },
+            {
+              "group": "U4 byte1",
+              "signals": [
+                "RAM_D8",
+                "RAM_D9",
+                "RAM_D10",
+                "RAM_D11",
+                "RAM_D12",
+                "RAM_D13",
+                "RAM_D14",
+                "RAM_D15",
+                "RAM_UDM",
+                "RAM_LDQS+",
+                "RAM_LDQS-"
+              ],
+              "requirement": "DQ and DM to their own byte's DQS",
+              "decision": "matching_required",
+              "checks": [
+                {
+                  "name": "DDR3_DQS1_LM1.0",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 1,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U4 byte1 DQ/DM to DQS (§9.2)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 1.27,
+                  "unit": "mm"
+                }
+              ],
+              "uncoveredSignals": []
+            },
+            {
+              "group": "U4 DQS1",
+              "signals": [
+                "RAM_LDQS+",
+                "RAM_LDQS-"
+              ],
+              "requirement": "Differential P/N matching",
+              "decision": "matching_required",
+              "checks": [
+                {
+                  "name": "DDR3_DQS0_LM1.0",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 1,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U4 byte1 DQ/DM to DQS (§9.2)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 1.27,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U4 DQS1 pair (§9.7)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 0.254,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U4 inter-byte DQS (§9.9)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 2.54,
+                  "unit": "mm"
+                }
+              ],
+              "uncoveredSignals": []
+            },
+            {
+              "group": "U4 clock",
+              "signals": [
+                "RAM_CK+",
+                "RAM_CK-"
+              ],
+              "requirement": "Differential P/N matching",
+              "decision": "matching_required",
+              "checks": [
+                {
+                  "name": "U4 clock pair (§9.11)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 0.254,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U4 address/command to CK (§9.10)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 2.54,
+                  "unit": "mm"
+                }
+              ],
+              "uncoveredSignals": []
+            },
+            {
+              "group": "U4 address/command",
+              "signals": [
+                "RAM_A0",
+                "RAM_A1",
+                "RAM_A10",
+                "RAM_A11",
+                "RAM_A12",
+                "RAM_A13",
+                "RAM_A14",
+                "RAM_A15",
+                "RAM_A2",
+                "RAM_A3",
+                "RAM_A4",
+                "RAM_A5",
+                "RAM_A6",
+                "RAM_A7",
+                "RAM_A8",
+                "RAM_A9",
+                "RAM_BA0",
+                "RAM_BA1",
+                "RAM_BA2",
+                "RAM_CAS#",
+                "RAM_CKE",
+                "RAM_CS#",
+                "RAM_ODT",
+                "RAM_RAS#",
+                "RAM_WE#"
+              ],
+              "requirement": "Address/control to associated CK",
+              "decision": "matching_required",
+              "checks": [
+                {
+                  "name": "DDR3_CTRL_LM1.0",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 1,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U4 address/command to CK (§9.10)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 2.54,
+                  "unit": "mm"
+                }
+              ],
+              "uncoveredSignals": []
+            }
+          ],
+          "relationships": [
+            {
+              "memory": "U4",
+              "relationship": "Between byte strobes",
+              "decision": "Apply ECP5 §9.9 inter-byte DQS matching, 2.54 mm."
+            },
+            {
+              "memory": "U4",
+              "relationship": "DQS to clock",
+              "decision": "No separate DQS-to-CK cap added: the reference does not publish one."
+            }
+          ],
+          "excludedSignals": [
+            {
+              "signal": "RAM_RESET#",
+              "decision": "Asynchronous RESET: no new lane-skew limit; retain only any explicit original-project rule",
+              "originalChecks": []
+            }
+          ]
+        }
+      },
+      "status": "passed",
+      "selectedAttempt": "matching",
+      "attempts": [
+        {
+          "mode": "routing",
+          "status": "passed",
+          "wallMs": 67183.69256600001,
+          "connectedNets": 50
+        },
+        {
+          "mode": "matching",
+          "status": "passed",
+          "wallMs": 28864.916224999994,
+          "connectedNets": 50
+        }
+      ]
+    }
+  ]
+}
