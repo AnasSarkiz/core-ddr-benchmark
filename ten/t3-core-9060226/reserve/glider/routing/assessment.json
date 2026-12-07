@@ -1,0 +1,660 @@
+{
+  "requestedNets": 49,
+  "connectedNets": 16,
+  "unconnectedNets": [
+    "/fpga_ddr/DRAM_ADDR0",
+    "/fpga_ddr/DRAM_ADDR1",
+    "/fpga_ddr/DRAM_ADDR10",
+    "/fpga_ddr/DRAM_ADDR11",
+    "/fpga_ddr/DRAM_ADDR12",
+    "/fpga_ddr/DRAM_ADDR13",
+    "/fpga_ddr/DRAM_ADDR14",
+    "/fpga_ddr/DRAM_ADDR2",
+    "/fpga_ddr/DRAM_ADDR3",
+    "/fpga_ddr/DRAM_ADDR4",
+    "/fpga_ddr/DRAM_ADDR5",
+    "/fpga_ddr/DRAM_ADDR6",
+    "/fpga_ddr/DRAM_ADDR7",
+    "/fpga_ddr/DRAM_ADDR8",
+    "/fpga_ddr/DRAM_ADDR9",
+    "/fpga_ddr/DRAM_BA0",
+    "/fpga_ddr/DRAM_BA1",
+    "/fpga_ddr/DRAM_BA2",
+    "/fpga_ddr/DRAM_CASB",
+    "/fpga_ddr/DRAM_CKE",
+    "/fpga_ddr/DRAM_CKN",
+    "/fpga_ddr/DRAM_CKP",
+    "/fpga_ddr/DRAM_CSB",
+    "/fpga_ddr/DRAM_LDM",
+    "/fpga_ddr/DRAM_LDQSN",
+    "/fpga_ddr/DRAM_LDQSP",
+    "/fpga_ddr/DRAM_ODT",
+    "/fpga_ddr/DRAM_RASB",
+    "/fpga_ddr/DRAM_RST",
+    "/fpga_ddr/DRAM_UDM",
+    "/fpga_ddr/DRAM_UDQSN",
+    "/fpga_ddr/DRAM_UDQSP",
+    "/fpga_ddr/DRAM_WEB"
+  ],
+  "pcbTraces": 16,
+  "vias": 32,
+  "wireLengthMm": 281.2957737472699,
+  "findings": {
+    "missing_traces": 0,
+    "disconnected_ports": 70,
+    "trace_overlap": 0,
+    "pad_trace": 0,
+    "via_trace": 0,
+    "via_pad": 0,
+    "via_spacing": 0,
+    "contiguous": 0,
+    "via_in_pad": 0,
+    "hole_trace": 0,
+    "width": 0,
+    "ddr_constraints": 0,
+    "ddr_matching": 0,
+    "ddr_package_matching": 0,
+    "ddr_delay_matching": 0
+  },
+  "geometryErrors": [],
+  "validationMs": 125.30751300000001,
+  "ddrSkew": {
+    "U12 byte0": {
+      "lengthsMm": {
+        "/fpga_ddr/DRAM_DATA0": 15.31203102167829,
+        "/fpga_ddr/DRAM_DATA1": 17.843401871576766,
+        "/fpga_ddr/DRAM_DATA2": 16.429188309203678,
+        "/fpga_ddr/DRAM_DATA3": 19.274751801064717,
+        "/fpga_ddr/DRAM_DATA4": 16.43629509039023,
+        "/fpga_ddr/DRAM_DATA5": 19.43629509039023,
+        "/fpga_ddr/DRAM_DATA6": 16.967665940288704,
+        "/fpga_ddr/DRAM_DATA7": 17.561736649163063,
+        "/fpga_ddr/DRAM_LDM": null,
+        "/fpga_ddr/DRAM_LDQSP": null,
+        "/fpga_ddr/DRAM_LDQSN": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 1.1063679999999998,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U12 DQS0": {
+      "lengthsMm": {
+        "/fpga_ddr/DRAM_LDQSP": null,
+        "/fpga_ddr/DRAM_LDQSN": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 0.254,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 0.24558000000000035,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U12 byte1": {
+      "lengthsMm": {
+        "/fpga_ddr/DRAM_DATA8": 20.394873734152906,
+        "/fpga_ddr/DRAM_DATA9": 15.174163056034253,
+        "/fpga_ddr/DRAM_DATA10": 20.323279938488565,
+        "/fpga_ddr/DRAM_DATA11": 14.477716446627529,
+        "/fpga_ddr/DRAM_DATA12": 19.643401871576767,
+        "/fpga_ddr/DRAM_DATA13": 14.643401871576765,
+        "/fpga_ddr/DRAM_DATA14": 21.51995562110753,
+        "/fpga_ddr/DRAM_DATA15": 15.857615433949857,
+        "/fpga_ddr/DRAM_UDM": null,
+        "/fpga_ddr/DRAM_UDQSP": null,
+        "/fpga_ddr/DRAM_UDQSN": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 0.7970420000000011,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U12 DQS1": {
+      "lengthsMm": {
+        "/fpga_ddr/DRAM_UDQSP": null,
+        "/fpga_ddr/DRAM_UDQSN": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 0.254,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 0.6968829999999997,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U12 clock": {
+      "lengthsMm": {
+        "/fpga_ddr/DRAM_CKP": null,
+        "/fpga_ddr/DRAM_CKN": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 0.254,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 0.3537160000000057,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U12 address/command": {
+      "lengthsMm": {
+        "/fpga_ddr/DRAM_ADDR0": null,
+        "/fpga_ddr/DRAM_ADDR1": null,
+        "/fpga_ddr/DRAM_ADDR10": null,
+        "/fpga_ddr/DRAM_ADDR11": null,
+        "/fpga_ddr/DRAM_ADDR12": null,
+        "/fpga_ddr/DRAM_ADDR13": null,
+        "/fpga_ddr/DRAM_ADDR14": null,
+        "/fpga_ddr/DRAM_ADDR2": null,
+        "/fpga_ddr/DRAM_ADDR3": null,
+        "/fpga_ddr/DRAM_ADDR4": null,
+        "/fpga_ddr/DRAM_ADDR5": null,
+        "/fpga_ddr/DRAM_ADDR6": null,
+        "/fpga_ddr/DRAM_ADDR7": null,
+        "/fpga_ddr/DRAM_ADDR8": null,
+        "/fpga_ddr/DRAM_ADDR9": null,
+        "/fpga_ddr/DRAM_BA0": null,
+        "/fpga_ddr/DRAM_BA1": null,
+        "/fpga_ddr/DRAM_BA2": null,
+        "/fpga_ddr/DRAM_CASB": null,
+        "/fpga_ddr/DRAM_CKE": null,
+        "/fpga_ddr/DRAM_ODT": null,
+        "/fpga_ddr/DRAM_RASB": null,
+        "/fpga_ddr/DRAM_WEB": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "referenceSkewMm": 0.985038000000003,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    }
+  },
+  "ddrConstraints": [
+    {
+      "name": "U12 DQS0 pair (UG388)",
+      "memoryRef": "U12",
+      "nets": [
+        "/fpga_ddr/DRAM_LDQSP",
+        "/fpga_ddr/DRAM_LDQSN"
+      ],
+      "sourcePath": "UG388 v2.3 page 42",
+      "sourceUrl": "https://www.xilinx.com/support/documentation/user_guides/ug388.pdf#page=42",
+      "severity": "error",
+      "maxLengthSkew": 0.254,
+      "lengthsMm": {
+        "/fpga_ddr/DRAM_LDQSP": null,
+        "/fpga_ddr/DRAM_LDQSN": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [],
+      "status": "incomplete"
+    },
+    {
+      "name": "U12 DQS1 pair (UG388)",
+      "memoryRef": "U12",
+      "nets": [
+        "/fpga_ddr/DRAM_UDQSP",
+        "/fpga_ddr/DRAM_UDQSN"
+      ],
+      "sourcePath": "UG388 v2.3 page 42",
+      "sourceUrl": "https://www.xilinx.com/support/documentation/user_guides/ug388.pdf#page=42",
+      "severity": "error",
+      "maxLengthSkew": 0.254,
+      "lengthsMm": {
+        "/fpga_ddr/DRAM_UDQSP": null,
+        "/fpga_ddr/DRAM_UDQSN": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [],
+      "status": "incomplete"
+    },
+    {
+      "name": "U12 clock pair (UG388)",
+      "memoryRef": "U12",
+      "nets": [
+        "/fpga_ddr/DRAM_CKP",
+        "/fpga_ddr/DRAM_CKN"
+      ],
+      "sourcePath": "UG388 v2.3 page 42",
+      "sourceUrl": "https://www.xilinx.com/support/documentation/user_guides/ug388.pdf#page=42",
+      "severity": "error",
+      "maxLengthSkew": 0.254,
+      "lengthsMm": {
+        "/fpga_ddr/DRAM_CKP": null,
+        "/fpga_ddr/DRAM_CKN": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/fpga_ddr/DRAM_CKP",
+        "/fpga_ddr/DRAM_CKN"
+      ],
+      "status": "incomplete"
+    }
+  ],
+  "ddrConstraintNotes": [
+    "Unbounded/saturated saved tuner length targets are not routing limits.",
+    "The pinned reference files declare no numeric DDR length/skew target. No hardware maximum is inferred from an absent optional field; original-copper preservation is benchmarked separately.",
+    "Use WP479's newer DDR3 endpoint-delay requirements for DQ/DM and address/control, replacing the older UG388 planar equivalents. WP479 p3/p11 explicitly removes DQS-to-CK and inter-byte DQS matching; neither is imposed. Retain UG388's 10 mil P/N PCB pair guidance, with WP479's additional 2 ps DQS-pair checks. Delay assessment uses the original stackup and bounded FPGA package skew; it is an estimate, not SI signoff."
+  ],
+  "ddrDelayMatching": {
+    "boardSourceUrl": "https://github.com/Modos-Labs/Glider/blob/ed94ef7fd95a42cfdcdaf5e5da1dcdd709122763/pcb/mainboard/pcb.kicad_pcb",
+    "boardSha256": "aea9094b681b96d6548beff89ca7a6c10484c7a95a29a6819fa34010b17513d3",
+    "layerDepthMm": {
+      "top": 0,
+      "inner1": 0.1521,
+      "inner2": 0.7673,
+      "bottom": 0.9194
+    },
+    "epsilonR": 4.2,
+    "formulaSourceUrl": "https://www.ti.com/lit/an/snla035/snla035.pdf#page=6",
+    "requirementSourceUrl": "https://docs.amd.com/api/khub/documents/iXwsrzNOW6nx7qC93WOpcQ/content#page=10",
+    "packageSourceUrl": "https://docs.amd.com/api/khub/documents/5xGMdRIxMi0ioQ1azGBsvQ/content#page=82",
+    "deviceBasis": "XC6SLX16-FTG256 from the source Caster MIG project (2f714ab7c217e6441c46cfd647764d9a74967aec); the PCB symbol names only XC6SLX-FTG256",
+    "packageSkewPs": 71,
+    "pcbDelayPs": {
+      "/fpga_ddr/DRAM_DATA0": 113.40626337031081,
+      "/fpga_ddr/DRAM_DATA1": 109.7459424330853,
+      "/fpga_ddr/DRAM_DATA2": 121.04400582876687,
+      "/fpga_ddr/DRAM_DATA3": 140.49845628324297,
+      "/fpga_ddr/DRAM_DATA4": 121.09259322556193,
+      "/fpga_ddr/DRAM_DATA5": 118.42077921145322,
+      "/fpga_ddr/DRAM_DATA6": 104.97671736818434,
+      "/fpga_ddr/DRAM_DATA7": 128.7869733042981,
+      "/fpga_ddr/DRAM_LDM": null,
+      "/fpga_ddr/DRAM_LDQSP": null,
+      "/fpga_ddr/DRAM_LDQSN": null,
+      "/fpga_ddr/DRAM_DATA8": 123.64116258408423,
+      "/fpga_ddr/DRAM_DATA9": 112.46369241220253,
+      "/fpga_ddr/DRAM_DATA10": 147.6669973324871,
+      "/fpga_ddr/DRAM_DATA11": 91.41654573283758,
+      "/fpga_ddr/DRAM_DATA12": 143.01883038571125,
+      "/fpga_ddr/DRAM_DATA13": 92.31886234829773,
+      "/fpga_ddr/DRAM_DATA14": 155.84838841519363,
+      "/fpga_ddr/DRAM_DATA15": 98.93142390814492,
+      "/fpga_ddr/DRAM_UDM": null,
+      "/fpga_ddr/DRAM_UDQSP": null,
+      "/fpga_ddr/DRAM_UDQSN": null,
+      "/fpga_ddr/DRAM_CKP": null,
+      "/fpga_ddr/DRAM_CKN": null,
+      "/fpga_ddr/DRAM_ADDR0": null,
+      "/fpga_ddr/DRAM_ADDR1": null,
+      "/fpga_ddr/DRAM_ADDR10": null,
+      "/fpga_ddr/DRAM_ADDR11": null,
+      "/fpga_ddr/DRAM_ADDR12": null,
+      "/fpga_ddr/DRAM_ADDR13": null,
+      "/fpga_ddr/DRAM_ADDR14": null,
+      "/fpga_ddr/DRAM_ADDR2": null,
+      "/fpga_ddr/DRAM_ADDR3": null,
+      "/fpga_ddr/DRAM_ADDR4": null,
+      "/fpga_ddr/DRAM_ADDR5": null,
+      "/fpga_ddr/DRAM_ADDR6": null,
+      "/fpga_ddr/DRAM_ADDR7": null,
+      "/fpga_ddr/DRAM_ADDR8": null,
+      "/fpga_ddr/DRAM_ADDR9": null,
+      "/fpga_ddr/DRAM_BA0": null,
+      "/fpga_ddr/DRAM_BA1": null,
+      "/fpga_ddr/DRAM_BA2": null,
+      "/fpga_ddr/DRAM_CASB": null,
+      "/fpga_ddr/DRAM_CKE": null,
+      "/fpga_ddr/DRAM_ODT": null,
+      "/fpga_ddr/DRAM_RASB": null,
+      "/fpga_ddr/DRAM_WEB": null
+    },
+    "constraints": [
+      {
+        "name": "U12 byte0 to U12 DQS0 (WP479 endpoint)",
+        "maxSkewPs": 5,
+        "pcbSkewPs": null,
+        "actualMinPs": null,
+        "actualMaxPs": null,
+        "marginMinPs": null,
+        "marginMaxPs": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U12 byte1 to U12 DQS1 (WP479 endpoint)",
+        "maxSkewPs": 5,
+        "pcbSkewPs": null,
+        "actualMinPs": null,
+        "actualMaxPs": null,
+        "marginMinPs": null,
+        "marginMaxPs": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U12 address/command to U12 clock (WP479 endpoint)",
+        "maxSkewPs": 25,
+        "pcbSkewPs": null,
+        "actualMinPs": null,
+        "actualMaxPs": null,
+        "marginMinPs": null,
+        "marginMaxPs": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U12 DQS0 P/N pair (WP479)",
+        "maxSkewPs": 2,
+        "pcbSkewPs": null,
+        "actualMinPs": null,
+        "actualMaxPs": null,
+        "marginMinPs": null,
+        "marginMaxPs": null,
+        "status": "incomplete"
+      },
+      {
+        "name": "U12 DQS1 P/N pair (WP479)",
+        "maxSkewPs": 2,
+        "pcbSkewPs": null,
+        "actualMinPs": null,
+        "actualMaxPs": null,
+        "marginMinPs": null,
+        "marginMaxPs": null,
+        "status": "incomplete"
+      }
+    ]
+  },
+  "ddrRoutingTargets": [
+    {
+      "name": "DDR_original_U12_address_command",
+      "group": "remaining",
+      "connections": [
+        ".U1 > .pin149",
+        ".U1 > .pin150",
+        ".U1 > .pin102",
+        ".U1 > .pin67",
+        ".U1 > .pin83",
+        ".U1 > .pin86",
+        ".U1 > .pin85",
+        ".U1 > .pin49",
+        ".U1 > .pin164",
+        ".U1 > .pin101",
+        ".U1 > .pin116",
+        ".U1 > .pin115",
+        ".U1 > .pin51",
+        ".U1 > .pin18",
+        ".U1 > .pin2",
+        ".U1 > .pin35",
+        ".U1 > .pin34",
+        ".U1 > .pin17",
+        ".U1 > .pin117",
+        ".U1 > .pin165",
+        ".U1 > .pin134",
+        ".U1 > .pin33"
+      ],
+      "minLength": 35.972369,
+      "maxLengthSkew": 0.985039000000003
+    },
+    {
+      "name": "DDR_original_U12_byte0",
+      "group": "byte0",
+      "connections": [
+        ".U1 > .pin146",
+        ".U1 > .pin145",
+        ".U1 > .pin131",
+        ".U1 > .pin129",
+        ".U1 > .pin82",
+        ".U1 > .pin81",
+        ".U1 > .pin99",
+        ".U1 > .pin97",
+        ".U1 > .pin132"
+      ],
+      "minLength": 32.328112,
+      "maxLengthSkew": 1.1063689999999997
+    },
+    {
+      "name": "DDR_original_U12_byte1",
+      "group": "byte1",
+      "connections": [
+        ".U1 > .pin178",
+        ".U1 > .pin177",
+        ".U1 > .pin210",
+        ".U1 > .pin209",
+        ".U1 > .pin226",
+        ".U1 > .pin225",
+        ".U1 > .pin163",
+        ".U1 > .pin161",
+        ".U1 > .pin147"
+      ],
+      "minLength": 27.842655,
+      "maxLengthSkew": 0.7970430000000012
+    },
+    {
+      "name": "U12 DQS0 pair (UG388)",
+      "group": "byte0",
+      "connections": [
+        ".U1 > .pin113",
+        ".U1 > .pin114"
+      ],
+      "minLength": 32.328112,
+      "maxLengthSkew": 0.24558100000000035
+    },
+    {
+      "name": "U12 DQS1 pair (UG388)",
+      "group": "byte1",
+      "connections": [
+        ".U1 > .pin193",
+        ".U1 > .pin195"
+      ],
+      "minLength": 27.842655,
+      "maxLengthSkew": 0.254
+    }
+  ],
+  "ddrLaneAudit": {
+    "lanes": [
+      {
+        "group": "U12 byte0",
+        "signals": [
+          "/fpga_ddr/DRAM_DATA0",
+          "/fpga_ddr/DRAM_DATA1",
+          "/fpga_ddr/DRAM_DATA2",
+          "/fpga_ddr/DRAM_DATA3",
+          "/fpga_ddr/DRAM_DATA4",
+          "/fpga_ddr/DRAM_DATA5",
+          "/fpga_ddr/DRAM_DATA6",
+          "/fpga_ddr/DRAM_DATA7",
+          "/fpga_ddr/DRAM_LDM",
+          "/fpga_ddr/DRAM_LDQSP",
+          "/fpga_ddr/DRAM_LDQSN"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U12 byte0 to U12 DQS0 (WP479 endpoint)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 5,
+            "unit": "ps"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U12 DQS0",
+        "signals": [
+          "/fpga_ddr/DRAM_LDQSP",
+          "/fpga_ddr/DRAM_LDQSN"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U12 DQS0 pair (UG388)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.254,
+            "unit": "mm"
+          },
+          {
+            "name": "U12 DQS0 P/N pair (WP479)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 2,
+            "unit": "ps"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U12 byte1",
+        "signals": [
+          "/fpga_ddr/DRAM_DATA8",
+          "/fpga_ddr/DRAM_DATA9",
+          "/fpga_ddr/DRAM_DATA10",
+          "/fpga_ddr/DRAM_DATA11",
+          "/fpga_ddr/DRAM_DATA12",
+          "/fpga_ddr/DRAM_DATA13",
+          "/fpga_ddr/DRAM_DATA14",
+          "/fpga_ddr/DRAM_DATA15",
+          "/fpga_ddr/DRAM_UDM",
+          "/fpga_ddr/DRAM_UDQSP",
+          "/fpga_ddr/DRAM_UDQSN"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U12 byte1 to U12 DQS1 (WP479 endpoint)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 5,
+            "unit": "ps"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U12 DQS1",
+        "signals": [
+          "/fpga_ddr/DRAM_UDQSP",
+          "/fpga_ddr/DRAM_UDQSN"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U12 DQS1 pair (UG388)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.254,
+            "unit": "mm"
+          },
+          {
+            "name": "U12 DQS1 P/N pair (WP479)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 2,
+            "unit": "ps"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U12 clock",
+        "signals": [
+          "/fpga_ddr/DRAM_CKP",
+          "/fpga_ddr/DRAM_CKN"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U12 clock pair (UG388)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.254,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U12 address/command",
+        "signals": [
+          "/fpga_ddr/DRAM_ADDR0",
+          "/fpga_ddr/DRAM_ADDR1",
+          "/fpga_ddr/DRAM_ADDR10",
+          "/fpga_ddr/DRAM_ADDR11",
+          "/fpga_ddr/DRAM_ADDR12",
+          "/fpga_ddr/DRAM_ADDR13",
+          "/fpga_ddr/DRAM_ADDR14",
+          "/fpga_ddr/DRAM_ADDR2",
+          "/fpga_ddr/DRAM_ADDR3",
+          "/fpga_ddr/DRAM_ADDR4",
+          "/fpga_ddr/DRAM_ADDR5",
+          "/fpga_ddr/DRAM_ADDR6",
+          "/fpga_ddr/DRAM_ADDR7",
+          "/fpga_ddr/DRAM_ADDR8",
+          "/fpga_ddr/DRAM_ADDR9",
+          "/fpga_ddr/DRAM_BA0",
+          "/fpga_ddr/DRAM_BA1",
+          "/fpga_ddr/DRAM_BA2",
+          "/fpga_ddr/DRAM_CASB",
+          "/fpga_ddr/DRAM_CKE",
+          "/fpga_ddr/DRAM_ODT",
+          "/fpga_ddr/DRAM_RASB",
+          "/fpga_ddr/DRAM_WEB"
+        ],
+        "requirement": "Address/control to associated CK",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U12 address/command to U12 clock (WP479 endpoint)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 25,
+            "unit": "ps"
+          }
+        ],
+        "uncoveredSignals": []
+      }
+    ],
+    "relationships": [
+      {
+        "memory": "U12",
+        "relationship": "Between byte strobes",
+        "decision": "Not required by WP479 p11; removed the older UG388 cross-byte limit."
+      },
+      {
+        "memory": "U12",
+        "relationship": "DQS to clock",
+        "decision": "Not required for DDR3 by WP479 p3; removed the older UG388 DQS-to-CK limit."
+      }
+    ],
+    "excludedSignals": [
+      {
+        "signal": "/fpga_ddr/DRAM_CSB",
+        "decision": "Static CS# pull-down through R101 to GND; no controller-clocked path or skew limit",
+        "originalChecks": []
+      },
+      {
+        "signal": "/fpga_ddr/DRAM_RST",
+        "decision": "Asynchronous RESET: no new lane-skew limit; retain only any explicit original-project rule",
+        "originalChecks": []
+      }
+    ]
+  }
+}
