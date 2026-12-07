@@ -1,0 +1,24 @@
+bun test v1.4.2 (744846f84)
+
+::group::tests/repros/diag-orangecrab-matched-args.test.tsx:
+autoroutingphase: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+bus-lanes start 1 2026-12-07T22:50:59.233Z
+bus-lanes start 2 2026-12-07T22:51:11.126Z
+Async effect error in PcbTraceRender "autorouting":
+Error: diag stop
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/repros/diag-orangecrab-matched-args.test.tsx:29:33)
+    at emit (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/IsolatedCircuit.ts:376:7)
+    at create (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/local-autorouter-strategies.ts:162:9)
+    at _runLocalAutorouting (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:1935:50)
+    at async <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2282:22)
+[ "diag stop" ]
+(pass) diag: dump OrangeCrab matched bus-lanes router args [12867.14ms]
+
+::endgroup::
+
+ 1 pass
+ 0 fail
+ 1 expect() calls
+Ran 1 test across 1 file. [14.04s]
+test exit 0
+seconds 14
