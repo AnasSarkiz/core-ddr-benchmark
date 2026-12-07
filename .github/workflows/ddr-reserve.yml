@@ -1,0 +1,68 @@
+name: Ten DDR boards - bus-lanes escape-site reservation vs plan-ahead
+
+on:
+  push:
+    branches: [ci/a13-validation]
+    paths: ['harness/ddr-reserve.trigger']
+
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [h3, a64, stmp157, a13, orangecrab, h616, glider, imx6, icepi, butterstick]
+        variant: [main, main73, main73r, fix73, fix73r]
+    steps:
+      - name: Variant
+        id: v
+        run: |
+          case "${{ matrix.variant }}" in
+            main*) echo "ref=main" >> $GITHUB_OUTPUT ;;
+            fix*) echo "ref=fix/phases-future-routing-intent" >> $GITHUB_OUTPUT ;;
+          esac
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: ${{ steps.v.outputs.ref }}
+          path: core
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.3'
+      - name: Prepare
+        run: |
+          cd core && git log --oneline -1
+          case "${{ matrix.variant }}" in
+            *73*) sed -i -E 's#bus-lanes-solver/0\.0\.7[0-9]\.tgz#bus-lanes-solver/0.0.73.tgz#' package.json ;;
+          esac
+          case "${{ matrix.variant }}" in
+            *r) sed -i 's#getBusLanesInputFromSrj(input))#getBusLanesInputFromSrj(input), { reserveEscapeSites: true })#' lib/utils/autorouting/BusLanesAutorouter.ts ;;
+          esac
+          git diff | grep '^[+-]' | grep -v '^[+-][+-]' | cut -c1-200
+          bun install --ignore-scripts > /dev/null 2>&1 || bun install > /dev/null 2>&1
+          grep '"version"' node_modules/@tscircuit/bus-lanes-solver/package.json node_modules/@tscircuit/capacity-autorouter/package.json
+      - name: Route
+        run: |
+          cd core
+          bun run benchmark:ddr --circuit ${{ matrix.circuit }} --timeout 300 > route.log 2>&1 || true
+          tail -6 route.log
+      - name: Report
+        if: always()
+        run: |
+          cd core
+          echo "=====REPORT====="
+          cat ddr-benchmark-results/report.md
+          echo "=====END-REPORT====="
+          cat > fingerprint-tmp.ts <<'TS'
+          import { createHash } from "node:crypto"
+          const circuitJson = JSON.parse(await Bun.file(process.argv[2]!).text())
+          const routes = circuitJson
+            .filter((element: any) => element.type === "pcb_trace")
+            .map((trace: any) => JSON.stringify(trace.route.map((p: any) => [p.route_type, p.x, p.y, p.layer, p.from_layer, p.to_layer])))
+            .sort()
+          console.log("ROUTES", routes.length, createHash("sha256").update(routes.join("|")).digest("hex").slice(0, 16))
+          TS
+          bun fingerprint-tmp.ts ddr-benchmark-results/${{ matrix.circuit }}/circuit.json || true
+          bun -e 'const p=JSON.parse(await Bun.file("ddr-benchmark-results/${{ matrix.circuit }}/progress.json").text()); console.log("PHASES", p.phases.map(x=>`${x.phase}:${x.status}:${((x.durationMs??0)/1000).toFixed(1)}s`).join(" "), "| ERR", JSON.stringify(p.errors??[]).slice(0,260))' || true
