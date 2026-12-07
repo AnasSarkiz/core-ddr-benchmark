@@ -1,0 +1,71 @@
+{
+  "missing_traces": [],
+  "disconnected_ports": [],
+  "trace_overlap": [],
+  "pad_trace": [],
+  "via_trace": [],
+  "via_pad": [],
+  "via_spacing": [],
+  "contiguous": [],
+  "via_in_pad": [],
+  "hole_trace": [],
+  "width": [],
+  "ddr_constraints": [],
+  "ddr_matching": [
+    {
+      "type": "ddr_matching_error",
+      "message": "U2 byte0: skew increased by 10.425261 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U2 byte1: skew increased by 4.482819 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U2 address/command: skew increased by 33.791343 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U3 byte0: skew increased by 10.572466 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U3 byte1: skew increased by 2.238502 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U3 address/command: skew increased by 33.318945 mm from the original routed board"
+    }
+  ],
+  "ddr_package_matching": [
+    {
+      "type": "ddr_package_matching_error",
+      "message": "U2 byte0 DQ/DM − mean DQS: reference window exceeded even with the source's via-depth uncertainty"
+    },
+    {
+      "type": "ddr_package_matching_error",
+      "message": "U2 byte1 DQ/DM − mean DQS: reference window exceeded even with the source's via-depth uncertainty"
+    },
+    {
+      "type": "ddr_package_matching_error",
+      "message": "U2 address/command − mean CK: reference window exceeded even with the source's via-depth uncertainty"
+    },
+    {
+      "type": "ddr_package_matching_error",
+      "message": "U3 byte0 DQ/DM − mean DQS: reference window exceeded even with the source's via-depth uncertainty"
+    },
+    {
+      "type": "ddr_package_matching_error",
+      "message": "U3 DQS0 mean DQS − mean CK: reference window exceeded even with the source's via-depth uncertainty"
+    },
+    {
+      "type": "ddr_package_matching_error",
+      "message": "U3 byte1 DQ/DM − mean DQS: reference window exceeded even with the source's via-depth uncertainty"
+    },
+    {
+      "type": "ddr_package_matching_error",
+      "message": "U3 address/command − mean CK: reference window exceeded even with the source's via-depth uncertainty"
+    }
+  ],
+  "ddr_delay_matching": []
+}
