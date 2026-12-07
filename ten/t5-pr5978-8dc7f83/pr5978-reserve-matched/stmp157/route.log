@@ -1,0 +1,2 @@
+$ bun scripts/benchmark-ddr/run.ts --circuit "stmp157" --timeout "300"
+stmp157: failed, 32/74 nets, 288.62s, kept routing
