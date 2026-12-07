@@ -1,0 +1,92 @@
+{
+  "renderCompleted": true,
+  "renderMs": 179214.52177599998,
+  "phases": [
+    {
+      "phase": "byte0",
+      "stage": 0,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 2191.670166,
+      "durationMs": 3122.100579,
+      "connections": 9,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "byte1",
+      "stage": 1,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 5393.14497,
+      "durationMs": 6233.431555,
+      "connections": 9,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "match_DDR_original_U9_address_command",
+      "stage": 2,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 11777.622078,
+      "durationMs": 162827.15128599998,
+      "connections": 25,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "remaining",
+      "stage": 3,
+      "solver": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+      "status": "failed",
+      "startedMs": 174747.09764599998,
+      "durationMs": 2443.2136840000167,
+      "connections": 10,
+      "cacheStatus": "disabled"
+    }
+  ],
+  "errors": [
+    "Static reachability precheck failed: 3 route(s) have no legal path under the current reservation and start-region rules source_net_52_mst1 (pcb_port_105->pcb_port_289), source_net_51_mst0 (pcb_port_255->pcb_port_389), source_net_50_mst0 (pcb_port_256->pcb_port_390) (capacity-autorouter@0.0.1165)",
+    "AutorouterError: Static reachability precheck failed: 3 route(s) have no legal path under the current reservation and start-region rules source_net_52_mst1 (pcb_port_105->pcb_port_289), source_net_51_mst0 (pcb_port_255->pcb_port_389), source_net_50_mst0 (pcb_port_256->pcb_port_390) (capacity-autorouter@0.0.1165)"
+  ],
+  "solverEvents": [
+    {
+      "type": "solver:started",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#476 />",
+      "elapsedMs": 1559.7083819999998
+    },
+    {
+      "type": "solver:ended",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#476 />",
+      "solved": true,
+      "failed": false,
+      "iterations": 25,
+      "error": null,
+      "elapsedMs": 1562.3078659999999
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#476 />",
+      "elapsedMs": 2195.912343
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#476 />",
+      "elapsedMs": 5415.1776199999995
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#476 />",
+      "elapsedMs": 11889.391525
+    },
+    {
+      "type": "solver:started",
+      "solverName": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+      "componentName": "<board#476 />",
+      "elapsedMs": 174835.26837399998
+    }
+  ]
+}
