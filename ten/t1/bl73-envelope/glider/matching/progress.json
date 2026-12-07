@@ -1,0 +1,76 @@
+{
+  "renderCompleted": true,
+  "renderMs": 247471.498782,
+  "phases": [
+    {
+      "phase": "byte0",
+      "stage": 0,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 1186.2341860000001,
+      "durationMs": 2042.3291559999998,
+      "connections": 11,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "byte1",
+      "stage": 1,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 3268.822318,
+      "durationMs": 4939.920701000001,
+      "connections": 11,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "match_DDR_original_U12_address_command",
+      "stage": 2,
+      "solver": "BusLanesPipelineSolver",
+      "status": "failed",
+      "startedMs": 8263.887524,
+      "durationMs": 238578.05621100002,
+      "connections": 22,
+      "cacheStatus": "disabled"
+    }
+  ],
+  "errors": [
+    "_BusLanesPipelineSolver ran out of iterations",
+    "Error: _BusLanesPipelineSolver ran out of iterations"
+  ],
+  "solverEvents": [
+    {
+      "type": "solver:started",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#426 />",
+      "elapsedMs": 836.72694
+    },
+    {
+      "type": "solver:ended",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#426 />",
+      "solved": true,
+      "failed": false,
+      "iterations": 25,
+      "error": null,
+      "elapsedMs": 838.052805
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#426 />",
+      "elapsedMs": 1188.7838310000002
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#426 />",
+      "elapsedMs": 3277.464355
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#426 />",
+      "elapsedMs": 8278.832713
+    }
+  ]
+}

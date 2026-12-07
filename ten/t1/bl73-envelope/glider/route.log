@@ -1,0 +1,2 @@
+$ bun scripts/benchmark-ddr/run.ts --circuit glider --timeout "300"
+glider: passed, 49/49 nets, 296.54s, kept routing
