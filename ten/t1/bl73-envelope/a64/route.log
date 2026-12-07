@@ -1,0 +1,2 @@
+$ bun scripts/benchmark-ddr/run.ts --circuit "a64" --timeout "300"
+a64: timeout, 32/77 nets, 300.04s, kept routing
