@@ -1,19 +1,142 @@
+diff --git a/tests/fixtures/native-ddr-matched-board.tsx b/tests/fixtures/native-ddr-matched-board.tsx
+new file mode 100644
+index 0000000..b882088
+--- /dev/null
++++ b/tests/fixtures/native-ddr-matched-board.tsx
+@@ -0,0 +1,114 @@
++import type { ReactElement } from "react"
++import { getDdrRoutingBuses } from "@tscircuit/core-ddr-benchmark/circuits/ddr-constraints"
++import { NativePart } from "@tscircuit/core-ddr-benchmark/circuits/native-part"
++import type { NativeDdrSource } from "tests/fixtures/native-ddr-routing-board"
++
++type DdrConstraintsSource = Parameters<typeof getDdrRoutingBuses>[0]
++
++/** The native board fields the DDR benchmark's length-matched attempt uses. */
++export type NativeDdrMatchedSource = Omit<NativeDdrSource, "traces"> &
++  Pick<DdrConstraintsSource, "id"> & {
++    traces: (NativeDdrSource["traces"][number] &
++      DdrConstraintsSource["traces"][number])[]
++  }
++
++/** A native DDR board routed as the DDR benchmark's length-matched attempt
++ * routes it, for a board whose byte groups route in separate phases: one
++ * bus-lanes phase per byte group in name order, then one per length-matched
++ * bus outside the bytes, then the remaining signals. A length-matched bus
++ * takes its nets into its phase. Native board-world points in mm, +X right,
++ * +Y up and +Z above. */
++export function NativeDdrMatchedBoard({
++  source,
++}: {
++  source: NativeDdrMatchedSource
++}): ReactElement {
++  const byteGroups = [...new Set(source.traces.map((trace) => trace.group))]
++    .filter((group) => group !== "remaining")
++    .sort()
++  const phasedBuses = getDdrRoutingBuses(source).map(({ group, ...bus }) => {
++    const isLengthConstrained =
++      bus.minLength !== undefined ||
++      bus.maxLength !== undefined ||
++      bus.maxLengthSkew !== undefined
++    const memberTraces = isLengthConstrained
++      ? source.traces.filter((trace) =>
++          trace.path.some((selector) => bus.connections.includes(selector)),
++        )
++      : []
++    const byteGroup = byteGroups.includes(group)
++      ? group
++      : memberTraces.find((trace) => byteGroups.includes(trace.group))?.group
++    return {
++      bus,
++      memberTraces,
++      phaseName: isLengthConstrained
++        ? (byteGroup ?? `match_${bus.name}`)
++        : group,
++    }
++  })
++  const phasedTraces = source.traces.map((trace) => ({
++    trace,
++    phaseName:
++      phasedBuses.findLast((phasedBus) =>
++        phasedBus.memberTraces.includes(trace),
++      )?.phaseName ?? trace.group,
++  }))
++  const phaseNames = [
++    ...new Set([
++      ...byteGroups,
++      ...phasedBuses
++        .map((phasedBus) => phasedBus.phaseName)
++        .filter((phaseName) => phaseName !== "remaining"),
++    ]),
++    "remaining",
++  ].filter((phaseName) =>
++    phasedTraces.some((phasedTrace) => phasedTrace.phaseName === phaseName),
++  )
++  return (
++    <board
++      title={source.title}
++      width={source.width}
++      height={source.height}
++      layers={source.layers}
++      schematicDisabled
++      routeRemaining={false}
++      isViaInPadAllowed={false}
++      minTraceWidth={Math.min(...source.rules.widths)}
++      minTraceToPadEdgeClearance={source.rules.appliedGlobalClearance}
++      minViaEdgeToPadEdgeClearance={source.rules.appliedGlobalClearance}
++      minViaPadDiameter={source.rules.viaPad}
++      minViaHoleDiameter={source.rules.viaDrill}
++    >
++      {source.parts.map((part) => (
++        <NativePart key={part.name} part={part} />
++      ))}
++      {phaseNames.map((phaseName, phaseIndex) => (
++        <autoroutingphase
++          key={phaseName}
++          name={phaseName}
++          phaseIndex={phaseIndex}
++          autorouter={phaseName === "remaining" ? "auto_local" : "bus_lanes"}
++          connections={phasedTraces
++            .filter((phasedTrace) => phasedTrace.phaseName === phaseName)
++            .flatMap((phasedTrace) => phasedTrace.trace.path)}
++        />
++      ))}
++      {phasedTraces.map(({ trace, phaseName }) => (
++        <net
++          name={trace.name}
++          connectsTo={trace.path}
++          nominalTraceWidth={trace.width}
++          routingPhaseIndex={phaseNames.indexOf(phaseName)}
++        />
++      ))}
++      {phasedBuses.map(({ bus, phaseName }) => (
++        <bus
++          {...bus}
++          routingPhaseIndex={phaseNames.indexOf(phaseName)}
++          pcbAllowedLayers={source.signalLayers}
++        />
++      ))}
++    </board>
++  )
++}
 diff --git a/tests/repros/repro-orangecrab-length-matched-control-bus.test.tsx b/tests/repros/repro-orangecrab-length-matched-control-bus.test.tsx
 new file mode 100644
-index 0000000..6ce208a
+index 0000000..254362e
 --- /dev/null
 +++ b/tests/repros/repro-orangecrab-length-matched-control-bus.test.tsx
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,87 @@
 +import { expect, test } from "bun:test"
 +import { readFileSync } from "node:fs"
 +import { gunzipSync } from "node:zlib"
-+import { NativeDdrBoard } from "@tscircuit/core-ddr-benchmark/circuits/native-ddr-board"
 +import type { SolverStartedEvent } from "lib/events"
 +import type { BusLanesAutorouter } from "lib/utils/autorouting/BusLanesAutorouter"
 +import { getTestFixture } from "tests/fixtures/get-test-fixture"
++import {
++  NativeDdrMatchedBoard,
++  type NativeDdrMatchedSource,
++} from "tests/fixtures/native-ddr-matched-board"
 +
-+test("OrangeCrab's length-matched data bytes are routed without keeping escape sites for the control bus", async () => {
-+  const source: Parameters<typeof NativeDdrBoard>[0]["source"] = JSON.parse(
++test("OrangeCrab's length-matched data byte routers are not told to keep escape sites for the control bus", async () => {
++  const source: NativeDdrMatchedSource = JSON.parse(
 +    gunzipSync(
 +      readFileSync(
 +        new URL(
@@ -25,19 +148,18 @@ index 0000000..6ce208a
 +  )
 +  const { circuit } = getTestFixture()
 +  const busLanesStarts: SolverStartedEvent[] = []
-+  // With both data bytes tuned, the control bus has no route: three of its
-+  // balls have no escape via site left. Its router then searches for more
-+  // than four minutes without routing it, so the test stops when it starts.
-+  const stopAtControlBus =
-+    "Stopped deliberately when the OrangeCrab control bus router starts"
++  // Byte 1's router does not return. Once byte 1 is routed it plans the
++  // control bus on the board the two tuned bytes leave, where three control
++  // balls have no escape via site. That search was stopped after five
++  // minutes, so the test stops when byte 1's router starts.
++  const stopAtByte1 =
++    "Stopped deliberately when the OrangeCrab byte 1 router starts"
 +  circuit.on("solver:started", (event) => {
 +    if (event.solverName !== "BusLanesPipelineSolver") return
 +    busLanesStarts.push(structuredClone(event))
-+    if (busLanesStarts.length === 3) throw new Error(stopAtControlBus)
++    if (busLanesStarts.length === 2) throw new Error(stopAtByte1)
 +  })
-+  // The board as the DDR benchmark routes its length-matched attempt: the two
-+  // data bytes, then the control bus, then the remaining signals.
-+  circuit.add(<NativeDdrBoard source={source} matchLengths />)
++  circuit.add(<NativeDdrMatchedBoard source={source} />)
 +  await circuit.renderUntilSettled()
 +
 +  const busLanesRouterArgs = busLanesStarts.map(
@@ -46,27 +168,39 @@ index 0000000..6ce208a
 +        typeof BusLanesAutorouter
 +      >,
 +  )
++  // Both data bytes are length-matched buses with the control bus still to
++  // route, and neither router is asked to keep escape sites for it.
 +  expect(
-+    busLanesRouterArgs.map(
-+      ([phaseSimpleRouteJson]) => phaseSimpleRouteJson.connections.length,
-+    ),
-+  ).toEqual([11, 11, 25])
-+  // Every bus of this board has a largest skew between its members, and no
-+  // router is asked to keep escape sites for the pads later phases connect.
-+  expect(
-+    busLanesRouterArgs.map(([phaseSimpleRouteJson]) =>
-+      phaseSimpleRouteJson.buses?.map((bus) => bus.maxLengthSkew !== undefined),
-+    ),
-+  ).toEqual([[true], [true], [true]])
-+  for (const [, routerOptions] of busLanesRouterArgs)
-+    expect(Object.keys(routerOptions ?? {})).not.toContain("reserveEscapeSites")
-+
-+  // Only the two data bytes are routed: 22 of the board's 50 DDR nets.
++    busLanesRouterArgs.map(([phaseSimpleRouteJson, routerOptions]) => ({
++      connections: phaseSimpleRouteJson.connections.length,
++      maxLengthSkews: phaseSimpleRouteJson.buses?.map(
++        (bus) => bus.maxLengthSkew,
++      ),
++      laterConnections: routerOptions?.laterRoutingRequests?.map(
++        (laterRoutingRequest) => laterRoutingRequest.connections.length,
++      ),
++      routerOptionNames: Object.keys(routerOptions ?? {}),
++    })),
++  ).toEqual([
++    {
++      connections: 11,
++      maxLengthSkews: [1],
++      laterConnections: [11, 25, 3],
++      routerOptionNames: ["laterRoutingRequests", "plannedRoute"],
++    },
++    {
++      connections: 11,
++      maxLengthSkews: [1],
++      laterConnections: [25, 3],
++      routerOptionNames: ["laterRoutingRequests", "plannedRoute"],
++    },
++  ])
++  // Byte 0 is the only routed phase: 11 of the 50 DDR nets.
 +  expect(circuit.db.source_net.list()).toHaveLength(50)
-+  expect(circuit.db.pcb_trace.list()).toHaveLength(22)
++  expect(circuit.db.pcb_trace.list()).toHaveLength(11)
 +  expect(
 +    circuit.db.pcb_autorouting_error.list().map((error) => error.message),
-+  ).toEqual([stopAtControlBus])
++  ).toEqual([stopAtByte1])
 +  await expect(circuit).toMatchPcbSnapshot(import.meta.path, {
 +    backgroundColor: "white",
 +    width: 1400,
@@ -76,4 +210,4 @@ index 0000000..6ce208a
 +    showPcbGroups: false,
 +    showDebugObjects: false,
 +  })
-+}, 120_000)
++}, 60_000)
