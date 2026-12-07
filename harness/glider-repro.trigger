@@ -1,3 +1,3 @@
-core_ref=8dc7f83dcec7f0e1cefd60bbf7a2f5aa820114af
-circuit=imx6
-run_label=imx6-pr5978-8dc7f83
+core_ref=90602266c2e86bd626319ad6cc0646a0615fef74
+circuit=h3
+run_label=h3-core-9060226
