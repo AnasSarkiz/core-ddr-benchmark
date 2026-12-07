@@ -1,0 +1,4 @@
+autoroutingphase: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+Async effect error in PcbTraceRender "autorouting":
+Error: Generated native surface approaches could not satisfy full-path geometry and matching
+    at tick (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/BusLanesAutorouter.ts:75:24)
