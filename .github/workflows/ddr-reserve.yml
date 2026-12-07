@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         circuit: [h3, a64, stmp157, a13, orangecrab, h616, glider, imx6, icepi, butterstick]
-        variant: [main, main73, main73r, fix73, fix73r]
+        variant: [main, fix]
     steps:
       - name: Variant
         id: v
