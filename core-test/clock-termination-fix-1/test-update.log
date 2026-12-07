@@ -1,0 +1,20 @@
+bun test v1.4.2 (744846f84)
+
+::group::tests/repros/repro-orangecrab-ddr-clock-trunks.test.tsx:
+Updating snapshot at /home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/repros/__snapshots__/repro-orangecrab-ddr-clock-trunks-pcb.snap.svg
+(pass) routes the real OrangeCrab clock trunks while keeping termination taps on their nets [1806.42ms]
+
+::endgroup::
+
+::group::tests/repros/repro-orangecrab-ddr-clock-termination.test.tsx:
+Updating snapshot at /home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/repros/__snapshots__/repro-orangecrab-ddr-clock-termination-pcb.snap.svg
+(pass) routes the real OrangeCrab clock trunks and termination branches [3163.85ms]
+
+::endgroup::
+
+ 2 pass
+ 0 fail
+ 60 expect() calls
+Ran 2 tests across 2 files. [6.20s]
+test exit 0
+seconds 6
