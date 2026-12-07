@@ -1,0 +1,1228 @@
+{
+  "schemaVersion": 1,
+  "coreCommit": "90602266c2e86bd626319ad6cc0646a0615fef74",
+  "benchmarkRevision": "sha256:9c64c1b015a971af9f7e58a864a41106e91d8dafbf6a5a352bdd6305450d9cc6",
+  "assessmentRevision": "sha256:9c64c1b015a971af9f7e58a864a41106e91d8dafbf6a5a352bdd6305450d9cc6",
+  "fixtureHashes": {
+    "icepi": "b57d74e13dce25c63176a709ec9943be3d6c56188e65f6f05acec0622b54072d"
+  },
+  "bunVersion": "1.4.3",
+  "platform": "linux x64",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "dependencies": {
+    "@tscircuit/bus-lanes-solver": "0.0.70",
+    "@tscircuit/capacity-autorouter": "0.0.1165",
+    "@tscircuit/fanout-solver": "0.0.104",
+    "@tscircuit/checks": "0.0.285",
+    "@tscircuit/props": "0.0.747",
+    "circuit-json": "0.0.562"
+  },
+  "timeoutSeconds": 300,
+  "geometryOnly": false,
+  "cases": [
+    {
+      "circuit": "icepi",
+      "title": "iCE/Pi CM0 SBC",
+      "wallMs": 300035.470129,
+      "peakRssMb": 1794.734375,
+      "progress": {
+        "renderCompleted": true,
+        "renderMs": 66835.078874,
+        "phases": [
+          {
+            "phase": "byte0",
+            "stage": 0,
+            "solver": "BusLanesPipelineSolver",
+            "status": "completed",
+            "startedMs": 1691.3695,
+            "durationMs": 167.87763099999984,
+            "connections": 8,
+            "cacheStatus": "disabled"
+          },
+          {
+            "phase": "byte1",
+            "stage": 1,
+            "solver": "BusLanesPipelineSolver",
+            "status": "completed",
+            "startedMs": 1903.815576,
+            "durationMs": 139.8872819999999,
+            "connections": 8,
+            "cacheStatus": "disabled"
+          },
+          {
+            "phase": "remaining",
+            "stage": 2,
+            "solver": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+            "status": "completed",
+            "startedMs": 2084.032937,
+            "durationMs": 64366.724457000004,
+            "connections": 34,
+            "cacheStatus": "disabled"
+          }
+        ],
+        "errors": [],
+        "solverEvents": [
+          {
+            "type": "solver:started",
+            "solverName": "LayoutPipelineSolver",
+            "componentName": "<board#505 />",
+            "elapsedMs": 1279.228373
+          },
+          {
+            "type": "solver:ended",
+            "solverName": "LayoutPipelineSolver",
+            "componentName": "<board#505 />",
+            "solved": true,
+            "failed": false,
+            "iterations": 25,
+            "error": null,
+            "elapsedMs": 1281.1142109999998
+          },
+          {
+            "type": "solver:started",
+            "solverName": "BusLanesPipelineSolver",
+            "componentName": "<board#505 />",
+            "elapsedMs": 1694.3175339999998
+          },
+          {
+            "type": "solver:started",
+            "solverName": "BusLanesPipelineSolver",
+            "componentName": "<board#505 />",
+            "elapsedMs": 1906.8347589999998
+          },
+          {
+            "type": "solver:started",
+            "solverName": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+            "componentName": "<board#505 />",
+            "elapsedMs": 2092.7420270000002
+          }
+        ]
+      },
+      "assessment": {
+        "requestedNets": 50,
+        "connectedNets": 50,
+        "unconnectedNets": [],
+        "pcbTraces": 52,
+        "vias": 111,
+        "wireLengthMm": 840.117776570205,
+        "findings": {
+          "missing_traces": 0,
+          "disconnected_ports": 0,
+          "trace_overlap": 0,
+          "pad_trace": 0,
+          "via_trace": 0,
+          "via_pad": 0,
+          "via_spacing": 0,
+          "contiguous": 0,
+          "via_in_pad": 0,
+          "hole_trace": 0,
+          "width": 0,
+          "ddr_constraints": 9,
+          "ddr_matching": 5,
+          "ddr_package_matching": 0,
+          "ddr_delay_matching": 0
+        },
+        "geometryErrors": [],
+        "validationMs": 227.356047,
+        "ddrSkew": {
+          "U2 byte0": {
+            "lengthsMm": {
+              "/DDR3/DQ0": 10.32889393668847,
+              "/DDR3/DQ1": 13.781564209736057,
+              "/DDR3/DQ2": 10.487068827094054,
+              "/DDR3/DQ3": 14.850803025278568,
+              "/DDR3/DQ4": 10.43658946290547,
+              "/DDR3/DQ5": 14.594305909533002,
+              "/DDR3/DQ6": 8.655218613007,
+              "/DDR3/DQ7": 14.876429575724757,
+              "/DDR3/DQM0": 15.156501265924447,
+              "/DDR3/DQS0+": 9.513906385772104,
+              "/DDR3/DQS0-": 12.147866273438263
+            },
+            "minLengthMm": 8.655218613007,
+            "maxLengthMm": 15.156501265924447,
+            "skewMm": 6.501282652917448,
+            "maxSkewMm": 2.54,
+            "limitBasis": "length_window",
+            "limitSeverity": "error",
+            "limitOrigin": "original_matching",
+            "referenceSkewMm": 0.3879170000000016,
+            "referenceDeltaMm": 6.113365652917446,
+            "matchingStatus": "regressed"
+          },
+          "U2 DQS0": {
+            "lengthsMm": {
+              "/DDR3/DQS0+": 9.513906385772104,
+              "/DDR3/DQS0-": 12.147866273438263
+            },
+            "minLengthMm": 9.513906385772104,
+            "maxLengthMm": 12.147866273438263,
+            "skewMm": 2.6339598876661583,
+            "maxSkewMm": 0.155432,
+            "limitBasis": "length_window",
+            "limitSeverity": "error",
+            "limitOrigin": "original_matching",
+            "referenceSkewMm": 0.018319999999999226,
+            "referenceDeltaMm": 2.615639887666159,
+            "matchingStatus": "regressed"
+          },
+          "U2 byte1": {
+            "lengthsMm": {
+              "/DDR3/DQ8": 13.333645737753162,
+              "/DDR3/DQ9": 9.446051224213821,
+              "/DDR3/DQ10": 14.402884553295655,
+              "/DDR3/DQ11": 10.724187442651887,
+              "/DDR3/DQ12": 14.176353964893245,
+              "/DDR3/DQ13": 8.708183258569772,
+              "/DDR3/DQ14": 15.055577769878205,
+              "/DDR3/DQ15": 10.501152088214694,
+              "/DDR3/DQM1": 12.043102703828929,
+              "/DDR3/DQS1+": 17.507221460297828,
+              "/DDR3/DQS1-": 16.3729297615297
+            },
+            "minLengthMm": 8.708183258569772,
+            "maxLengthMm": 17.507221460297828,
+            "skewMm": 8.799038201728056,
+            "maxSkewMm": 2.54,
+            "limitBasis": "length_window",
+            "limitSeverity": "error",
+            "limitOrigin": "original_matching",
+            "referenceSkewMm": 3.5838719999999995,
+            "referenceDeltaMm": 5.2151662017280564,
+            "matchingStatus": "regressed"
+          },
+          "U2 DQS1": {
+            "lengthsMm": {
+              "/DDR3/DQS1+": 17.507221460297828,
+              "/DDR3/DQS1-": 16.3729297615297
+            },
+            "minLengthMm": 16.3729297615297,
+            "maxLengthMm": 17.507221460297828,
+            "skewMm": 1.134291698768127,
+            "maxSkewMm": 0.20000000000000284,
+            "limitBasis": "length_window",
+            "limitSeverity": "error",
+            "referenceSkewMm": 0.009012999999999494,
+            "referenceDeltaMm": 1.1252786987681276,
+            "matchingStatus": "regressed"
+          },
+          "U2 clock": {
+            "lengthsMm": {
+              "/DDR3/CLK+": 14.109553447318744,
+              "/DDR3/CLK-": 14.11165651586879
+            },
+            "minLengthMm": 14.109553447318744,
+            "maxLengthMm": 14.11165651586879,
+            "skewMm": 0.002103068550045606,
+            "maxSkewMm": 0.1,
+            "limitBasis": "explicit",
+            "limitSeverity": "error",
+            "limitOrigin": "reference",
+            "referenceSkewMm": 0.010809000000001845,
+            "referenceDeltaMm": -0.008705931449956239,
+            "matchingStatus": "preserved"
+          },
+          "U2 address/command": {
+            "lengthsMm": {
+              "/DDR3/A0": 16.67977232860832,
+              "/DDR3/A1": 15.810125675043949,
+              "/DDR3/A10": 35.36623168682847,
+              "/DDR3/A11": 35.95762804927847,
+              "/DDR3/A12": 17.648506619919512,
+              "/DDR3/A13": 21.659630414443054,
+              "/DDR3/A14": 34.01947088590483,
+              "/DDR3/A15": 31.62541775267903,
+              "/DDR3/A2": 12.760048782737341,
+              "/DDR3/A3": 10.751102053853732,
+              "/DDR3/A4": 19.556222979693143,
+              "/DDR3/A5": 15.144197640567466,
+              "/DDR3/A6": 16.12365745138063,
+              "/DDR3/A7": 20.606990651463004,
+              "/DDR3/A8": 21.679946922364618,
+              "/DDR3/A9": 12.904514592208335,
+              "/DDR3/BA0": 24.106876302372655,
+              "/DDR3/BA1": 21.870420830835172,
+              "/DDR3/BA2": 15.281425357966931,
+              "/DDR3/CKE": 17.801523221083897,
+              "/DDR3/ODT": 16.262150454295742,
+              "/DDR3/~{CAS}": 14.285347704821048,
+              "/DDR3/~{CS}": 13.53990655530462,
+              "/DDR3/~{RAS}": 23.437058757592784,
+              "/DDR3/~{WE}": 21.825504877688253
+            },
+            "minLengthMm": 10.751102053853732,
+            "maxLengthMm": 35.95762804927847,
+            "skewMm": 25.206525995424737,
+            "maxSkewMm": 30.48,
+            "limitBasis": "length_window",
+            "limitSeverity": "error",
+            "limitOrigin": "reference",
+            "referenceSkewMm": 6.890301000000001,
+            "referenceDeltaMm": 18.316224995424736,
+            "matchingStatus": "regressed"
+          }
+        },
+        "ddrConstraints": [
+          {
+            "name": "/DDR3/CLK- pair",
+            "nets": [
+              "/DDR3/CLK+",
+              "/DDR3/CLK-"
+            ],
+            "sourcePath": "hardware/cm0.kicad_pcb",
+            "severity": "error",
+            "maxLengthSkew": 0.1,
+            "lengthsMm": {
+              "/DDR3/CLK+": 14.109553447318744,
+              "/DDR3/CLK-": 14.11165651586879
+            },
+            "actualMinMm": 14.109553447318744,
+            "actualMaxMm": 14.11165651586879,
+            "actualSkewMm": 0.002103068550045606,
+            "marginMm": 0.0978969314499544,
+            "routerSkippedNets": [
+              "/DDR3/CLK+",
+              "/DDR3/CLK-"
+            ],
+            "status": "met"
+          },
+          {
+            "name": "Saved length target 2",
+            "nets": [
+              "/DDR3/A0",
+              "/DDR3/A1",
+              "/DDR3/A10",
+              "/DDR3/A11",
+              "/DDR3/A12",
+              "/DDR3/A13",
+              "/DDR3/A14",
+              "/DDR3/A15",
+              "/DDR3/A2",
+              "/DDR3/A3",
+              "/DDR3/A4",
+              "/DDR3/A5",
+              "/DDR3/A6",
+              "/DDR3/A7",
+              "/DDR3/A8",
+              "/DDR3/A9",
+              "/DDR3/BA0",
+              "/DDR3/BA1",
+              "/DDR3/BA2",
+              "/DDR3/CLK+",
+              "/DDR3/CLK-",
+              "/DDR3/ODT",
+              "/DDR3/~{CS}",
+              "/DDR3/~{RAS}",
+              "/DDR3/~{RESET}"
+            ],
+            "sourcePath": "hardware/cm0.kicad_pcb",
+            "severity": "error",
+            "minLength": 26.9,
+            "maxLength": 27.1,
+            "lengthsMm": {
+              "/DDR3/A0": 16.67977232860832,
+              "/DDR3/A1": 15.810125675043949,
+              "/DDR3/A10": 35.36623168682847,
+              "/DDR3/A11": 35.95762804927847,
+              "/DDR3/A12": 17.648506619919512,
+              "/DDR3/A13": 21.659630414443054,
+              "/DDR3/A14": 34.01947088590483,
+              "/DDR3/A15": 31.62541775267903,
+              "/DDR3/A2": 12.760048782737341,
+              "/DDR3/A3": 10.751102053853732,
+              "/DDR3/A4": 19.556222979693143,
+              "/DDR3/A5": 15.144197640567466,
+              "/DDR3/A6": 16.12365745138063,
+              "/DDR3/A7": 20.606990651463004,
+              "/DDR3/A8": 21.679946922364618,
+              "/DDR3/A9": 12.904514592208335,
+              "/DDR3/BA0": 24.106876302372655,
+              "/DDR3/BA1": 21.870420830835172,
+              "/DDR3/BA2": 15.281425357966931,
+              "/DDR3/CLK+": 14.109553447318744,
+              "/DDR3/CLK-": 14.11165651586879,
+              "/DDR3/ODT": 16.262150454295742,
+              "/DDR3/~{CS}": 13.53990655530462,
+              "/DDR3/~{RAS}": 23.437058757592784,
+              "/DDR3/~{RESET}": 14.449023106985226
+            },
+            "actualMinMm": 10.751102053853732,
+            "actualMaxMm": 35.95762804927847,
+            "actualSkewMm": 25.206525995424737,
+            "marginMm": -16.148897946146267,
+            "routerSkippedNets": [
+              "/DDR3/CLK+",
+              "/DDR3/CLK-"
+            ],
+            "status": "exceeded"
+          },
+          {
+            "name": "Saved length target 3",
+            "nets": [
+              "/DDR3/DQ0",
+              "/DDR3/DQ1",
+              "/DDR3/DQ11",
+              "/DDR3/DQ12",
+              "/DDR3/DQ13",
+              "/DDR3/DQ14",
+              "/DDR3/DQ15",
+              "/DDR3/DQ2",
+              "/DDR3/DQ4",
+              "/DDR3/DQ6",
+              "/DDR3/DQ9",
+              "/DDR3/DQM0",
+              "/DDR3/DQM1",
+              "/DDR3/DQS0+",
+              "/DDR3/DQS0-",
+              "/DDR3/DQS1+",
+              "/DDR3/DQS1-"
+            ],
+            "sourcePath": "hardware/cm0.kicad_pcb",
+            "severity": "error",
+            "minLength": 20.4,
+            "maxLength": 20.6,
+            "lengthsMm": {
+              "/DDR3/DQ0": 10.32889393668847,
+              "/DDR3/DQ1": 13.781564209736057,
+              "/DDR3/DQ11": 10.724187442651887,
+              "/DDR3/DQ12": 14.176353964893245,
+              "/DDR3/DQ13": 8.708183258569772,
+              "/DDR3/DQ14": 15.055577769878205,
+              "/DDR3/DQ15": 10.501152088214694,
+              "/DDR3/DQ2": 10.487068827094054,
+              "/DDR3/DQ4": 10.43658946290547,
+              "/DDR3/DQ6": 8.655218613007,
+              "/DDR3/DQ9": 9.446051224213821,
+              "/DDR3/DQM0": 15.156501265924447,
+              "/DDR3/DQM1": 12.043102703828929,
+              "/DDR3/DQS0+": 9.513906385772104,
+              "/DDR3/DQS0-": 12.147866273438263,
+              "/DDR3/DQS1+": 17.507221460297828,
+              "/DDR3/DQS1-": 16.3729297615297
+            },
+            "actualMinMm": 8.655218613007,
+            "actualMaxMm": 17.507221460297828,
+            "actualSkewMm": 8.852002847290828,
+            "marginMm": -11.744781386993,
+            "routerSkippedNets": [],
+            "status": "exceeded"
+          },
+          {
+            "name": "U2 byte0 DQ to DQS (Allwinner)",
+            "memoryRef": "U2",
+            "nets": [
+              "/DDR3/DQ0",
+              "/DDR3/DQ1",
+              "/DDR3/DQ2",
+              "/DDR3/DQ3",
+              "/DDR3/DQ4",
+              "/DDR3/DQ5",
+              "/DDR3/DQ6",
+              "/DDR3/DQ7",
+              "/DDR3/DQS0+",
+              "/DDR3/DQS0-"
+            ],
+            "sourcePath": "H3_REF_DDR3_16X2_V1_0 Layout Note page 2 section 5",
+            "sourceUrl": "https://files.catbox.moe/xzy0h1.pdf#page=2",
+            "sourceSha256": "4fcf5c17d72cf39ed0a46362f1a5ab66b5d7ea4369c25acda480baad970ac50a",
+            "severity": "error",
+            "maxLengthSkew": 1.27,
+            "skewReference": "references",
+            "referenceNets": [
+              "/DDR3/DQS0+",
+              "/DDR3/DQS0-"
+            ],
+            "assessmentOnly": true,
+            "lengthsMm": {
+              "/DDR3/DQ0": 10.32889393668847,
+              "/DDR3/DQ1": 13.781564209736057,
+              "/DDR3/DQ2": 10.487068827094054,
+              "/DDR3/DQ3": 14.850803025278568,
+              "/DDR3/DQ4": 10.43658946290547,
+              "/DDR3/DQ5": 14.594305909533002,
+              "/DDR3/DQ6": 8.655218613007,
+              "/DDR3/DQ7": 14.876429575724757,
+              "/DDR3/DQS0+": 9.513906385772104,
+              "/DDR3/DQS0-": 12.147866273438263
+            },
+            "actualMinMm": 8.655218613007,
+            "actualMaxMm": 14.876429575724757,
+            "actualSkewMm": 5.362523189952652,
+            "marginMm": -4.092523189952653,
+            "routerSkippedNets": [],
+            "status": "exceeded"
+          },
+          {
+            "name": "U2 DQS0 pair (Allwinner)",
+            "memoryRef": "U2",
+            "nets": [
+              "/DDR3/DQS0+",
+              "/DDR3/DQS0-"
+            ],
+            "sourcePath": "H3_REF_DDR3_16X2_V1_0 Layout Note page 2 section 5",
+            "sourceUrl": "https://files.catbox.moe/xzy0h1.pdf#page=2",
+            "sourceSha256": "4fcf5c17d72cf39ed0a46362f1a5ab66b5d7ea4369c25acda480baad970ac50a",
+            "severity": "error",
+            "maxLengthSkew": 0.254,
+            "lengthsMm": {
+              "/DDR3/DQS0+": 9.513906385772104,
+              "/DDR3/DQS0-": 12.147866273438263
+            },
+            "actualMinMm": 9.513906385772104,
+            "actualMaxMm": 12.147866273438263,
+            "actualSkewMm": 2.6339598876661583,
+            "marginMm": -2.3799598876661583,
+            "routerSkippedNets": [],
+            "status": "exceeded"
+          },
+          {
+            "name": "U2 byte1 DQ to DQS (Allwinner)",
+            "memoryRef": "U2",
+            "nets": [
+              "/DDR3/DQ8",
+              "/DDR3/DQ9",
+              "/DDR3/DQ10",
+              "/DDR3/DQ11",
+              "/DDR3/DQ12",
+              "/DDR3/DQ13",
+              "/DDR3/DQ14",
+              "/DDR3/DQ15",
+              "/DDR3/DQS1+",
+              "/DDR3/DQS1-"
+            ],
+            "sourcePath": "H3_REF_DDR3_16X2_V1_0 Layout Note page 2 section 5",
+            "sourceUrl": "https://files.catbox.moe/xzy0h1.pdf#page=2",
+            "sourceSha256": "4fcf5c17d72cf39ed0a46362f1a5ab66b5d7ea4369c25acda480baad970ac50a",
+            "severity": "error",
+            "maxLengthSkew": 1.27,
+            "skewReference": "references",
+            "referenceNets": [
+              "/DDR3/DQS1+",
+              "/DDR3/DQS1-"
+            ],
+            "assessmentOnly": true,
+            "lengthsMm": {
+              "/DDR3/DQ8": 13.333645737753162,
+              "/DDR3/DQ9": 9.446051224213821,
+              "/DDR3/DQ10": 14.402884553295655,
+              "/DDR3/DQ11": 10.724187442651887,
+              "/DDR3/DQ12": 14.176353964893245,
+              "/DDR3/DQ13": 8.708183258569772,
+              "/DDR3/DQ14": 15.055577769878205,
+              "/DDR3/DQ15": 10.501152088214694,
+              "/DDR3/DQS1+": 17.507221460297828,
+              "/DDR3/DQS1-": 16.3729297615297
+            },
+            "actualMinMm": 8.708183258569772,
+            "actualMaxMm": 17.507221460297828,
+            "actualSkewMm": 8.799038201728056,
+            "marginMm": -7.529038201728056,
+            "routerSkippedNets": [],
+            "status": "exceeded"
+          },
+          {
+            "name": "U2 DQS1 pair (Allwinner)",
+            "memoryRef": "U2",
+            "nets": [
+              "/DDR3/DQS1+",
+              "/DDR3/DQS1-"
+            ],
+            "sourcePath": "H3_REF_DDR3_16X2_V1_0 Layout Note page 2 section 5",
+            "sourceUrl": "https://files.catbox.moe/xzy0h1.pdf#page=2",
+            "sourceSha256": "4fcf5c17d72cf39ed0a46362f1a5ab66b5d7ea4369c25acda480baad970ac50a",
+            "severity": "error",
+            "maxLengthSkew": 0.254,
+            "lengthsMm": {
+              "/DDR3/DQS1+": 17.507221460297828,
+              "/DDR3/DQS1-": 16.3729297615297
+            },
+            "actualMinMm": 16.3729297615297,
+            "actualMaxMm": 17.507221460297828,
+            "actualSkewMm": 1.134291698768127,
+            "marginMm": -0.8802916987681271,
+            "routerSkippedNets": [],
+            "status": "exceeded"
+          },
+          {
+            "name": "U2 clock pair (Allwinner)",
+            "memoryRef": "U2",
+            "nets": [
+              "/DDR3/CLK+",
+              "/DDR3/CLK-"
+            ],
+            "sourcePath": "H3_REF_DDR3_16X2_V1_0 Layout Note page 2 section 5",
+            "sourceUrl": "https://files.catbox.moe/xzy0h1.pdf#page=2",
+            "sourceSha256": "4fcf5c17d72cf39ed0a46362f1a5ab66b5d7ea4369c25acda480baad970ac50a",
+            "severity": "error",
+            "maxLengthSkew": 0.254,
+            "lengthsMm": {
+              "/DDR3/CLK+": 14.109553447318744,
+              "/DDR3/CLK-": 14.11165651586879
+            },
+            "actualMinMm": 14.109553447318744,
+            "actualMaxMm": 14.11165651586879,
+            "actualSkewMm": 0.002103068550045606,
+            "marginMm": 0.2518969314499544,
+            "routerSkippedNets": [
+              "/DDR3/CLK+",
+              "/DDR3/CLK-"
+            ],
+            "status": "met"
+          },
+          {
+            "name": "U2 DQS to CK (Allwinner)",
+            "memoryRef": "U2",
+            "nets": [
+              "/DDR3/DQS0+",
+              "/DDR3/DQS0-",
+              "/DDR3/DQS1+",
+              "/DDR3/DQS1-",
+              "/DDR3/CLK+",
+              "/DDR3/CLK-"
+            ],
+            "sourcePath": "H3_REF_DDR3_16X2_V1_0 Layout Note page 2 section 5",
+            "sourceUrl": "https://files.catbox.moe/xzy0h1.pdf#page=2",
+            "sourceSha256": "4fcf5c17d72cf39ed0a46362f1a5ab66b5d7ea4369c25acda480baad970ac50a",
+            "severity": "error",
+            "maxLengthSkew": 20.32,
+            "skewReference": "references",
+            "referenceNets": [
+              "/DDR3/CLK+",
+              "/DDR3/CLK-"
+            ],
+            "assessmentOnly": true,
+            "lengthsMm": {
+              "/DDR3/DQS0+": 9.513906385772104,
+              "/DDR3/DQS0-": 12.147866273438263,
+              "/DDR3/DQS1+": 17.507221460297828,
+              "/DDR3/DQS1-": 16.3729297615297,
+              "/DDR3/CLK+": 14.109553447318744,
+              "/DDR3/CLK-": 14.11165651586879
+            },
+            "actualMinMm": 9.513906385772104,
+            "actualMaxMm": 17.507221460297828,
+            "actualSkewMm": 4.597750130096685,
+            "marginMm": 15.722249869903315,
+            "routerSkippedNets": [
+              "/DDR3/CLK+",
+              "/DDR3/CLK-"
+            ],
+            "status": "met"
+          },
+          {
+            "name": "U2 address/command to CK (Allwinner)",
+            "memoryRef": "U2",
+            "nets": [
+              "/DDR3/A0",
+              "/DDR3/A1",
+              "/DDR3/A10",
+              "/DDR3/A11",
+              "/DDR3/A12",
+              "/DDR3/A13",
+              "/DDR3/A14",
+              "/DDR3/A15",
+              "/DDR3/A2",
+              "/DDR3/A3",
+              "/DDR3/A4",
+              "/DDR3/A5",
+              "/DDR3/A6",
+              "/DDR3/A7",
+              "/DDR3/A8",
+              "/DDR3/A9",
+              "/DDR3/BA0",
+              "/DDR3/BA1",
+              "/DDR3/BA2",
+              "/DDR3/CKE",
+              "/DDR3/ODT",
+              "/DDR3/~{CAS}",
+              "/DDR3/~{CS}",
+              "/DDR3/~{RAS}",
+              "/DDR3/~{WE}",
+              "/DDR3/CLK+",
+              "/DDR3/CLK-"
+            ],
+            "sourcePath": "H3_REF_DDR3_16X2_V1_0 Layout Note page 2 section 5",
+            "sourceUrl": "https://files.catbox.moe/xzy0h1.pdf#page=2",
+            "sourceSha256": "4fcf5c17d72cf39ed0a46362f1a5ab66b5d7ea4369c25acda480baad970ac50a",
+            "severity": "error",
+            "maxLengthSkew": 15.24,
+            "skewReference": "references",
+            "referenceNets": [
+              "/DDR3/CLK+",
+              "/DDR3/CLK-"
+            ],
+            "assessmentOnly": true,
+            "lengthsMm": {
+              "/DDR3/A0": 16.67977232860832,
+              "/DDR3/A1": 15.810125675043949,
+              "/DDR3/A10": 35.36623168682847,
+              "/DDR3/A11": 35.95762804927847,
+              "/DDR3/A12": 17.648506619919512,
+              "/DDR3/A13": 21.659630414443054,
+              "/DDR3/A14": 34.01947088590483,
+              "/DDR3/A15": 31.62541775267903,
+              "/DDR3/A2": 12.760048782737341,
+              "/DDR3/A3": 10.751102053853732,
+              "/DDR3/A4": 19.556222979693143,
+              "/DDR3/A5": 15.144197640567466,
+              "/DDR3/A6": 16.12365745138063,
+              "/DDR3/A7": 20.606990651463004,
+              "/DDR3/A8": 21.679946922364618,
+              "/DDR3/A9": 12.904514592208335,
+              "/DDR3/BA0": 24.106876302372655,
+              "/DDR3/BA1": 21.870420830835172,
+              "/DDR3/BA2": 15.281425357966931,
+              "/DDR3/CKE": 17.801523221083897,
+              "/DDR3/ODT": 16.262150454295742,
+              "/DDR3/~{CAS}": 14.285347704821048,
+              "/DDR3/~{CS}": 13.53990655530462,
+              "/DDR3/~{RAS}": 23.437058757592784,
+              "/DDR3/~{WE}": 21.825504877688253,
+              "/DDR3/CLK+": 14.109553447318744,
+              "/DDR3/CLK-": 14.11165651586879
+            },
+            "actualMinMm": 10.751102053853732,
+            "actualMaxMm": 35.95762804927847,
+            "actualSkewMm": 21.848074601959723,
+            "marginMm": -6.608074601959723,
+            "routerSkippedNets": [
+              "/DDR3/CLK+",
+              "/DDR3/CLK-"
+            ],
+            "status": "exceeded"
+          },
+          {
+            "name": "U2 byte0 DM to DQS (original matching)",
+            "nets": [
+              "/DDR3/DQM0",
+              "/DDR3/DQS0+",
+              "/DDR3/DQS0-"
+            ],
+            "memoryRef": "U2",
+            "basis": "original_matching",
+            "pathBasis": "full_signal",
+            "sourcePath": "hardware/cm0.kicad_pcb",
+            "sourceSha256": "430a3b232c9b6e8219fbd726fc47128079de88286b93ab543ed676d9634188c1",
+            "severity": "error",
+            "maxLengthSkew": 0.077716,
+            "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+            "skewReference": "references",
+            "referenceNets": [
+              "/DDR3/DQS0+",
+              "/DDR3/DQS0-"
+            ],
+            "assessmentOnly": true,
+            "lengthsMm": {
+              "/DDR3/DQM0": 15.156501265924447,
+              "/DDR3/DQS0+": 9.513906385772104,
+              "/DDR3/DQS0-": 12.147866273438263
+            },
+            "actualMinMm": 9.513906385772104,
+            "actualMaxMm": 15.156501265924447,
+            "actualSkewMm": 5.642594880152343,
+            "marginMm": -5.564878880152343,
+            "routerSkippedNets": [],
+            "status": "exceeded"
+          },
+          {
+            "name": "U2 byte1 DM to DQS (original matching)",
+            "nets": [
+              "/DDR3/DQM1",
+              "/DDR3/DQS1+",
+              "/DDR3/DQS1-"
+            ],
+            "memoryRef": "U2",
+            "basis": "original_matching",
+            "pathBasis": "full_signal",
+            "sourcePath": "hardware/cm0.kicad_pcb",
+            "sourceSha256": "430a3b232c9b6e8219fbd726fc47128079de88286b93ab543ed676d9634188c1",
+            "severity": "error",
+            "maxLengthSkew": 0.218502,
+            "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+            "skewReference": "references",
+            "referenceNets": [
+              "/DDR3/DQS1+",
+              "/DDR3/DQS1-"
+            ],
+            "assessmentOnly": true,
+            "lengthsMm": {
+              "/DDR3/DQM1": 12.043102703828929,
+              "/DDR3/DQS1+": 17.507221460297828,
+              "/DDR3/DQS1-": 16.3729297615297
+            },
+            "actualMinMm": 12.043102703828929,
+            "actualMaxMm": 17.507221460297828,
+            "actualSkewMm": 5.464118756468899,
+            "marginMm": -5.245616756468899,
+            "routerSkippedNets": [],
+            "status": "exceeded"
+          }
+        ],
+        "ddrConstraintNotes": [
+          "Unbounded/saturated saved tuner length targets are not routing limits.",
+          "Allwinner H3 DDR3 layout note p2 supplies 50 mil DQ-to-DQS, 800 mil DQS-to-CK, 600 mil address/control-to-CK, and 10 mil differential-pair limits. Its DQ table does not name DQM; a separate engineering requirement covers mask matching. These planar projections do not certify the guide's equal-via-count/vertical-length requirements.",
+          "Necessary DQ/DM-to-DQS, P/N and address/control-to-CK relationships without published numeric budgets use this board's original measured mismatch as benchmark preservation targets. No half-H3 budgets, cross-byte equalization or unverified DQS-to-CK rule is added. All original vendor/project requirements remain separate. Full paths sum both sides of series resistors."
+        ],
+        "ddrRoutingTargets": [
+          {
+            "name": "DDR_original_U2_address_command",
+            "group": "remaining",
+            "connections": [
+              ".U1 > .pin285",
+              ".U1 > .pin296",
+              ".U1 > .pin250",
+              ".U1 > .pin234",
+              ".U1 > .pin266",
+              ".U1 > .pin308",
+              ".U1 > .pin233",
+              ".U1 > .pin265",
+              ".U1 > .pin312",
+              ".U1 > .pin313",
+              ".U1 > .pin314",
+              ".U1 > .pin345",
+              ".U1 > .pin346",
+              ".U1 > .pin310",
+              ".U1 > .pin326",
+              ".U1 > .pin344",
+              ".U1 > .pin325",
+              ".U1 > .pin286",
+              ".U1 > .pin311",
+              ".U1 > .pin321",
+              ".U1 > .pin327",
+              ".U1 > .pin309"
+            ],
+            "minLength": 26.9,
+            "maxLength": 27.1,
+            "maxLengthSkew": 6.890302000000001
+          },
+          {
+            "name": "DDR_original_U2_address_command_1",
+            "group": "remaining",
+            "connections": [
+              ".U1 > .pin32",
+              ".U1 > .pin294",
+              ".U1 > .pin323"
+            ],
+            "minLength": 30.077154,
+            "maxLengthSkew": 6.890302000000001
+          },
+          {
+            "name": "DDR_original_U2_byte0",
+            "group": "byte0",
+            "connections": [
+              ".U1 > .pin287",
+              ".U1 > .pin251",
+              ".U1 > .pin297",
+              ".U1 > .pin298",
+              ".U1 > .pin299"
+            ],
+            "minLength": 20.516204000000002,
+            "maxLength": 20.6,
+            "maxLengthSkew": 0.3879180000000016
+          },
+          {
+            "name": "DDR_original_U2_byte1",
+            "group": "byte1",
+            "connections": [
+              ".U1 > .pin149",
+              ".U1 > .pin166"
+            ],
+            "minLength": 20.500475,
+            "maxLength": 21.770475,
+            "maxLengthSkew": 3.5838729999999996
+          },
+          {
+            "name": "DDR_original_U2_byte1_4",
+            "group": "byte1",
+            "connections": [
+              ".U1 > .pin217",
+              ".U1 > .pin164",
+              ".U1 > .pin200",
+              ".U1 > .pin148",
+              ".U1 > .pin199",
+              ".U1 > .pin219",
+              ".U1 > .pin131"
+            ],
+            "minLength": 20.500475,
+            "maxLength": 20.6,
+            "maxLengthSkew": 3.5838729999999996
+          },
+          {
+            "name": "DDR_original_U2_byte0_5",
+            "group": "byte0",
+            "connections": [
+              ".U1 > .pin235",
+              ".U1 > .pin252",
+              ".U1 > .pin267"
+            ],
+            "minLength": 20.516204000000002,
+            "maxLength": 21.786204,
+            "maxLengthSkew": 0.3879180000000016
+          },
+          {
+            "name": "DDR_original_U2_byte0_6",
+            "group": "byte0",
+            "connections": [
+              ".U1 > .pin218"
+            ],
+            "minLength": 20.522284000000003,
+            "maxLength": 20.59392,
+            "maxLengthSkew": 0.3879180000000016
+          },
+          {
+            "name": "U2 DQS0 pair (Allwinner)",
+            "group": "byte0",
+            "connections": [
+              ".U1 > .pin268",
+              ".U1 > .pin269"
+            ],
+            "minLength": 20.516204000000002,
+            "maxLength": 20.6,
+            "maxLengthSkew": 0.018320999999999227
+          },
+          {
+            "name": "U2 DQS1 pair (Allwinner)",
+            "group": "byte1",
+            "connections": [
+              ".U1 > .pin184",
+              ".U1 > .pin165"
+            ],
+            "minLength": 20.500475,
+            "maxLength": 20.6,
+            "maxLengthSkew": 0.009013999999999493
+          },
+          {
+            "name": "DDR_BUS_remaining",
+            "group": "remaining",
+            "connections": [
+              ".U1 > .pin295"
+            ],
+            "minLength": 26.9,
+            "maxLength": 27.1
+          }
+        ],
+        "ddrLaneAudit": {
+          "lanes": [
+            {
+              "group": "U2 byte0",
+              "signals": [
+                "/DDR3/DQ0",
+                "/DDR3/DQ1",
+                "/DDR3/DQ2",
+                "/DDR3/DQ3",
+                "/DDR3/DQ4",
+                "/DDR3/DQ5",
+                "/DDR3/DQ6",
+                "/DDR3/DQ7",
+                "/DDR3/DQM0",
+                "/DDR3/DQS0+",
+                "/DDR3/DQS0-"
+              ],
+              "requirement": "DQ and DM to their own byte's DQS",
+              "decision": "matching_required",
+              "checks": [
+                {
+                  "name": "Saved length target 3",
+                  "basis": "reference",
+                  "severity": "error",
+                  "minLength": 20.4,
+                  "maxLength": 20.6,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 byte0 DQ to DQS (Allwinner)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 1.27,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 byte0 DM to DQS (original matching)",
+                  "basis": "original_matching",
+                  "severity": "error",
+                  "maxSkew": 0.077716,
+                  "unit": "mm"
+                }
+              ],
+              "uncoveredSignals": []
+            },
+            {
+              "group": "U2 DQS0",
+              "signals": [
+                "/DDR3/DQS0+",
+                "/DDR3/DQS0-"
+              ],
+              "requirement": "Differential P/N matching",
+              "decision": "matching_required",
+              "checks": [
+                {
+                  "name": "Saved length target 3",
+                  "basis": "reference",
+                  "severity": "error",
+                  "minLength": 20.4,
+                  "maxLength": 20.6,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 byte0 DQ to DQS (Allwinner)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 1.27,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 DQS0 pair (Allwinner)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 0.254,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 DQS to CK (Allwinner)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 20.32,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 byte0 DM to DQS (original matching)",
+                  "basis": "original_matching",
+                  "severity": "error",
+                  "maxSkew": 0.077716,
+                  "unit": "mm"
+                }
+              ],
+              "uncoveredSignals": []
+            },
+            {
+              "group": "U2 byte1",
+              "signals": [
+                "/DDR3/DQ8",
+                "/DDR3/DQ9",
+                "/DDR3/DQ10",
+                "/DDR3/DQ11",
+                "/DDR3/DQ12",
+                "/DDR3/DQ13",
+                "/DDR3/DQ14",
+                "/DDR3/DQ15",
+                "/DDR3/DQM1",
+                "/DDR3/DQS1+",
+                "/DDR3/DQS1-"
+              ],
+              "requirement": "DQ and DM to their own byte's DQS",
+              "decision": "matching_required",
+              "checks": [
+                {
+                  "name": "Saved length target 3",
+                  "basis": "reference",
+                  "severity": "error",
+                  "minLength": 20.4,
+                  "maxLength": 20.6,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 byte1 DQ to DQS (Allwinner)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 1.27,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 byte1 DM to DQS (original matching)",
+                  "basis": "original_matching",
+                  "severity": "error",
+                  "maxSkew": 0.218502,
+                  "unit": "mm"
+                }
+              ],
+              "uncoveredSignals": []
+            },
+            {
+              "group": "U2 DQS1",
+              "signals": [
+                "/DDR3/DQS1+",
+                "/DDR3/DQS1-"
+              ],
+              "requirement": "Differential P/N matching",
+              "decision": "matching_required",
+              "checks": [
+                {
+                  "name": "Saved length target 3",
+                  "basis": "reference",
+                  "severity": "error",
+                  "minLength": 20.4,
+                  "maxLength": 20.6,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 byte1 DQ to DQS (Allwinner)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 1.27,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 DQS1 pair (Allwinner)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 0.254,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 DQS to CK (Allwinner)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 20.32,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 byte1 DM to DQS (original matching)",
+                  "basis": "original_matching",
+                  "severity": "error",
+                  "maxSkew": 0.218502,
+                  "unit": "mm"
+                }
+              ],
+              "uncoveredSignals": []
+            },
+            {
+              "group": "U2 clock",
+              "signals": [
+                "/DDR3/CLK+",
+                "/DDR3/CLK-"
+              ],
+              "requirement": "Differential P/N matching",
+              "decision": "matching_required",
+              "checks": [
+                {
+                  "name": "/DDR3/CLK- pair",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 0.1,
+                  "unit": "mm"
+                },
+                {
+                  "name": "Saved length target 2",
+                  "basis": "reference",
+                  "severity": "error",
+                  "minLength": 26.9,
+                  "maxLength": 27.1,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 clock pair (Allwinner)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 0.254,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 DQS to CK (Allwinner)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 20.32,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 address/command to CK (Allwinner)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 15.24,
+                  "unit": "mm"
+                }
+              ],
+              "uncoveredSignals": []
+            },
+            {
+              "group": "U2 address/command",
+              "signals": [
+                "/DDR3/A0",
+                "/DDR3/A1",
+                "/DDR3/A10",
+                "/DDR3/A11",
+                "/DDR3/A12",
+                "/DDR3/A13",
+                "/DDR3/A14",
+                "/DDR3/A15",
+                "/DDR3/A2",
+                "/DDR3/A3",
+                "/DDR3/A4",
+                "/DDR3/A5",
+                "/DDR3/A6",
+                "/DDR3/A7",
+                "/DDR3/A8",
+                "/DDR3/A9",
+                "/DDR3/BA0",
+                "/DDR3/BA1",
+                "/DDR3/BA2",
+                "/DDR3/CKE",
+                "/DDR3/ODT",
+                "/DDR3/~{CAS}",
+                "/DDR3/~{CS}",
+                "/DDR3/~{RAS}",
+                "/DDR3/~{WE}"
+              ],
+              "requirement": "Address/control to associated CK",
+              "decision": "matching_required",
+              "checks": [
+                {
+                  "name": "Saved length target 2",
+                  "basis": "reference",
+                  "severity": "error",
+                  "minLength": 26.9,
+                  "maxLength": 27.1,
+                  "unit": "mm"
+                },
+                {
+                  "name": "U2 address/command to CK (Allwinner)",
+                  "basis": "reference",
+                  "severity": "error",
+                  "maxSkew": 15.24,
+                  "unit": "mm"
+                }
+              ],
+              "uncoveredSignals": []
+            }
+          ],
+          "relationships": [
+            {
+              "memory": "U2",
+              "relationship": "Between byte strobes",
+              "decision": "No additional cross-byte equalization target; bytes retain their independent matching goals."
+            },
+            {
+              "memory": "U2",
+              "relationship": "DQS to clock",
+              "decision": "Apply the H3 reference's DQS-to-CK 20.32 mm limit."
+            }
+          ],
+          "excludedSignals": [
+            {
+              "signal": "/DDR3/~{RESET}",
+              "decision": "Asynchronous RESET: no new lane-skew limit; retain only any explicit original-project rule",
+              "originalChecks": [
+                "Saved length target 2"
+              ]
+            }
+          ]
+        }
+      },
+      "status": "passed",
+      "selectedAttempt": "routing",
+      "attempts": [
+        {
+          "mode": "routing",
+          "status": "passed",
+          "wallMs": 66913.046936,
+          "connectedNets": 50
+        },
+        {
+          "mode": "matching",
+          "status": "timeout",
+          "wallMs": 233122.42319300002,
+          "connectedNets": 22
+        }
+      ]
+    }
+  ]
+}
