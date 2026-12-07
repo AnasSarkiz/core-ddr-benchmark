@@ -1,0 +1,76 @@
+{
+  "renderCompleted": true,
+  "renderMs": 264344.576573,
+  "phases": [
+    {
+      "phase": "byte0",
+      "stage": 0,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 2165.952292,
+      "durationMs": 4304.308306,
+      "connections": 11,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "byte1",
+      "stage": 1,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 6540.410518,
+      "durationMs": 4725.404219999999,
+      "connections": 11,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "match_DDR_original_U2_address_command",
+      "stage": 2,
+      "solver": "BusLanesPipelineSolver",
+      "status": "failed",
+      "startedMs": 11349.038144999999,
+      "durationMs": 252166.267152,
+      "connections": 22,
+      "cacheStatus": "disabled"
+    }
+  ],
+  "errors": [
+    "Generated native surface approaches could not satisfy full-path geometry and matching",
+    "Error: Generated native surface approaches could not satisfy full-path geometry and matching"
+  ],
+  "solverEvents": [
+    {
+      "type": "solver:started",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#516 />",
+      "elapsedMs": 1541.6089450000002
+    },
+    {
+      "type": "solver:ended",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#516 />",
+      "solved": true,
+      "failed": false,
+      "iterations": 25,
+      "error": null,
+      "elapsedMs": 1544.117808
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#516 />",
+      "elapsedMs": 2170.880541
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#516 />",
+      "elapsedMs": 6556.240248
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#516 />",
+      "elapsedMs": 11374.028197
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+$ bun scripts/benchmark-ddr/run.ts --circuit icepi --timeout "300"
+icepi: failed, 22/50 nets, 295.73s, kept matching
