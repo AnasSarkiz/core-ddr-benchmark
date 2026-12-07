@@ -1,0 +1,453 @@
+bun test v1.4.2 (744846f84)
+
+::group::tests/features/pipeline9-preserves-bus-lanes.test.tsx:
+trace: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+Each child in a list should have a unique "key" prop.
+
+Check the top-level render call using <footprint>. See https://react.dev/link/warning-keys for more information.
+(pass) preserves completed top-only LCD bus lanes through Pipeline 9 [13192.68ms]
+
+::endgroup::
+
+::group::tests/features/autorouter-bus-lanes-am3352.test.tsx:
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `footprint`. It was passed a child from AM3352. See https://react.dev/link/warning-keys for more information.
+(pass) bus_lanes routes AM3352 DDR3 from original pads without a custom algorithm [81126.06ms]
+
+::endgroup::
+
+::group::tests/features/autorouter-bus-lanes-length-match-to.test.tsx:
+(pass) bus_lanes matches a bus selected by lengthMatchTo in the same phase [146.17ms]
+
+::endgroup::
+
+::group::tests/features/autorouter-bus-lanes-length-match-bounds.test.tsx:
+(pass) lengthMatchTo keeps absolute bounds on the declared bus members [154.15ms]
+
+::endgroup::
+
+::group::tests/features/trace-length-preflight-with-unbroken-ground-pour.test.tsx:
+(pass) a declared ground pour allows a short connection to the plane [292.96ms]
+
+::endgroup::
+
+::group::tests/features/trace-length-preflight-with-pour-post-route-drc.test.tsx:
+(pass) a declared pour still reports an overlong routed ground connection [173.53ms]
+
+::endgroup::
+
+::group::tests/features/autorouter-bus-lanes-followed-by-global.test.tsx:
+(pass) global routing preserves the completed selected bus phase [198.10ms]
+
+::endgroup::
+
+::group::tests/features/autorouter-bus-lanes-layer-error.test.tsx:
+Async effect error in PcbTraceRender "autorouting":
+Error: Bus/pair has no common allowed signal layer; existing fanout handoffs cannot be dogboned again
+    at tick (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/BusLanesAutorouter.ts:79:24)
+(pass) bus_lanes rejects incompatible existing fanout exits without dogboning them again [41.54ms]
+
+::endgroup::
+
+::group::tests/features/autorouter-bus-lanes-local-dogbones.test.tsx:
+(pass) bus_lanes automatically dogbones both packages to the allowed signal layer [168.79ms]
+
+::endgroup::
+
+::group::tests/features/autorouter-bus-lanes.test.tsx:
+(pass) bus_lanes phase matches selected bus lengths and emits fixed-layer traces [167.78ms]
+
+::endgroup::
+
+::group::tests/features/skip-autorouting-on-trace-length-violations.test.tsx:
+(pass) autorouting is skipped when straight-line distance exceeds maxLength [92.06ms]
+
+::endgroup::
+
+::group::tests/features/trace-length-preflight-with-child-pour.test.tsx:
+(pass) a child subcircuit's GND pour does not exempt the parent's GND trace [100.34ms]
+
+::endgroup::
+
+::group::tests/features/autorouter-bus-lanes-saved-fanouts.test.tsx:
+(pass) bus_lanes receives exact fixed fanout traces instead of rasterized obstacles [126.81ms]
+
+::endgroup::
+
+::group::tests/features/autorouter-bus-lanes-branched-clock-reference.test.tsx:
+(pass) lengthMatchTo measures the selected clock path without its termination branch [161.65ms]
+
+::endgroup::
+
+::group::tests/features/autoroutingphase-dogbone-preserves-saved-copper.test.tsx:
+(pass) saved copper stays fixed while native SIGNAL avoids earlier custom copper [0.34ms]
+
+::endgroup::
+
+::group::tests/features/trace-length-preflight-with-pour-pin-to-pin.test.tsx:
+(pass) a ground pour does not exempt an impossible pin-to-pin trace [107.90ms]
+
+::endgroup::
+
+::group::tests/features/autorouter-bus-lanes-fanout-length-match-to.test.tsx:
+(pass) lengthMatchTo includes both dogbone prefixes once [182.03ms]
+
+::endgroup::
+
+::group::tests/features/autorouter-bus-lanes-pair-skew.test.tsx:
+(pass) bus_lanes honors differential pair maxLengthSkew through SRJ lengthTolerance [175.33ms]
+
+::endgroup::
+
+::group::tests/features/trace-length-preflight-with-unrelated-pour.test.tsx:
+(pass) a ground pour does not exempt an impossible VCC connection [89.88ms]
+
+::endgroup::
+
+::group::tests/features/autorouter-single-layer-routing.test.tsx:
+(pass) single_layer_routing routes identically to bus_lanes on boards and phases [372.32ms]
+
+::endgroup::
+
+::group::tests/drc/bus-length-skew.test.tsx:
+(pass) renderUntilSettled emits pcb_bus_length_skew_error through board routing DRC [249.33ms]
+
+::endgroup::
+
+::group::tests/drc/trace-length.test.tsx:
+(pass) renderUntilSettled emits pcb_trace_too_long_error through board routing DRC [238.06ms]
+
+::endgroup::
+
+::group::tests/examples/example13-trace-length.test.tsx:
+(pass) schematic net symbol [16.48ms]
+
+::endgroup::
+
+::group::tests/repros/length-matched-bus-complete-phase-control.test.tsx:
+(pass) a complete matched bus still routes together with its declared skew [114.45ms]
+
+::endgroup::
+
+::group::tests/repros/h3-routing-phase-future-intent.test.tsx:
+Async effect error in PcbTraceRender "autorouting":
+Error: Stopped deliberately after capturing the H3 byte 0 router start
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/repros/h3-routing-phase-future-intent.test.tsx:35:15)
+    at emit (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/IsolatedCircuit.ts:376:7)
+    at create (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/local-autorouter-strategies.ts:162:9)
+    at _runLocalAutorouting (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:1935:50)
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2282:22)
+    at _queueAsyncEffect (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/base-components/Renderable.ts:393:16)
+    at _startAsyncAutorouting (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2280:12)
+    at doInitialPcbTraceRender (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2359:10)
+    at runRenderPhase (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/base-components/Renderable.ts:602:34)
+    at runRenderCycle (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/base-components/Renderable.ts:539:12)
+    at async <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/repros/h3-routing-phase-future-intent.test.tsx:38:17)
+(pass) native H3 byte 0 router is told what every later phase will route [729.28ms]
+
+::endgroup::
+
+::group::tests/repros/repro-length-matched-bus-split-across-phases.test.tsx:
+Async effect error in PcbTraceRender "autorouting":
+Error: Length-matched bus "DATA" cannot be split across autorouting phases. Assign the complete bus to one routingPhaseIndex.
+    at Group_filterSimpleRouteJsonForPhase (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group_phasedAutoroutingUtils.ts:152:17)
+    at _runLocalAutorouting (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:1526:28)
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2282:22)
+    at _queueAsyncEffect (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/base-components/Renderable.ts:393:16)
+    at _startAsyncAutorouting (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2280:12)
+    at doInitialPcbTraceRender (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2359:10)
+    at runRenderPhase (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/base-components/Renderable.ts:602:34)
+    at runRenderCycle (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/base-components/Renderable.ts:539:12)
+    at render (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/IsolatedCircuit.ts:215:18)
+    at renderUntilSettled (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/IsolatedCircuit.ts:253:14)
+    at async <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/repros/repro-length-matched-bus-split-across-phases.test.tsx:25:19)
+(pass) a length-matched bus must not silently become independent phase singletons [112.52ms]
+
+::endgroup::
+
+::group::tests/repros/repro-saved-route-through-manual-vias.test.tsx:
+(pass) save a GND route through two manually placed vias [159.40ms]
+
+::endgroup::
+
+::group::tests/repros/repro-bus-lanes-plated-hole-passage.test.tsx:
+(pass) repro: bus routing rejects a supplied plated-hole passage [574.90ms]
+
+::endgroup::
+
+::group::tests/repros/repro-h3-ddr-later-phase-failure.test.tsx:
+Async effect error in PcbTraceRender "autorouting":
+AutorouterError: Static reachability precheck failed: 1 route(s) have no legal path under the current reservation and start-region rules source_trace_45 (pcb_port_32->pcb_port_363) (capacity-autorouter@0.0.1165)
+    at runCycleAndQueueNextCycle (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/CapacityMeshAutorouter.ts:332:24)
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/CapacityMeshAutorouter.ts:392:27)
+(pass) H3 DDR data bytes followed by a failed remaining phase [15398.59ms]
+
+::endgroup::
+
+::group::tests/repros/typed-port-selector-icepi.test.tsx:
+Async effect error in PcbTraceRender "autorouting":
+Error: Fanout failed for U22: only 23 of 32 connections could escape to the breakout boundary. The breakout boundary is 0.7mm from the pads at its narrowest point, which all 32 escapes have to share. Give the fanout more room by increasing the breakout's padding, or by extending the breakout to include the parts crowding it (decoupling capacitors, series resistors) so their pads sit inside the boundary instead of against it.
+    at solveFanout (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/FanoutAutorouter.ts:531:17)
+    at startFanout (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/FanoutAutorouter.ts:563:14)
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/FanoutAutorouter.ts:596:12)
+(pass) IcePi full circuit resolves its typed port selectors [13653.54ms]
+
+::endgroup::
+
+::group::tests/repros/repro-orangecrab-ddr-clock-trunks.test.tsx:
+(pass) routes the real OrangeCrab clock trunks while keeping termination taps on their nets [2088.87ms]
+
+::endgroup::
+
+::group::tests/repros/repro-h616-ddr3.test.tsx:
+(pass) H616 DDR3 routes all 53 native nets with the declared bus constraints [97437.80ms]
+
+::endgroup::
+
+::group::tests/repros/unconstrained-bus-split-phases-control.test.tsx:
+(pass) an unconstrained bus can still be split into independent phases [140.15ms]
+
+::endgroup::
+
+::group::tests/repros/icepi-connectivity-work.test.tsx:
+(pass) iCEPi full-board connectivity does not need linear network scans [7604.38ms]
+
+::endgroup::
+
+::group::tests/repros/repro-bus-net-shared-branch-ownership.test.tsx:
+(pass) net-owned shared branches retain their net without an exact source trace [91.58ms]
+
+::endgroup::
+
+::group::tests/repros/repro-bus-length-match-to-completed-clock.test.tsx:
+(pass) TSX data bus matches clocks completed in an earlier bus_lanes phase [335.15ms]
+
+::endgroup::
+
+::group::tests/repros/breakout-selector-icepi.test.tsx:
+(pass) the real iCEPi board avoids repeated breakout selector scans [7227.26ms]
+
+::endgroup::
+
+::group::tests/repros/repro-dogbone-drops-earlier-phase-copper.test.tsx:
+(pass) native dogbone preserves earlier copper for a collision-free bus-lanes continuation [0.22ms]
+
+::endgroup::
+
+::group::tests/repros/usb-c-breakout-net-pair.test.tsx:
+(pass) USB-C breakout pair wired through named nets [1393.82ms]
+
+::endgroup::
+
+::group::tests/repros/length-matched-bus-partial-global-cohort.test.tsx:
+Async effect error in PcbTraceRender "autorouting":
+Error: Length-matched bus "DATA" cannot be split across autorouting phases. Assign the complete bus to one routingPhaseIndex.
+    at Group_filterSimpleRouteJsonForPhase (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group_phasedAutoroutingUtils.ts:152:17)
+    at _runLocalAutorouting (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:1526:28)
+    at async <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2282:22)
+(pass) complete fanout escapes cannot hide a split matched global bus [102.24ms]
+
+::endgroup::
+
+::group::tests/repros/repro-orangecrab-data-chip-select.test.tsx:
+(pass) routes native OrangeCrab chip-select after both data bytes without changing completed copper [3045.42ms]
+
+::endgroup::
+
+::group::tests/repros/repro170-rp2040-u1-complete-connections.test.tsx:
+(pass) repro170: complete RP2040 U1 schematic connections [3486.40ms]
+
+::endgroup::
+
+::group::tests/repros/repro-bus-target-length-ignored.test.tsx:
+(pass) bus targetLength reaches routing and DRC for the eight-bit trainer [519.94ms]
+
+::endgroup::
+
+::group::tests/repros/repro-bus-net-trace-ownership.test.tsx:
+(pass) bus routes through named nets retain source trace ownership [87.90ms]
+
+::endgroup::
+
+::group::tests/repros/repro-bus-explicit-length-bounds-ignored.test.tsx:
+(pass) standalone bus length bounds survive conversion to router constraints [129.78ms]
+
+::endgroup::
+
+::group::tests/repros/repro-a13-ddr-byte-buses-then-remaining.test.tsx:
+(skip) A13 DDR byte buses leave room for the remaining phase
+
+::endgroup::
+
+::group::tests/repros/repro-trace-length-after-via.test.tsx:
+(pass) trace length includes the segment after a via [119.50ms]
+
+::endgroup::
+
+::group::tests/utils/autorouting/differential-pair-ordered-path-routing.test.tsx:
+(pass) routes both three-pad differential lanes in written path order [137.28ms]
+
+::endgroup::
+
+::group::tests/utils/autorouting/differential-pair-segment-cohorts.test.tsx:
+(pass) pairs differential SRJ segments by routing PCB group [45.25ms]
+
+::endgroup::
+
+::group::tests/utils/autorouting/bus-lanes-planned-route-handoff.test.tsx:
+(pass) the route bus-lanes plans for the next phase is the route that phase gets [27.85ms]
+
+::endgroup::
+
+::group::tests/utils/autorouting/later-routing-requests-drc-tolerances.test.tsx:
+Async effect error in PcbTraceRender "autorouting":
+Error: Stopped deliberately after capturing the first router start
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/utils/autorouting/later-routing-requests-drc-tolerances.test.tsx:15:15)
+    at emit (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/IsolatedCircuit.ts:376:7)
+    at create (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/local-autorouter-strategies.ts:162:9)
+    at _runLocalAutorouting (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:1935:50)
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2282:22)
+    at _queueAsyncEffect (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/base-components/Renderable.ts:393:16)
+    at _startAsyncAutorouting (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2280:12)
+    at doInitialPcbTraceRender (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2359:10)
+    at runRenderPhase (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/base-components/Renderable.ts:602:34)
+    at runRenderCycle (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/base-components/Renderable.ts:539:12)
+    at async <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/utils/autorouting/later-routing-requests-drc-tolerances.test.tsx:47:17)
+(pass) a router is told the DRC tolerances the next phase sets [9.23ms]
+
+::endgroup::
+
+::group::tests/utils/autorouting/differential-pair-missing-trunk-fallback.test.tsx:
+(pass) does not substitute an OrangeCrab termination tap for a missing clock trunk [291.52ms]
+
+::endgroup::
+
+::group::tests/utils/autorouting/differential-pair-esd-net-paths.test.tsx:
+(pass) preserves named differential sections through an ESD tap on a shared net [1381.88ms]
+
+::endgroup::
+
+::group::tests/utils/autorouting/single-layer-routing.test.ts:
+(pass) single_layer_routing resolves to the bus_lanes strategy without mutating config [0.41ms]
+
+::endgroup::
+
+::group::tests/utils/autorouting/bus-lanes-plated-hole-length.test.ts:
+(pass) bus matching counts the planar length of a plated-hole passage once [2.81ms]
+
+::endgroup::
+
+::group::tests/utils/autorouting/simple-route-json-trace-constraints.test.tsx:
+(pass) SRJ preserves individual trace limits when terminals share a net [21.62ms]
+
+::endgroup::
+
+::group::tests/utils/autorouting/simple-route-json-bounded-connection.test.tsx:
+(pass) a bounded terminal-to-terminal connection keeps its scope beside a load capacitor [16.86ms]
+
+::endgroup::
+
+::group::tests/components/normal-components/capacitor-decoupling-multi-port-explicit-limit.test.tsx:
+(pass) an explicit shared-path length limit is retained and checked [88.59ms]
+
+::endgroup::
+
+::group::tests/components/normal-components/capacitor-explicit-decoupling-trace-length.test.tsx:
+(pass) explicit trace maxLength overrides the inferred decoupling limit [137.56ms]
+
+::endgroup::
+
+::group::tests/components/normal-components/datasheet-validation-respects-routing-disabled.test.tsx:
+(pass) async datasheet validation does not restart routing when routing is disabled [130.96ms]
+
+::endgroup::
+
+::group::tests/components/primitive-components/bus/incompatible-length-bounds.test.tsx:
+(pass) rejects a bus maximum outside its target window [13.53ms]
+
+::endgroup::
+
+::group::tests/components/primitive-components/bus/ddr-routing-constraints.test.tsx:
+(pass) emits resolved DDR bus and differential-pair constraints [109.53ms]
+
+::endgroup::
+
+::group::tests/components/primitive-components/bus/net-connections.test.tsx:
+(pass) bus port selectors resolve traces connected through named nets [202.98ms]
+
+::endgroup::
+
+::group::tests/components/primitive-components/bus/explicit-length-bounds.test.tsx:
+(pass) resolves independent bus bounds and intersects target windows [110.63ms]
+
+::endgroup::
+
+::group::tests/components/primitive-components/bus/source-bus-length-checks.test.tsx:
+(pass) emits resolved bus constraints for length checks even when routing is disabled [106.70ms]
+
+::endgroup::
+
+::group::tests/components/primitive-components/differential-pair/mixed-connections.test.tsx:
+(pass) registers a differential pair using a trace name and port selector [312.94ms]
+
+::endgroup::
+
+::group::tests/components/primitive-components/differential-pair/esd-net-sections-routing.test.tsx:
+(pass) routes net-attached CPU and connector pair sections through the same ESD pads [501.27ms]
+
+::endgroup::
+
+::group::tests/components/primitive-components/differential-pair/named-trunks-with-termination-taps.test.tsx:
+(pass) routes named differential trunks separately from termination taps on their nets [221.41ms]
+
+::endgroup::
+
+::group::tests/components/primitive-components/differential-pair/routing-phase.test.tsx:
+(pass) routes both differential pair traces in the same routing phase [585.47ms]
+
+::endgroup::
+
+::group::tests/components/primitive-components/differential-pair/trace-name.test.tsx:
+(pass) registers a differential pair routing constraint [311.25ms]
+
+::endgroup::
+
+::group::tests/components/primitive-components/differential-pair/source-bus.test.tsx:
+(pass) exports differential-pair membership without routing or duplicate records [24.86ms]
+
+::endgroup::
+
+::group::tests/components/primitive-components/differential-pair/port-selector.test.tsx:
+(pass) registers a differential pair using port selectors [293.46ms]
+
+::endgroup::
+
+::group::tests/components/primitive-components/differential-pair/failure-tests/split-routing-phases.test.tsx:
+Async effect error in PcbTraceRender "autorouting":
+Error: Differential pair "source_trace_0/source_trace_1" cannot be split across autorouting phases
+    at Group_filterSimpleRouteJsonForPhase (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group_phasedAutoroutingUtils.ts:121:17)
+    at _runLocalAutorouting (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:1526:28)
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2282:22)
+    at _queueAsyncEffect (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/base-components/Renderable.ts:393:16)
+    at _startAsyncAutorouting (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2280:12)
+    at doInitialPcbTraceRender (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2359:10)
+    at runRenderPhase (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/base-components/Renderable.ts:602:34)
+    at runRenderCycle (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/base-components/Renderable.ts:539:12)
+    at render (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/IsolatedCircuit.ts:215:18)
+    at renderUntilSettled (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/IsolatedCircuit.ts:253:14)
+    at async <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/components/primitive-components/differential-pair/failure-tests/split-routing-phases.test.tsx:37:17)
+(pass) reports when differential pair traces use different routing phases [51.83ms]
+
+::endgroup::
+
+1 tests skipped:
+(skip) A13 DDR byte buses leave room for the remaining phase
+
+ 72 pass
+ 1 skip
+ 0 fail
+ 786 expect() calls
+Ran 73 tests across 73 files. [258.74s]
+test exit 0
+seconds 259
