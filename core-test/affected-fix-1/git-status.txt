@@ -1,0 +1,7 @@
+M  lib/utils/autorouting/BusLanesAutorouter.ts
+A  lib/utils/autorouting/has-length-constrained-bus.ts
+M  lib/utils/autorouting/local-autorouter-strategies.ts
+ M tests/components/primitive-components/differential-pair/__snapshots__/differential-pair-routing-phase.snap.svg
+A  tests/fixtures/native-ddr-matched-board.tsx
+ M tests/repros/__snapshots__/repro-orangecrab-ddr-clock-trunks-pcb.snap.svg
+A  tests/repros/repro-orangecrab-length-matched-control-bus.test.tsx
