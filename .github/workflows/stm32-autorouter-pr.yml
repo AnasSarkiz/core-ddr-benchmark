@@ -1,0 +1,83 @@
+name: STM32 validation - autorouter main vs PR on the same machine
+
+on:
+  push:
+    branches: [ci/stm32-validation]
+    paths: ['harness/stm32-autorouter-pr.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { circuit: stmp157, order: "base fix" }
+          - { circuit: a13, order: "fix base" }
+          - { circuit: a64, order: "base fix" }
+          - { circuit: h3, order: "fix base" }
+          - { circuit: orangecrab, order: "base fix" }
+          - { circuit: h616, order: "fix base" }
+          - { circuit: glider, order: "base fix" }
+          - { circuit: imx6, order: "fix base" }
+          - { circuit: icepi, order: "fix base" }
+          - { circuit: butterstick, order: "base fix" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Read the run configuration
+        id: cfg
+        run: |
+          cd harness-repo
+          cat harness/stm32-autorouter-pr.trigger
+          for key in core_ref autorouter_base_ref autorouter_fix_ref run_label; do
+            echo "$key=$(grep "^$key=" harness/stm32-autorouter-pr.trigger | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/core, ref: "${{ steps.cfg.outputs.core_ref }}", path: core, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/tscircuit-autorouter, ref: "${{ steps.cfg.outputs.autorouter_base_ref }}", path: autorouter-base, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/tscircuit-autorouter, ref: "${{ steps.cfg.outputs.autorouter_fix_ref }}", path: autorouter-fix, persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.3'
+      - name: Install Core and build both autorouter revisions
+        run: |
+          (cd core && bun install --ignore-scripts > /dev/null)
+          for variant in base fix; do
+            cd autorouter-$variant
+            bun install > /dev/null 2>&1
+            bun run build > build.log 2>&1; tail -1 build.log
+            rm -rf ../dist-$variant && cp -r dist ../dist-$variant
+            echo "$variant: $(git log --oneline -1) | solver pin: $(grep -o 'bga-escape-routing-solver#[0-9a-f]*' package.json) | blockedNets in node_modules: $(grep -c blockedNets node_modules/@tscircuit/bga-escape-routing-solver/lib/bga-escape-routing/BgaEscapeRoutingSolver.ts) | in dist: $(grep -o blockedNets dist/index.js | wc -l)"
+            cd ..
+          done
+          grep -m1 "model name" /proc/cpuinfo; nproc
+      - name: Route with each build, one after the other
+        run: |
+          cd core
+          for variant in ${{ matrix.order }}; do
+            rm -rf node_modules/@tscircuit/capacity-autorouter/dist ddr-benchmark-results
+            cp -r ../dist-$variant node_modules/@tscircuit/capacity-autorouter/dist
+            bun run benchmark:ddr --circuit ${{ matrix.circuit }} --timeout 300 > route-$variant.log 2>&1 || true
+            dest=../out/${{ steps.cfg.outputs.run_label }}/$variant/${{ matrix.circuit }}
+            mkdir -p "$dest"
+            cp ddr-benchmark-results/results.json ddr-benchmark-results/report.md "$dest"/ 2>/dev/null || true
+            cp ddr-benchmark-results/${{ matrix.circuit }}/progress.json "$dest"/ 2>/dev/null || true
+            echo "===== $variant"; grep -E "Connected nets|DRC issues|P50 time|Average vias" ddr-benchmark-results/report.md
+          done
+      - name: Publish results
+        if: always()
+        run: |
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin stm32/results && git checkout -q -B r FETCH_HEAD
+            mkdir -p runs && cp -r ../out/. runs/ && git add -A runs && git commit -qm "same-machine ${{ matrix.circuit }}" && git push -q origin HEAD:stm32/results && break
+            sleep $((RANDOM % 10 + 3))
+          done
