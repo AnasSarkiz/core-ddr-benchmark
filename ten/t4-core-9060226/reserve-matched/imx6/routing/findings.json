@@ -1,0 +1,75 @@
+{
+  "missing_traces": [],
+  "disconnected_ports": [],
+  "trace_overlap": [],
+  "pad_trace": [],
+  "via_trace": [],
+  "via_pad": [],
+  "via_spacing": [],
+  "contiguous": [],
+  "via_in_pad": [],
+  "hole_trace": [],
+  "width": [],
+  "ddr_constraints": [
+    {
+      "type": "ddr_constraint_error",
+      "message": "U9 clock (NXP): reference target exceeded by 0.767975 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U9 byte0 spread (NXP): reference target exceeded by 5.959113 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U9 DQS0 pair (NXP): reference target exceeded by 1.567320 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U9 byte1 spread (NXP): reference target exceeded by 6.778381 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U9 DQS1 pair (NXP): reference target exceeded by 0.570264 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U9 byte1 no longer than CK (NXP): reference target exceeded by 2.660660 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U9 address/command spread (NXP): reference target exceeded by 16.018048 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U9 address/command to shortest CK (NXP): reference target exceeded by 12.622540 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U9 control spread (NXP): reference target exceeded by 13.923250 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U9 control to shortest CK (NXP): reference target exceeded by 9.092031 mm"
+    }
+  ],
+  "ddr_matching": [
+    {
+      "type": "ddr_matching_error",
+      "message": "U9 byte0: skew increased by 2.206095 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U9 DQS0: skew increased by 1.704733 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U9 byte1: skew increased by 2.644525 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U9 address/command: skew increased by 12.244223 mm from the original routed board"
+    }
+  ],
+  "ddr_package_matching": [],
+  "ddr_delay_matching": []
+}

@@ -1,0 +1,83 @@
+{
+  "renderCompleted": false,
+  "renderMs": null,
+  "phases": [
+    {
+      "phase": "byte0",
+      "stage": 0,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 1500.2964809999999,
+      "durationMs": 2084.937564,
+      "connections": 9,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "byte1",
+      "stage": 1,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 3648.124796,
+      "durationMs": 6135.037786000001,
+      "connections": 9,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "match_DDR_original_U9_address_command",
+      "stage": 2,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 9846.995253000001,
+      "durationMs": 90674.47460399999,
+      "connections": 25,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "remaining",
+      "stage": 3,
+      "solver": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+      "status": "running",
+      "startedMs": 100628.250202,
+      "durationMs": null,
+      "connections": 10,
+      "cacheStatus": "disabled"
+    }
+  ],
+  "errors": [],
+  "solverEvents": [
+    {
+      "type": "solver:started",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#476 />",
+      "elapsedMs": 1113.7901769999999
+    },
+    {
+      "type": "solver:ended",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#476 />",
+      "solved": true,
+      "failed": false,
+      "iterations": 25,
+      "error": null,
+      "elapsedMs": 1115.6639129999999
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#476 />",
+      "elapsedMs": 1503.3689849999998
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#476 />",
+      "elapsedMs": 3665.332773
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#476 />",
+      "elapsedMs": 9872.714819
+    }
+  ]
+}
