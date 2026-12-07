@@ -1,0 +1,51 @@
+{
+  "missing_traces": [],
+  "disconnected_ports": [],
+  "trace_overlap": [],
+  "pad_trace": [],
+  "via_trace": [],
+  "via_pad": [],
+  "via_spacing": [],
+  "contiguous": [],
+  "via_in_pad": [],
+  "hole_trace": [],
+  "width": [],
+  "ddr_constraints": [
+    {
+      "type": "ddr_constraint_error",
+      "message": "L_BYTE_LANE_LEN: reference target exceeded by 0.776124 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "H_BYTE_LANE_LEN: reference target exceeded by 0.954864 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U2 byte1 DQ/DM to DQS (original matching): original matching target exceeded by 1.528175 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U2 clock pair (original matching): original matching target exceeded by 6.060862 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U2 address/command to CK (original matching): original matching target exceeded by 1.336984 mm"
+    }
+  ],
+  "ddr_matching": [
+    {
+      "type": "ddr_matching_error",
+      "message": "U2 byte1: skew increased by 0.491060 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U2 clock: skew increased by 6.060864 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U2 address/command: skew increased by 2.108590 mm from the original routed board"
+    }
+  ],
+  "ddr_package_matching": [],
+  "ddr_delay_matching": []
+}

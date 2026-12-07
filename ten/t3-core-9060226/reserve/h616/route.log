@@ -1,0 +1,2 @@
+$ bun scripts/benchmark-ddr/run.ts --circuit "h616" --timeout "300"
+h616: passed, 53/53 nets, 229.37s, kept matching
