@@ -1,0 +1,2 @@
+$ bun scripts/benchmark-ddr/run.ts --circuit butterstick --timeout "300"
+butterstick: passed, 55/55 nets, 300.16s, kept routing
