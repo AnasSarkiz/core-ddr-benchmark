@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: tscircuit/core
-          ref: 9060226
+          ref: 90602266c2e86bd626319ad6cc0646a0615fef74
           path: core
           persist-credentials: false
       - uses: actions/checkout@v4
