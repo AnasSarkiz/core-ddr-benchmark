@@ -1,0 +1,37 @@
+bun test v1.4.2 (744846f84)
+
+::group::tests/repros/diag-orangecrab-matched-args.test.tsx:
+autoroutingphase: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `board`. It was passed a child from NativeDdrMatchedBoard. See https://react.dev/link/warning-keys for more information.
+Async effect error in PcbTraceRender "autorouting":
+Error: diag stop
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/repros/diag-orangecrab-matched-args.test.tsx:28:33)
+    at emit (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/IsolatedCircuit.ts:376:7)
+    at create (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/local-autorouter-strategies.ts:162:9)
+    at _runLocalAutorouting (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:1935:50)
+    at async <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2282:22)
+(pass) diag: dump OrangeCrab matched bus-lanes router args from the fixture board [18726.90ms]
+
+::endgroup::
+
+::group::tests/repros/repro-orangecrab-length-matched-control-bus.test.tsx:
+Async effect error in PcbTraceRender "autorouting":
+Error: Stopped deliberately when the OrangeCrab byte 1 router starts
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/repros/repro-orangecrab-length-matched-control-bus.test.tsx:34:48)
+    at emit (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/IsolatedCircuit.ts:376:7)
+    at create (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/local-autorouter-strategies.ts:162:9)
+    at _runLocalAutorouting (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:1935:50)
+    at async <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2282:22)
+Creating snapshot at /home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/repros/__snapshots__/repro-orangecrab-length-matched-control-bus-pcb.snap.svg
+(pass) OrangeCrab's length-matched data byte routers are not told to keep escape sites for the control bus [14965.44ms]
+
+::endgroup::
+
+ 2 pass
+ 0 fail
+ 6 expect() calls
+Ran 2 tests across 2 files. [35.48s]
+test exit 0
+seconds 35
