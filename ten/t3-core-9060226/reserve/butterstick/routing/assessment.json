@@ -1,0 +1,1466 @@
+{
+  "requestedNets": 55,
+  "connectedNets": 16,
+  "unconnectedNets": [
+    "/FPGA-DDR3L/A0",
+    "/FPGA-DDR3L/A1",
+    "/FPGA-DDR3L/A10",
+    "/FPGA-DDR3L/A11",
+    "/FPGA-DDR3L/A12",
+    "/FPGA-DDR3L/A13",
+    "/FPGA-DDR3L/A14",
+    "/FPGA-DDR3L/A15",
+    "/FPGA-DDR3L/A2",
+    "/FPGA-DDR3L/A3",
+    "/FPGA-DDR3L/A4",
+    "/FPGA-DDR3L/A5",
+    "/FPGA-DDR3L/A6",
+    "/FPGA-DDR3L/A7",
+    "/FPGA-DDR3L/A8",
+    "/FPGA-DDR3L/A9",
+    "/FPGA-DDR3L/BA0",
+    "/FPGA-DDR3L/BA1",
+    "/FPGA-DDR3L/BA2",
+    "/FPGA-DDR3L/CAS",
+    "/FPGA-DDR3L/CK0_N",
+    "/FPGA-DDR3L/CK0_P",
+    "/FPGA-DDR3L/CK1_N",
+    "/FPGA-DDR3L/CK1_P",
+    "/FPGA-DDR3L/CKE0",
+    "/FPGA-DDR3L/CKE1",
+    "/FPGA-DDR3L/CS0",
+    "/FPGA-DDR3L/CS1",
+    "/FPGA-DDR3L/LDM",
+    "/FPGA-DDR3L/LDQS_N",
+    "/FPGA-DDR3L/LDQS_P",
+    "/FPGA-DDR3L/ODT0",
+    "/FPGA-DDR3L/ODT1",
+    "/FPGA-DDR3L/RAS",
+    "/FPGA-DDR3L/RST",
+    "/FPGA-DDR3L/UDM",
+    "/FPGA-DDR3L/UDQS_N",
+    "/FPGA-DDR3L/UDQS_P",
+    "/FPGA-DDR3L/WE"
+  ],
+  "pcbTraces": 32,
+  "vias": 39,
+  "wireLengthMm": 440.4730736865226,
+  "findings": {
+    "missing_traces": 0,
+    "disconnected_ports": 111,
+    "trace_overlap": 0,
+    "pad_trace": 0,
+    "via_trace": 0,
+    "via_pad": 0,
+    "via_spacing": 0,
+    "contiguous": 0,
+    "via_in_pad": 0,
+    "hole_trace": 0,
+    "width": 0,
+    "ddr_constraints": 0,
+    "ddr_matching": 0,
+    "ddr_package_matching": 0,
+    "ddr_delay_matching": 0
+  },
+  "geometryErrors": [],
+  "validationMs": 234.25105000000002,
+  "ddrSkew": {
+    "U11 byte0": {
+      "lengthsMm": {
+        "/FPGA-DDR3L/DQ0": 12.472287142747454,
+        "/FPGA-DDR3L/DQ1": 15.535028842544405,
+        "/FPGA-DDR3L/DQ2": 13.10680247411785,
+        "/FPGA-DDR3L/DQ3": 13.740916292848995,
+        "/FPGA-DDR3L/DQ4": 13.116652224137058,
+        "/FPGA-DDR3L/DQ5": 14.735028842544414,
+        "/FPGA-DDR3L/DQ6": 10.853910524340105,
+        "/FPGA-DDR3L/DQ7": 12.97939392393401,
+        "/FPGA-DDR3L/LDM": null,
+        "/FPGA-DDR3L/LDQS_P": null,
+        "/FPGA-DDR3L/LDQS_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 2.54,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 2.225624,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U11 DQS0": {
+      "lengthsMm": {
+        "/FPGA-DDR3L/LDQS_P": null,
+        "/FPGA-DDR3L/LDQS_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 0.254,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 0.0421769999999988,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U11 byte1": {
+      "lengthsMm": {
+        "/FPGA-DDR3L/DQ8": 9.409545442950519,
+        "/FPGA-DDR3L/DQ9": 9.391168824543138,
+        "/FPGA-DDR3L/DQ10": 10.846989706509046,
+        "/FPGA-DDR3L/DQ11": 15.650676758562186,
+        "/FPGA-DDR3L/DQ12": 10.678174593052011,
+        "/FPGA-DDR3L/DQ13": 10.014369939800261,
+        "/FPGA-DDR3L/DQ14": 11.809545442950501,
+        "/FPGA-DDR3L/DQ15": 13.726758472565376,
+        "/FPGA-DDR3L/UDM": null,
+        "/FPGA-DDR3L/UDQS_P": null,
+        "/FPGA-DDR3L/UDQS_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 2.54,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 1.8272169999999974,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U11 DQS1": {
+      "lengthsMm": {
+        "/FPGA-DDR3L/UDQS_P": null,
+        "/FPGA-DDR3L/UDQS_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 0.254,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 0.0756869999999985,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U11 clock": {
+      "lengthsMm": {
+        "/FPGA-DDR3L/CK0_P": null,
+        "/FPGA-DDR3L/CK0_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 0.254,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 0.04552200000000184,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U11 address/command": {
+      "lengthsMm": {
+        "/FPGA-DDR3L/A0": null,
+        "/FPGA-DDR3L/A1": null,
+        "/FPGA-DDR3L/A10": null,
+        "/FPGA-DDR3L/A11": null,
+        "/FPGA-DDR3L/A12": null,
+        "/FPGA-DDR3L/A13": null,
+        "/FPGA-DDR3L/A14": null,
+        "/FPGA-DDR3L/A15": null,
+        "/FPGA-DDR3L/A2": null,
+        "/FPGA-DDR3L/A3": null,
+        "/FPGA-DDR3L/A4": null,
+        "/FPGA-DDR3L/A5": null,
+        "/FPGA-DDR3L/A6": null,
+        "/FPGA-DDR3L/A7": null,
+        "/FPGA-DDR3L/A8": null,
+        "/FPGA-DDR3L/A9": null,
+        "/FPGA-DDR3L/BA0": null,
+        "/FPGA-DDR3L/BA1": null,
+        "/FPGA-DDR3L/BA2": null,
+        "/FPGA-DDR3L/CAS": null,
+        "/FPGA-DDR3L/CKE0": null,
+        "/FPGA-DDR3L/CS0": null,
+        "/FPGA-DDR3L/ODT0": null,
+        "/FPGA-DDR3L/RAS": null,
+        "/FPGA-DDR3L/WE": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 5.08,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 11.186875999999998,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U12 byte0": {
+      "lengthsMm": {
+        "/FPGA-DDR3L/DQ0": 10.274011537017754,
+        "/FPGA-DDR3L/DQ1": 10.879898987322328,
+        "/FPGA-DDR3L/DQ2": 12.205382386916233,
+        "/FPGA-DDR3L/DQ3": 8.811269837220818,
+        "/FPGA-DDR3L/DQ4": 24.848023074035524,
+        "/FPGA-DDR3L/DQ5": 18.84653344821958,
+        "/FPGA-DDR3L/DQ6": 16.3148462530051,
+        "/FPGA-DDR3L/DQ7": 12.452104553208162,
+        "/FPGA-DDR3L/LDM": null,
+        "/FPGA-DDR3L/LDQS_P": null,
+        "/FPGA-DDR3L/LDQS_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 2.54,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 1.9336280000000023,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U12 DQS0": {
+      "lengthsMm": {
+        "/FPGA-DDR3L/LDQS_P": null,
+        "/FPGA-DDR3L/LDQS_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 0.254,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 0.18564000000000114,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U12 byte1": {
+      "lengthsMm": {
+        "/FPGA-DDR3L/DQ8": 31.016698274519072,
+        "/FPGA-DDR3L/DQ9": 38.96399637893368,
+        "/FPGA-DDR3L/DQ10": 26.392029319351717,
+        "/FPGA-DDR3L/DQ11": 12.995630343914558,
+        "/FPGA-DDR3L/DQ12": 30.96079306097469,
+        "/FPGA-DDR3L/DQ13": 32.731847782202614,
+        "/FPGA-DDR3L/DQ14": 24.270797516931502,
+        "/FPGA-DDR3L/DQ15": 12.822807765355977,
+        "/FPGA-DDR3L/UDM": null,
+        "/FPGA-DDR3L/UDQS_P": null,
+        "/FPGA-DDR3L/UDQS_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 2.54,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 3.746264,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U12 DQS1": {
+      "lengthsMm": {
+        "/FPGA-DDR3L/UDQS_P": null,
+        "/FPGA-DDR3L/UDQS_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 0.254,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 0.06017899999999976,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U12 clock": {
+      "lengthsMm": {
+        "/FPGA-DDR3L/CK1_P": null,
+        "/FPGA-DDR3L/CK1_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 0.254,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 0.2164219999999979,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U12 address/command": {
+      "lengthsMm": {
+        "/FPGA-DDR3L/A0": null,
+        "/FPGA-DDR3L/A1": null,
+        "/FPGA-DDR3L/A10": null,
+        "/FPGA-DDR3L/A11": null,
+        "/FPGA-DDR3L/A12": null,
+        "/FPGA-DDR3L/A13": null,
+        "/FPGA-DDR3L/A14": null,
+        "/FPGA-DDR3L/A15": null,
+        "/FPGA-DDR3L/A2": null,
+        "/FPGA-DDR3L/A3": null,
+        "/FPGA-DDR3L/A4": null,
+        "/FPGA-DDR3L/A5": null,
+        "/FPGA-DDR3L/A6": null,
+        "/FPGA-DDR3L/A7": null,
+        "/FPGA-DDR3L/A8": null,
+        "/FPGA-DDR3L/A9": null,
+        "/FPGA-DDR3L/BA0": null,
+        "/FPGA-DDR3L/BA1": null,
+        "/FPGA-DDR3L/BA2": null,
+        "/FPGA-DDR3L/CAS": null,
+        "/FPGA-DDR3L/CKE1": null,
+        "/FPGA-DDR3L/CS1": null,
+        "/FPGA-DDR3L/ODT1": null,
+        "/FPGA-DDR3L/RAS": null,
+        "/FPGA-DDR3L/WE": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 5.08,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 7.410682000000005,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    }
+  },
+  "ddrConstraints": [
+    {
+      "name": "U11 byte0 DQ/DM to DQS (§9.2)",
+      "memoryRef": "U11",
+      "nets": [
+        "/FPGA-DDR3L/DQ0",
+        "/FPGA-DDR3L/DQ1",
+        "/FPGA-DDR3L/DQ2",
+        "/FPGA-DDR3L/DQ3",
+        "/FPGA-DDR3L/DQ4",
+        "/FPGA-DDR3L/DQ5",
+        "/FPGA-DDR3L/DQ6",
+        "/FPGA-DDR3L/DQ7",
+        "/FPGA-DDR3L/LDM",
+        "/FPGA-DDR3L/LDQS_P",
+        "/FPGA-DDR3L/LDQS_N"
+      ],
+      "sourcePath": "FPGA-TN-02038-2.1 page 30",
+      "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+      "severity": "error",
+      "maxLengthSkew": 1.27,
+      "skewReference": "references",
+      "referenceNets": [
+        "/FPGA-DDR3L/LDQS_P",
+        "/FPGA-DDR3L/LDQS_N"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/FPGA-DDR3L/DQ0": 12.472287142747454,
+        "/FPGA-DDR3L/DQ1": 15.535028842544405,
+        "/FPGA-DDR3L/DQ2": 13.10680247411785,
+        "/FPGA-DDR3L/DQ3": 13.740916292848995,
+        "/FPGA-DDR3L/DQ4": 13.116652224137058,
+        "/FPGA-DDR3L/DQ5": 14.735028842544414,
+        "/FPGA-DDR3L/DQ6": 10.853910524340105,
+        "/FPGA-DDR3L/DQ7": 12.97939392393401,
+        "/FPGA-DDR3L/LDM": null,
+        "/FPGA-DDR3L/LDQS_P": null,
+        "/FPGA-DDR3L/LDQS_N": null
+      },
+      "actualMinMm": 10.853910524340105,
+      "actualMaxMm": 15.535028842544405,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/FPGA-DDR3L/DQ0",
+        "/FPGA-DDR3L/DQ1",
+        "/FPGA-DDR3L/DQ2",
+        "/FPGA-DDR3L/DQ3",
+        "/FPGA-DDR3L/DQ4",
+        "/FPGA-DDR3L/DQ5",
+        "/FPGA-DDR3L/DQ6",
+        "/FPGA-DDR3L/DQ7",
+        "/FPGA-DDR3L/LDM",
+        "/FPGA-DDR3L/LDQS_P",
+        "/FPGA-DDR3L/LDQS_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U11 DQS0 pair (§9.7)",
+      "memoryRef": "U11",
+      "nets": [
+        "/FPGA-DDR3L/LDQS_P",
+        "/FPGA-DDR3L/LDQS_N"
+      ],
+      "sourcePath": "FPGA-TN-02038-2.1 page 30",
+      "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+      "severity": "error",
+      "maxLengthSkew": 0.254,
+      "lengthsMm": {
+        "/FPGA-DDR3L/LDQS_P": null,
+        "/FPGA-DDR3L/LDQS_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/FPGA-DDR3L/LDQS_P",
+        "/FPGA-DDR3L/LDQS_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U11 byte1 DQ/DM to DQS (§9.2)",
+      "memoryRef": "U11",
+      "nets": [
+        "/FPGA-DDR3L/DQ8",
+        "/FPGA-DDR3L/DQ9",
+        "/FPGA-DDR3L/DQ10",
+        "/FPGA-DDR3L/DQ11",
+        "/FPGA-DDR3L/DQ12",
+        "/FPGA-DDR3L/DQ13",
+        "/FPGA-DDR3L/DQ14",
+        "/FPGA-DDR3L/DQ15",
+        "/FPGA-DDR3L/UDM",
+        "/FPGA-DDR3L/UDQS_P",
+        "/FPGA-DDR3L/UDQS_N"
+      ],
+      "sourcePath": "FPGA-TN-02038-2.1 page 30",
+      "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+      "severity": "error",
+      "maxLengthSkew": 1.27,
+      "skewReference": "references",
+      "referenceNets": [
+        "/FPGA-DDR3L/UDQS_P",
+        "/FPGA-DDR3L/UDQS_N"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/FPGA-DDR3L/DQ8": 9.409545442950519,
+        "/FPGA-DDR3L/DQ9": 9.391168824543138,
+        "/FPGA-DDR3L/DQ10": 10.846989706509046,
+        "/FPGA-DDR3L/DQ11": 15.650676758562186,
+        "/FPGA-DDR3L/DQ12": 10.678174593052011,
+        "/FPGA-DDR3L/DQ13": 10.014369939800261,
+        "/FPGA-DDR3L/DQ14": 11.809545442950501,
+        "/FPGA-DDR3L/DQ15": 13.726758472565376,
+        "/FPGA-DDR3L/UDM": null,
+        "/FPGA-DDR3L/UDQS_P": null,
+        "/FPGA-DDR3L/UDQS_N": null
+      },
+      "actualMinMm": 9.391168824543138,
+      "actualMaxMm": 15.650676758562186,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/FPGA-DDR3L/DQ8",
+        "/FPGA-DDR3L/DQ9",
+        "/FPGA-DDR3L/DQ10",
+        "/FPGA-DDR3L/DQ11",
+        "/FPGA-DDR3L/DQ12",
+        "/FPGA-DDR3L/DQ13",
+        "/FPGA-DDR3L/DQ14",
+        "/FPGA-DDR3L/DQ15",
+        "/FPGA-DDR3L/UDM",
+        "/FPGA-DDR3L/UDQS_P",
+        "/FPGA-DDR3L/UDQS_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U11 DQS1 pair (§9.7)",
+      "memoryRef": "U11",
+      "nets": [
+        "/FPGA-DDR3L/UDQS_P",
+        "/FPGA-DDR3L/UDQS_N"
+      ],
+      "sourcePath": "FPGA-TN-02038-2.1 page 30",
+      "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+      "severity": "error",
+      "maxLengthSkew": 0.254,
+      "lengthsMm": {
+        "/FPGA-DDR3L/UDQS_P": null,
+        "/FPGA-DDR3L/UDQS_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/FPGA-DDR3L/UDQS_P",
+        "/FPGA-DDR3L/UDQS_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U11 clock pair (§9.11)",
+      "memoryRef": "U11",
+      "nets": [
+        "/FPGA-DDR3L/CK0_P",
+        "/FPGA-DDR3L/CK0_N"
+      ],
+      "sourcePath": "FPGA-TN-02038-2.1 page 30",
+      "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+      "severity": "error",
+      "maxLengthSkew": 0.254,
+      "lengthsMm": {
+        "/FPGA-DDR3L/CK0_P": null,
+        "/FPGA-DDR3L/CK0_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/FPGA-DDR3L/CK0_P",
+        "/FPGA-DDR3L/CK0_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U11 inter-byte DQS (§9.9)",
+      "memoryRef": "U11",
+      "nets": [
+        "/FPGA-DDR3L/LDQS_P",
+        "/FPGA-DDR3L/LDQS_N",
+        "/FPGA-DDR3L/UDQS_P",
+        "/FPGA-DDR3L/UDQS_N"
+      ],
+      "sourcePath": "FPGA-TN-02038-2.1 page 30",
+      "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+      "severity": "error",
+      "maxLengthSkew": 2.54,
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/FPGA-DDR3L/LDQS_P": null,
+        "/FPGA-DDR3L/LDQS_N": null,
+        "/FPGA-DDR3L/UDQS_P": null,
+        "/FPGA-DDR3L/UDQS_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/FPGA-DDR3L/LDQS_P",
+        "/FPGA-DDR3L/LDQS_N",
+        "/FPGA-DDR3L/UDQS_P",
+        "/FPGA-DDR3L/UDQS_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U11 address/command to CK (§9.10)",
+      "memoryRef": "U11",
+      "nets": [
+        "/FPGA-DDR3L/A0",
+        "/FPGA-DDR3L/A1",
+        "/FPGA-DDR3L/A10",
+        "/FPGA-DDR3L/A11",
+        "/FPGA-DDR3L/A12",
+        "/FPGA-DDR3L/A13",
+        "/FPGA-DDR3L/A14",
+        "/FPGA-DDR3L/A15",
+        "/FPGA-DDR3L/A2",
+        "/FPGA-DDR3L/A3",
+        "/FPGA-DDR3L/A4",
+        "/FPGA-DDR3L/A5",
+        "/FPGA-DDR3L/A6",
+        "/FPGA-DDR3L/A7",
+        "/FPGA-DDR3L/A8",
+        "/FPGA-DDR3L/A9",
+        "/FPGA-DDR3L/BA0",
+        "/FPGA-DDR3L/BA1",
+        "/FPGA-DDR3L/BA2",
+        "/FPGA-DDR3L/CAS",
+        "/FPGA-DDR3L/CKE0",
+        "/FPGA-DDR3L/CS0",
+        "/FPGA-DDR3L/ODT0",
+        "/FPGA-DDR3L/RAS",
+        "/FPGA-DDR3L/WE",
+        "/FPGA-DDR3L/CK0_P",
+        "/FPGA-DDR3L/CK0_N"
+      ],
+      "sourcePath": "FPGA-TN-02038-2.1 page 30",
+      "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+      "severity": "error",
+      "maxLengthSkew": 2.54,
+      "skewReference": "references",
+      "referenceNets": [
+        "/FPGA-DDR3L/CK0_P",
+        "/FPGA-DDR3L/CK0_N"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/FPGA-DDR3L/A0": null,
+        "/FPGA-DDR3L/A1": null,
+        "/FPGA-DDR3L/A10": null,
+        "/FPGA-DDR3L/A11": null,
+        "/FPGA-DDR3L/A12": null,
+        "/FPGA-DDR3L/A13": null,
+        "/FPGA-DDR3L/A14": null,
+        "/FPGA-DDR3L/A15": null,
+        "/FPGA-DDR3L/A2": null,
+        "/FPGA-DDR3L/A3": null,
+        "/FPGA-DDR3L/A4": null,
+        "/FPGA-DDR3L/A5": null,
+        "/FPGA-DDR3L/A6": null,
+        "/FPGA-DDR3L/A7": null,
+        "/FPGA-DDR3L/A8": null,
+        "/FPGA-DDR3L/A9": null,
+        "/FPGA-DDR3L/BA0": null,
+        "/FPGA-DDR3L/BA1": null,
+        "/FPGA-DDR3L/BA2": null,
+        "/FPGA-DDR3L/CAS": null,
+        "/FPGA-DDR3L/CKE0": null,
+        "/FPGA-DDR3L/CS0": null,
+        "/FPGA-DDR3L/ODT0": null,
+        "/FPGA-DDR3L/RAS": null,
+        "/FPGA-DDR3L/WE": null,
+        "/FPGA-DDR3L/CK0_P": null,
+        "/FPGA-DDR3L/CK0_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/FPGA-DDR3L/A0",
+        "/FPGA-DDR3L/A1",
+        "/FPGA-DDR3L/A10",
+        "/FPGA-DDR3L/A11",
+        "/FPGA-DDR3L/A12",
+        "/FPGA-DDR3L/A13",
+        "/FPGA-DDR3L/A14",
+        "/FPGA-DDR3L/A15",
+        "/FPGA-DDR3L/A2",
+        "/FPGA-DDR3L/A3",
+        "/FPGA-DDR3L/A4",
+        "/FPGA-DDR3L/A5",
+        "/FPGA-DDR3L/A6",
+        "/FPGA-DDR3L/A7",
+        "/FPGA-DDR3L/A8",
+        "/FPGA-DDR3L/A9",
+        "/FPGA-DDR3L/BA0",
+        "/FPGA-DDR3L/BA1",
+        "/FPGA-DDR3L/BA2",
+        "/FPGA-DDR3L/CAS",
+        "/FPGA-DDR3L/RAS",
+        "/FPGA-DDR3L/WE",
+        "/FPGA-DDR3L/CK0_P",
+        "/FPGA-DDR3L/CK0_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U12 byte0 DQ/DM to DQS (§9.2)",
+      "memoryRef": "U12",
+      "nets": [
+        "/FPGA-DDR3L/DQ0",
+        "/FPGA-DDR3L/DQ1",
+        "/FPGA-DDR3L/DQ2",
+        "/FPGA-DDR3L/DQ3",
+        "/FPGA-DDR3L/DQ4",
+        "/FPGA-DDR3L/DQ5",
+        "/FPGA-DDR3L/DQ6",
+        "/FPGA-DDR3L/DQ7",
+        "/FPGA-DDR3L/LDM",
+        "/FPGA-DDR3L/LDQS_P",
+        "/FPGA-DDR3L/LDQS_N"
+      ],
+      "sourcePath": "FPGA-TN-02038-2.1 page 30",
+      "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+      "severity": "error",
+      "maxLengthSkew": 1.27,
+      "skewReference": "references",
+      "referenceNets": [
+        "/FPGA-DDR3L/LDQS_P",
+        "/FPGA-DDR3L/LDQS_N"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/FPGA-DDR3L/DQ0": 10.274011537017754,
+        "/FPGA-DDR3L/DQ1": 10.879898987322328,
+        "/FPGA-DDR3L/DQ2": 12.205382386916233,
+        "/FPGA-DDR3L/DQ3": 8.811269837220818,
+        "/FPGA-DDR3L/DQ4": 24.848023074035524,
+        "/FPGA-DDR3L/DQ5": 18.84653344821958,
+        "/FPGA-DDR3L/DQ6": 16.3148462530051,
+        "/FPGA-DDR3L/DQ7": 12.452104553208162,
+        "/FPGA-DDR3L/LDM": null,
+        "/FPGA-DDR3L/LDQS_P": null,
+        "/FPGA-DDR3L/LDQS_N": null
+      },
+      "actualMinMm": 8.811269837220818,
+      "actualMaxMm": 24.848023074035524,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/FPGA-DDR3L/DQ0",
+        "/FPGA-DDR3L/DQ1",
+        "/FPGA-DDR3L/DQ2",
+        "/FPGA-DDR3L/DQ3",
+        "/FPGA-DDR3L/DQ4",
+        "/FPGA-DDR3L/DQ5",
+        "/FPGA-DDR3L/DQ6",
+        "/FPGA-DDR3L/DQ7",
+        "/FPGA-DDR3L/LDM",
+        "/FPGA-DDR3L/LDQS_P",
+        "/FPGA-DDR3L/LDQS_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U12 DQS0 pair (§9.7)",
+      "memoryRef": "U12",
+      "nets": [
+        "/FPGA-DDR3L/LDQS_P",
+        "/FPGA-DDR3L/LDQS_N"
+      ],
+      "sourcePath": "FPGA-TN-02038-2.1 page 30",
+      "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+      "severity": "error",
+      "maxLengthSkew": 0.254,
+      "lengthsMm": {
+        "/FPGA-DDR3L/LDQS_P": null,
+        "/FPGA-DDR3L/LDQS_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/FPGA-DDR3L/LDQS_P",
+        "/FPGA-DDR3L/LDQS_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U12 byte1 DQ/DM to DQS (§9.2)",
+      "memoryRef": "U12",
+      "nets": [
+        "/FPGA-DDR3L/DQ8",
+        "/FPGA-DDR3L/DQ9",
+        "/FPGA-DDR3L/DQ10",
+        "/FPGA-DDR3L/DQ11",
+        "/FPGA-DDR3L/DQ12",
+        "/FPGA-DDR3L/DQ13",
+        "/FPGA-DDR3L/DQ14",
+        "/FPGA-DDR3L/DQ15",
+        "/FPGA-DDR3L/UDM",
+        "/FPGA-DDR3L/UDQS_P",
+        "/FPGA-DDR3L/UDQS_N"
+      ],
+      "sourcePath": "FPGA-TN-02038-2.1 page 30",
+      "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+      "severity": "error",
+      "maxLengthSkew": 1.27,
+      "skewReference": "references",
+      "referenceNets": [
+        "/FPGA-DDR3L/UDQS_P",
+        "/FPGA-DDR3L/UDQS_N"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/FPGA-DDR3L/DQ8": 31.016698274519072,
+        "/FPGA-DDR3L/DQ9": 38.96399637893368,
+        "/FPGA-DDR3L/DQ10": 26.392029319351717,
+        "/FPGA-DDR3L/DQ11": 12.995630343914558,
+        "/FPGA-DDR3L/DQ12": 30.96079306097469,
+        "/FPGA-DDR3L/DQ13": 32.731847782202614,
+        "/FPGA-DDR3L/DQ14": 24.270797516931502,
+        "/FPGA-DDR3L/DQ15": 12.822807765355977,
+        "/FPGA-DDR3L/UDM": null,
+        "/FPGA-DDR3L/UDQS_P": null,
+        "/FPGA-DDR3L/UDQS_N": null
+      },
+      "actualMinMm": 12.822807765355977,
+      "actualMaxMm": 38.96399637893368,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/FPGA-DDR3L/DQ8",
+        "/FPGA-DDR3L/DQ9",
+        "/FPGA-DDR3L/DQ10",
+        "/FPGA-DDR3L/DQ11",
+        "/FPGA-DDR3L/DQ12",
+        "/FPGA-DDR3L/DQ13",
+        "/FPGA-DDR3L/DQ14",
+        "/FPGA-DDR3L/DQ15",
+        "/FPGA-DDR3L/UDM",
+        "/FPGA-DDR3L/UDQS_P",
+        "/FPGA-DDR3L/UDQS_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U12 DQS1 pair (§9.7)",
+      "memoryRef": "U12",
+      "nets": [
+        "/FPGA-DDR3L/UDQS_P",
+        "/FPGA-DDR3L/UDQS_N"
+      ],
+      "sourcePath": "FPGA-TN-02038-2.1 page 30",
+      "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+      "severity": "error",
+      "maxLengthSkew": 0.254,
+      "lengthsMm": {
+        "/FPGA-DDR3L/UDQS_P": null,
+        "/FPGA-DDR3L/UDQS_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/FPGA-DDR3L/UDQS_P",
+        "/FPGA-DDR3L/UDQS_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U12 clock pair (§9.11)",
+      "memoryRef": "U12",
+      "nets": [
+        "/FPGA-DDR3L/CK1_P",
+        "/FPGA-DDR3L/CK1_N"
+      ],
+      "sourcePath": "FPGA-TN-02038-2.1 page 30",
+      "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+      "severity": "error",
+      "maxLengthSkew": 0.254,
+      "lengthsMm": {
+        "/FPGA-DDR3L/CK1_P": null,
+        "/FPGA-DDR3L/CK1_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/FPGA-DDR3L/CK1_P",
+        "/FPGA-DDR3L/CK1_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U12 inter-byte DQS (§9.9)",
+      "memoryRef": "U12",
+      "nets": [
+        "/FPGA-DDR3L/LDQS_P",
+        "/FPGA-DDR3L/LDQS_N",
+        "/FPGA-DDR3L/UDQS_P",
+        "/FPGA-DDR3L/UDQS_N"
+      ],
+      "sourcePath": "FPGA-TN-02038-2.1 page 30",
+      "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+      "severity": "error",
+      "maxLengthSkew": 2.54,
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/FPGA-DDR3L/LDQS_P": null,
+        "/FPGA-DDR3L/LDQS_N": null,
+        "/FPGA-DDR3L/UDQS_P": null,
+        "/FPGA-DDR3L/UDQS_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/FPGA-DDR3L/LDQS_P",
+        "/FPGA-DDR3L/LDQS_N",
+        "/FPGA-DDR3L/UDQS_P",
+        "/FPGA-DDR3L/UDQS_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U12 address/command to CK (§9.10)",
+      "memoryRef": "U12",
+      "nets": [
+        "/FPGA-DDR3L/A0",
+        "/FPGA-DDR3L/A1",
+        "/FPGA-DDR3L/A10",
+        "/FPGA-DDR3L/A11",
+        "/FPGA-DDR3L/A12",
+        "/FPGA-DDR3L/A13",
+        "/FPGA-DDR3L/A14",
+        "/FPGA-DDR3L/A15",
+        "/FPGA-DDR3L/A2",
+        "/FPGA-DDR3L/A3",
+        "/FPGA-DDR3L/A4",
+        "/FPGA-DDR3L/A5",
+        "/FPGA-DDR3L/A6",
+        "/FPGA-DDR3L/A7",
+        "/FPGA-DDR3L/A8",
+        "/FPGA-DDR3L/A9",
+        "/FPGA-DDR3L/BA0",
+        "/FPGA-DDR3L/BA1",
+        "/FPGA-DDR3L/BA2",
+        "/FPGA-DDR3L/CAS",
+        "/FPGA-DDR3L/CKE1",
+        "/FPGA-DDR3L/CS1",
+        "/FPGA-DDR3L/ODT1",
+        "/FPGA-DDR3L/RAS",
+        "/FPGA-DDR3L/WE",
+        "/FPGA-DDR3L/CK1_P",
+        "/FPGA-DDR3L/CK1_N"
+      ],
+      "sourcePath": "FPGA-TN-02038-2.1 page 30",
+      "sourceUrl": "https://www.latticesemi.com/api/document/download?id=50482#page=30",
+      "severity": "error",
+      "maxLengthSkew": 2.54,
+      "skewReference": "references",
+      "referenceNets": [
+        "/FPGA-DDR3L/CK1_P",
+        "/FPGA-DDR3L/CK1_N"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/FPGA-DDR3L/A0": null,
+        "/FPGA-DDR3L/A1": null,
+        "/FPGA-DDR3L/A10": null,
+        "/FPGA-DDR3L/A11": null,
+        "/FPGA-DDR3L/A12": null,
+        "/FPGA-DDR3L/A13": null,
+        "/FPGA-DDR3L/A14": null,
+        "/FPGA-DDR3L/A15": null,
+        "/FPGA-DDR3L/A2": null,
+        "/FPGA-DDR3L/A3": null,
+        "/FPGA-DDR3L/A4": null,
+        "/FPGA-DDR3L/A5": null,
+        "/FPGA-DDR3L/A6": null,
+        "/FPGA-DDR3L/A7": null,
+        "/FPGA-DDR3L/A8": null,
+        "/FPGA-DDR3L/A9": null,
+        "/FPGA-DDR3L/BA0": null,
+        "/FPGA-DDR3L/BA1": null,
+        "/FPGA-DDR3L/BA2": null,
+        "/FPGA-DDR3L/CAS": null,
+        "/FPGA-DDR3L/CKE1": null,
+        "/FPGA-DDR3L/CS1": null,
+        "/FPGA-DDR3L/ODT1": null,
+        "/FPGA-DDR3L/RAS": null,
+        "/FPGA-DDR3L/WE": null,
+        "/FPGA-DDR3L/CK1_P": null,
+        "/FPGA-DDR3L/CK1_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/FPGA-DDR3L/A0",
+        "/FPGA-DDR3L/A1",
+        "/FPGA-DDR3L/A10",
+        "/FPGA-DDR3L/A11",
+        "/FPGA-DDR3L/A12",
+        "/FPGA-DDR3L/A13",
+        "/FPGA-DDR3L/A14",
+        "/FPGA-DDR3L/A15",
+        "/FPGA-DDR3L/A2",
+        "/FPGA-DDR3L/A3",
+        "/FPGA-DDR3L/A4",
+        "/FPGA-DDR3L/A5",
+        "/FPGA-DDR3L/A6",
+        "/FPGA-DDR3L/A7",
+        "/FPGA-DDR3L/A8",
+        "/FPGA-DDR3L/A9",
+        "/FPGA-DDR3L/BA0",
+        "/FPGA-DDR3L/BA1",
+        "/FPGA-DDR3L/BA2",
+        "/FPGA-DDR3L/CAS",
+        "/FPGA-DDR3L/RAS",
+        "/FPGA-DDR3L/WE",
+        "/FPGA-DDR3L/CK1_P",
+        "/FPGA-DDR3L/CK1_N"
+      ],
+      "status": "incomplete"
+    }
+  ],
+  "ddrConstraintNotes": [
+    "The pinned reference files declare no numeric DDR length/skew target. No hardware maximum is inferred from an absent optional field; original-copper preservation is benchmarked separately.",
+    "ECP5 guide §9 checks trace matching against both strobe/clock conductors. Relative and overlapping inter-group requirements are assessed only; Core has no equivalent reference-net tuning option. Via-count/stackup and non-skew hardware requirements are outside these planar checks."
+  ],
+  "ddrRoutingTargets": [
+    {
+      "name": "DDR_original_U11_address_command",
+      "group": "remaining",
+      "connections": [
+        ".U4 > .pin116",
+        ".U4 > .pin178",
+        ".U4 > .pin198"
+      ],
+      "minLength": 33.534955999999994,
+      "maxLengthSkew": 11.186876999999997
+    },
+    {
+      "name": "DDR_original_U12_address_command",
+      "group": "remaining",
+      "connections": [
+        ".U4 > .pin176",
+        ".U4 > .pin174",
+        ".U4 > .pin155"
+      ],
+      "minLength": 37.952725,
+      "maxLengthSkew": 7.410683000000005
+    },
+    {
+      "name": "DDR_original_U11_byte0",
+      "group": "byte0",
+      "connections": [
+        ".U11 > .pin27",
+        ".U11 > .pin34",
+        ".U11 > .pin32",
+        ".U11 > .pin35",
+        ".U11 > .pin45",
+        ".U11 > .pin47",
+        ".U11 > .pin38",
+        ".U11 > .pin46"
+      ]
+    },
+    {
+      "name": "DDR_original_U11_byte1",
+      "group": "byte1",
+      "connections": [
+        ".U11 > .pin17",
+        ".U11 > .pin14",
+        ".U11 > .pin4",
+        ".U11 > .pin2",
+        ".U11 > .pin11",
+        ".U11 > .pin3",
+        ".U11 > .pin22",
+        ".U11 > .pin15"
+      ]
+    }
+  ],
+  "ddrLaneAudit": {
+    "lanes": [
+      {
+        "group": "U11 byte0",
+        "signals": [
+          "/FPGA-DDR3L/DQ0",
+          "/FPGA-DDR3L/DQ1",
+          "/FPGA-DDR3L/DQ2",
+          "/FPGA-DDR3L/DQ3",
+          "/FPGA-DDR3L/DQ4",
+          "/FPGA-DDR3L/DQ5",
+          "/FPGA-DDR3L/DQ6",
+          "/FPGA-DDR3L/DQ7",
+          "/FPGA-DDR3L/LDM",
+          "/FPGA-DDR3L/LDQS_P",
+          "/FPGA-DDR3L/LDQS_N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U11 byte0 DQ/DM to DQS (§9.2)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 1.27,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U11 DQS0",
+        "signals": [
+          "/FPGA-DDR3L/LDQS_P",
+          "/FPGA-DDR3L/LDQS_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U11 byte0 DQ/DM to DQS (§9.2)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 1.27,
+            "unit": "mm"
+          },
+          {
+            "name": "U11 DQS0 pair (§9.7)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.254,
+            "unit": "mm"
+          },
+          {
+            "name": "U11 inter-byte DQS (§9.9)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 2.54,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U11 byte1",
+        "signals": [
+          "/FPGA-DDR3L/DQ8",
+          "/FPGA-DDR3L/DQ9",
+          "/FPGA-DDR3L/DQ10",
+          "/FPGA-DDR3L/DQ11",
+          "/FPGA-DDR3L/DQ12",
+          "/FPGA-DDR3L/DQ13",
+          "/FPGA-DDR3L/DQ14",
+          "/FPGA-DDR3L/DQ15",
+          "/FPGA-DDR3L/UDM",
+          "/FPGA-DDR3L/UDQS_P",
+          "/FPGA-DDR3L/UDQS_N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U11 byte1 DQ/DM to DQS (§9.2)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 1.27,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U11 DQS1",
+        "signals": [
+          "/FPGA-DDR3L/UDQS_P",
+          "/FPGA-DDR3L/UDQS_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U11 byte1 DQ/DM to DQS (§9.2)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 1.27,
+            "unit": "mm"
+          },
+          {
+            "name": "U11 DQS1 pair (§9.7)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.254,
+            "unit": "mm"
+          },
+          {
+            "name": "U11 inter-byte DQS (§9.9)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 2.54,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U11 clock",
+        "signals": [
+          "/FPGA-DDR3L/CK0_P",
+          "/FPGA-DDR3L/CK0_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U11 clock pair (§9.11)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.254,
+            "unit": "mm"
+          },
+          {
+            "name": "U11 address/command to CK (§9.10)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 2.54,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U11 address/command",
+        "signals": [
+          "/FPGA-DDR3L/A0",
+          "/FPGA-DDR3L/A1",
+          "/FPGA-DDR3L/A10",
+          "/FPGA-DDR3L/A11",
+          "/FPGA-DDR3L/A12",
+          "/FPGA-DDR3L/A13",
+          "/FPGA-DDR3L/A14",
+          "/FPGA-DDR3L/A15",
+          "/FPGA-DDR3L/A2",
+          "/FPGA-DDR3L/A3",
+          "/FPGA-DDR3L/A4",
+          "/FPGA-DDR3L/A5",
+          "/FPGA-DDR3L/A6",
+          "/FPGA-DDR3L/A7",
+          "/FPGA-DDR3L/A8",
+          "/FPGA-DDR3L/A9",
+          "/FPGA-DDR3L/BA0",
+          "/FPGA-DDR3L/BA1",
+          "/FPGA-DDR3L/BA2",
+          "/FPGA-DDR3L/CAS",
+          "/FPGA-DDR3L/CKE0",
+          "/FPGA-DDR3L/CS0",
+          "/FPGA-DDR3L/ODT0",
+          "/FPGA-DDR3L/RAS",
+          "/FPGA-DDR3L/WE"
+        ],
+        "requirement": "Address/control to associated CK",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U11 address/command to CK (§9.10)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 2.54,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U12 byte0",
+        "signals": [
+          "/FPGA-DDR3L/DQ0",
+          "/FPGA-DDR3L/DQ1",
+          "/FPGA-DDR3L/DQ2",
+          "/FPGA-DDR3L/DQ3",
+          "/FPGA-DDR3L/DQ4",
+          "/FPGA-DDR3L/DQ5",
+          "/FPGA-DDR3L/DQ6",
+          "/FPGA-DDR3L/DQ7",
+          "/FPGA-DDR3L/LDM",
+          "/FPGA-DDR3L/LDQS_P",
+          "/FPGA-DDR3L/LDQS_N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U12 byte0 DQ/DM to DQS (§9.2)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 1.27,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U12 DQS0",
+        "signals": [
+          "/FPGA-DDR3L/LDQS_P",
+          "/FPGA-DDR3L/LDQS_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U12 byte0 DQ/DM to DQS (§9.2)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 1.27,
+            "unit": "mm"
+          },
+          {
+            "name": "U12 DQS0 pair (§9.7)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.254,
+            "unit": "mm"
+          },
+          {
+            "name": "U12 inter-byte DQS (§9.9)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 2.54,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U12 byte1",
+        "signals": [
+          "/FPGA-DDR3L/DQ8",
+          "/FPGA-DDR3L/DQ9",
+          "/FPGA-DDR3L/DQ10",
+          "/FPGA-DDR3L/DQ11",
+          "/FPGA-DDR3L/DQ12",
+          "/FPGA-DDR3L/DQ13",
+          "/FPGA-DDR3L/DQ14",
+          "/FPGA-DDR3L/DQ15",
+          "/FPGA-DDR3L/UDM",
+          "/FPGA-DDR3L/UDQS_P",
+          "/FPGA-DDR3L/UDQS_N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U12 byte1 DQ/DM to DQS (§9.2)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 1.27,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U12 DQS1",
+        "signals": [
+          "/FPGA-DDR3L/UDQS_P",
+          "/FPGA-DDR3L/UDQS_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U12 byte1 DQ/DM to DQS (§9.2)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 1.27,
+            "unit": "mm"
+          },
+          {
+            "name": "U12 DQS1 pair (§9.7)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.254,
+            "unit": "mm"
+          },
+          {
+            "name": "U12 inter-byte DQS (§9.9)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 2.54,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U12 clock",
+        "signals": [
+          "/FPGA-DDR3L/CK1_P",
+          "/FPGA-DDR3L/CK1_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U12 clock pair (§9.11)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.254,
+            "unit": "mm"
+          },
+          {
+            "name": "U12 address/command to CK (§9.10)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 2.54,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U12 address/command",
+        "signals": [
+          "/FPGA-DDR3L/A0",
+          "/FPGA-DDR3L/A1",
+          "/FPGA-DDR3L/A10",
+          "/FPGA-DDR3L/A11",
+          "/FPGA-DDR3L/A12",
+          "/FPGA-DDR3L/A13",
+          "/FPGA-DDR3L/A14",
+          "/FPGA-DDR3L/A15",
+          "/FPGA-DDR3L/A2",
+          "/FPGA-DDR3L/A3",
+          "/FPGA-DDR3L/A4",
+          "/FPGA-DDR3L/A5",
+          "/FPGA-DDR3L/A6",
+          "/FPGA-DDR3L/A7",
+          "/FPGA-DDR3L/A8",
+          "/FPGA-DDR3L/A9",
+          "/FPGA-DDR3L/BA0",
+          "/FPGA-DDR3L/BA1",
+          "/FPGA-DDR3L/BA2",
+          "/FPGA-DDR3L/CAS",
+          "/FPGA-DDR3L/CKE1",
+          "/FPGA-DDR3L/CS1",
+          "/FPGA-DDR3L/ODT1",
+          "/FPGA-DDR3L/RAS",
+          "/FPGA-DDR3L/WE"
+        ],
+        "requirement": "Address/control to associated CK",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U12 address/command to CK (§9.10)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 2.54,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      }
+    ],
+    "relationships": [
+      {
+        "memory": "U11",
+        "relationship": "Between byte strobes",
+        "decision": "Apply ECP5 §9.9 inter-byte DQS matching, 2.54 mm."
+      },
+      {
+        "memory": "U11",
+        "relationship": "DQS to clock",
+        "decision": "No separate DQS-to-CK cap added: the reference does not publish one."
+      },
+      {
+        "memory": "U12",
+        "relationship": "Between byte strobes",
+        "decision": "Apply ECP5 §9.9 inter-byte DQS matching, 2.54 mm."
+      },
+      {
+        "memory": "U12",
+        "relationship": "DQS to clock",
+        "decision": "No separate DQS-to-CK cap added: the reference does not publish one."
+      }
+    ],
+    "excludedSignals": [
+      {
+        "signal": "/FPGA-DDR3L/RST",
+        "decision": "Asynchronous RESET: no new lane-skew limit; retain only any explicit original-project rule",
+        "originalChecks": []
+      }
+    ]
+  }
+}
