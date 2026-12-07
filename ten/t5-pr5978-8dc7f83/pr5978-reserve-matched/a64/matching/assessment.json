@@ -1,0 +1,1672 @@
+{
+  "requestedNets": 77,
+  "connectedNets": 11,
+  "unconnectedNets": [
+    "/S0SA0",
+    "/S0SA1",
+    "/S0SA10",
+    "/S0SA11",
+    "/S0SA12",
+    "/S0SA13",
+    "/S0SA14",
+    "/S0SA15",
+    "/S0SA2",
+    "/S0SA3",
+    "/S0SA4",
+    "/S0SA5",
+    "/S0SA6",
+    "/S0SA7",
+    "/S0SA8",
+    "/S0SA9",
+    "/S0SBA0",
+    "/S0SBA1",
+    "/S0SBA2",
+    "/S0SCAS",
+    "/S0SCKE0",
+    "/S0SCKE1",
+    "/S0SCK_N",
+    "/S0SCK_P",
+    "/S0SCS0",
+    "/S0SCS1",
+    "/S0SDQ10",
+    "/S0SDQ11",
+    "/S0SDQ12",
+    "/S0SDQ13",
+    "/S0SDQ14",
+    "/S0SDQ15",
+    "/S0SDQ16",
+    "/S0SDQ17",
+    "/S0SDQ18",
+    "/S0SDQ19",
+    "/S0SDQ20",
+    "/S0SDQ21",
+    "/S0SDQ22",
+    "/S0SDQ23",
+    "/S0SDQ24",
+    "/S0SDQ25",
+    "/S0SDQ26",
+    "/S0SDQ27",
+    "/S0SDQ28",
+    "/S0SDQ29",
+    "/S0SDQ30",
+    "/S0SDQ31",
+    "/S0SDQ8",
+    "/S0SDQ9",
+    "/S0SDQM1",
+    "/S0SDQM2",
+    "/S0SDQM3",
+    "/S0SDQS1_N",
+    "/S0SDQS1_P",
+    "/S0SDQS2_N",
+    "/S0SDQS2_P",
+    "/S0SDQS3_N",
+    "/S0SDQS3_P",
+    "/S0SODT0",
+    "/S0SODT1",
+    "/S0SRAS",
+    "/S0SRST",
+    "/S0SWE",
+    "Net-(R3-Pad2)",
+    "Net-(R4-Pad2)"
+  ],
+  "pcbTraces": 11,
+  "vias": 22,
+  "wireLengthMm": 231.24897399998872,
+  "findings": {
+    "missing_traces": 0,
+    "disconnected_ports": 166,
+    "trace_overlap": 0,
+    "pad_trace": 0,
+    "via_trace": 0,
+    "via_pad": 0,
+    "via_spacing": 0,
+    "contiguous": 0,
+    "via_in_pad": 0,
+    "hole_trace": 0,
+    "width": 0,
+    "ddr_constraints": 0,
+    "ddr_matching": 0,
+    "ddr_package_matching": 0,
+    "ddr_delay_matching": 0
+  },
+  "geometryErrors": [],
+  "validationMs": 411.49629500000003,
+  "ddrSkew": {
+    "U2 byte0": {
+      "lengthsMm": {
+        "/S0SDQ4": 21.022634000000032,
+        "/S0SDQ0": 21.022634000000206,
+        "/S0SDQ2": 21.02263400000004,
+        "/S0SDQ7": 21.022634000000238,
+        "/S0SDQ5": 21.022633999999993,
+        "/S0SDQ6": 21.022634000001762,
+        "/S0SDQ1": 21.02263400000002,
+        "/S0SDQ3": 21.022633999999975,
+        "/S0SDQM0": 21.022633999999982,
+        "/S0SDQS0_P": 21.02263399999331,
+        "/S0SDQS0_N": 21.022634
+      },
+      "minLengthMm": 21.02263399999331,
+      "maxLengthMm": 21.022634000001762,
+      "skewMm": 8.451905841866392e-12,
+      "maxSkewMm": 3.790582,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 1.9745859999999986,
+      "referenceDeltaMm": -1.9745859999915467,
+      "matchingStatus": "preserved"
+    },
+    "U2 DQS0": {
+      "lengthsMm": {
+        "/S0SDQS0_P": 21.02263399999331,
+        "/S0SDQS0_N": 21.022634
+      },
+      "minLengthMm": 21.02263399999331,
+      "maxLengthMm": 21.022634,
+      "skewMm": 6.689759857181343e-12,
+      "maxSkewMm": 1.974587,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 1.9745859999999986,
+      "referenceDeltaMm": -1.9745859999933089,
+      "matchingStatus": "preserved"
+    },
+    "U2 byte1": {
+      "lengthsMm": {
+        "/S0SDQ11": null,
+        "/S0SDQ14": null,
+        "/S0SDQ9": null,
+        "/S0SDQ13": null,
+        "/S0SDQ8": null,
+        "/S0SDQ15": null,
+        "/S0SDQ10": null,
+        "/S0SDQ12": null,
+        "/S0SDQM1": null,
+        "/S0SDQS1_P": null,
+        "/S0SDQS1_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 1.107596,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 0.553796000000002,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U2 DQS1": {
+      "lengthsMm": {
+        "/S0SDQS1_P": null,
+        "/S0SDQS1_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 0.054759,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 0.05475799999999964,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U2 clock": {
+      "lengthsMm": {
+        "/S0SCK_P": null,
+        "/S0SCK_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 0.018126,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 0.04518300000000153,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U2 address/command": {
+      "lengthsMm": {
+        "/S0SA0": null,
+        "/S0SA1": null,
+        "/S0SA10": null,
+        "/S0SA11": null,
+        "/S0SA12": null,
+        "/S0SA13": null,
+        "/S0SA14": null,
+        "/S0SA15": null,
+        "/S0SA2": null,
+        "/S0SA3": null,
+        "/S0SA4": null,
+        "/S0SA5": null,
+        "/S0SA6": null,
+        "/S0SA7": null,
+        "/S0SA8": null,
+        "/S0SA9": null,
+        "/S0SBA0": null,
+        "/S0SBA1": null,
+        "/S0SBA2": null,
+        "/S0SCAS": null,
+        "/S0SCKE0": null,
+        "/S0SCKE1": null,
+        "/S0SCS0": null,
+        "/S0SCS1": null,
+        "/S0SODT0": null,
+        "/S0SODT1": null,
+        "/S0SRAS": null,
+        "/S0SWE": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 3.118292,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 4.110175999999999,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U3 byte0": {
+      "lengthsMm": {
+        "/S0SDQ22": null,
+        "/S0SDQ16": null,
+        "/S0SDQ21": null,
+        "/S0SDQ19": null,
+        "/S0SDQ20": null,
+        "/S0SDQ17": null,
+        "/S0SDQ23": null,
+        "/S0SDQ18": null,
+        "/S0SDQM2": null,
+        "/S0SDQS2_P": null,
+        "/S0SDQS2_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 2.97134,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 1.4856680000000004,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U3 DQS0": {
+      "lengthsMm": {
+        "/S0SDQS2_P": null,
+        "/S0SDQS2_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 0.005948,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 0.005946000000001561,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U3 byte1": {
+      "lengthsMm": {
+        "/S0SDQ26": null,
+        "/S0SDQ29": null,
+        "/S0SDQ25": null,
+        "/S0SDQ31": null,
+        "/S0SDQ24": null,
+        "/S0SDQ30": null,
+        "/S0SDQ27": null,
+        "/S0SDQ28": null,
+        "/S0SDQM3": null,
+        "/S0SDQS3_P": null,
+        "/S0SDQS3_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 1.960692,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 0.9803449999999998,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U3 DQS1": {
+      "lengthsMm": {
+        "/S0SDQS3_P": null,
+        "/S0SDQS3_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 0.001616,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 0.0016140000000000043,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U3 clock": {
+      "lengthsMm": {
+        "/S0SCK_P": null,
+        "/S0SCK_N": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 0.018126,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 0.018124999999997726,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    },
+    "U3 address/command": {
+      "lengthsMm": {
+        "/S0SA0": null,
+        "/S0SA1": null,
+        "/S0SA10": null,
+        "/S0SA11": null,
+        "/S0SA12": null,
+        "/S0SA13": null,
+        "/S0SA14": null,
+        "/S0SA15": null,
+        "/S0SA2": null,
+        "/S0SA3": null,
+        "/S0SA4": null,
+        "/S0SA5": null,
+        "/S0SA6": null,
+        "/S0SA7": null,
+        "/S0SA8": null,
+        "/S0SA9": null,
+        "/S0SBA0": null,
+        "/S0SBA1": null,
+        "/S0SBA2": null,
+        "/S0SCAS": null,
+        "/S0SCKE0": null,
+        "/S0SCKE1": null,
+        "/S0SCS0": null,
+        "/S0SCS1": null,
+        "/S0SODT0": null,
+        "/S0SODT1": null,
+        "/S0SRAS": null,
+        "/S0SWE": null
+      },
+      "minLengthMm": null,
+      "maxLengthMm": null,
+      "skewMm": null,
+      "maxSkewMm": 3.118292,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 2.9508010000000056,
+      "referenceDeltaMm": null,
+      "matchingStatus": "incomplete"
+    }
+  },
+  "ddrConstraints": [
+    {
+      "name": "U2/U3 clock branch matching (Allwinner)",
+      "nets": [
+        "/S0SCK_N",
+        "/S0SCK_P"
+      ],
+      "memoryRefs": [
+        "U2",
+        "U3"
+      ],
+      "skewReference": "memory_endpoints",
+      "maxLengthSkew": 1.27,
+      "skewComparison": "lt",
+      "assessmentOnly": true,
+      "severity": "error",
+      "sourcePath": "A64 PCB Layout Guide V1.0 page 20",
+      "sourceUrl": "https://www.scribd.com/document/473702324/A64-PCB-Layout-Guide-V1-0-pdf",
+      "lengthsMm": {
+        "U2:/S0SCK_N": null,
+        "U3:/S0SCK_N": null,
+        "U2:/S0SCK_P": null,
+        "U3:/S0SCK_P": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/S0SCK_N",
+        "/S0SCK_P"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U2/U3 address/command branch matching (Allwinner)",
+      "nets": [
+        "/S0SA0",
+        "/S0SA1",
+        "/S0SA10",
+        "/S0SA11",
+        "/S0SA12",
+        "/S0SA13",
+        "/S0SA14",
+        "/S0SA15",
+        "/S0SA2",
+        "/S0SA3",
+        "/S0SA4",
+        "/S0SA5",
+        "/S0SA6",
+        "/S0SA7",
+        "/S0SA8",
+        "/S0SA9",
+        "/S0SBA0",
+        "/S0SBA1",
+        "/S0SBA2",
+        "/S0SCAS",
+        "/S0SCKE0",
+        "/S0SCKE1",
+        "/S0SCS0",
+        "/S0SCS1",
+        "/S0SODT0",
+        "/S0SODT1",
+        "/S0SRAS",
+        "/S0SWE"
+      ],
+      "memoryRefs": [
+        "U2",
+        "U3"
+      ],
+      "skewReference": "memory_endpoints",
+      "maxLengthSkew": 1.27,
+      "skewComparison": "lt",
+      "assessmentOnly": true,
+      "severity": "error",
+      "sourcePath": "A64 PCB Layout Guide V1.0 page 21",
+      "sourceUrl": "https://www.scribd.com/document/473702324/A64-PCB-Layout-Guide-V1-0-pdf",
+      "lengthsMm": {
+        "U2:/S0SA0": null,
+        "U3:/S0SA0": null,
+        "U2:/S0SA1": null,
+        "U3:/S0SA1": null,
+        "U2:/S0SA10": null,
+        "U3:/S0SA10": null,
+        "U2:/S0SA11": null,
+        "U3:/S0SA11": null,
+        "U2:/S0SA12": null,
+        "U3:/S0SA12": null,
+        "U2:/S0SA13": null,
+        "U3:/S0SA13": null,
+        "U2:/S0SA14": null,
+        "U3:/S0SA14": null,
+        "U2:/S0SA15": null,
+        "U3:/S0SA15": null,
+        "U2:/S0SA2": null,
+        "U3:/S0SA2": null,
+        "U2:/S0SA3": null,
+        "U3:/S0SA3": null,
+        "U2:/S0SA4": null,
+        "U3:/S0SA4": null,
+        "U2:/S0SA5": null,
+        "U3:/S0SA5": null,
+        "U2:/S0SA6": null,
+        "U3:/S0SA6": null,
+        "U2:/S0SA7": null,
+        "U3:/S0SA7": null,
+        "U2:/S0SA8": null,
+        "U3:/S0SA8": null,
+        "U2:/S0SA9": null,
+        "U3:/S0SA9": null,
+        "U2:/S0SBA0": null,
+        "U3:/S0SBA0": null,
+        "U2:/S0SBA1": null,
+        "U3:/S0SBA1": null,
+        "U2:/S0SBA2": null,
+        "U3:/S0SBA2": null,
+        "U2:/S0SCAS": null,
+        "U3:/S0SCAS": null,
+        "U2:/S0SCKE0": null,
+        "U3:/S0SCKE0": null,
+        "U2:/S0SCKE1": null,
+        "U3:/S0SCKE1": null,
+        "U2:/S0SCS0": null,
+        "U3:/S0SCS0": null,
+        "U2:/S0SCS1": null,
+        "U3:/S0SCS1": null,
+        "U2:/S0SODT0": null,
+        "U3:/S0SODT0": null,
+        "U2:/S0SODT1": null,
+        "U3:/S0SODT1": null,
+        "U2:/S0SRAS": null,
+        "U3:/S0SRAS": null,
+        "U2:/S0SWE": null,
+        "U3:/S0SWE": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/S0SA0",
+        "/S0SA1",
+        "/S0SA10",
+        "/S0SA11",
+        "/S0SA12",
+        "/S0SA13",
+        "/S0SA14",
+        "/S0SA15",
+        "/S0SA2",
+        "/S0SA3",
+        "/S0SA4",
+        "/S0SA5",
+        "/S0SA6",
+        "/S0SA7",
+        "/S0SA8",
+        "/S0SA9",
+        "/S0SBA0",
+        "/S0SBA1",
+        "/S0SBA2",
+        "/S0SCAS",
+        "/S0SCKE0",
+        "/S0SCKE1",
+        "/S0SCS0",
+        "/S0SCS1",
+        "/S0SODT0",
+        "/S0SODT1",
+        "/S0SRAS",
+        "/S0SWE"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U2 byte0 DQ/DM to DQS (original matching)",
+      "nets": [
+        "/S0SDQ4",
+        "/S0SDQ0",
+        "/S0SDQ2",
+        "/S0SDQ7",
+        "/S0SDQ5",
+        "/S0SDQ6",
+        "/S0SDQ1",
+        "/S0SDQ3",
+        "/S0SDQM0",
+        "/S0SDQS0_P",
+        "/S0SDQS0_N"
+      ],
+      "memoryRef": "U2",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "HARDWARE/A64-OLinuXino/1. Latest hardware revision/A64-OLinuXino hardware revision H/A64-OlinuXino_Rev_H.kicad_pcb",
+      "sourceSha256": "3acf7af7d39d54ba87343845d78851b0245a6290841cb463c42c7e41696404f4",
+      "severity": "error",
+      "maxLengthSkew": 1.895291,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "skewReference": "references",
+      "referenceNets": [
+        "/S0SDQS0_P",
+        "/S0SDQS0_N"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/S0SDQ4": 21.022634000000032,
+        "/S0SDQ0": 21.022634000000206,
+        "/S0SDQ2": 21.02263400000004,
+        "/S0SDQ7": 21.022634000000238,
+        "/S0SDQ5": 21.022633999999993,
+        "/S0SDQ6": 21.022634000001762,
+        "/S0SDQ1": 21.02263400000002,
+        "/S0SDQ3": 21.022633999999975,
+        "/S0SDQM0": 21.022633999999982,
+        "/S0SDQS0_P": 21.02263399999331,
+        "/S0SDQS0_N": 21.022634
+      },
+      "actualMinMm": 21.02263399999331,
+      "actualMaxMm": 21.022634000001762,
+      "actualSkewMm": 8.451905841866392e-12,
+      "marginMm": 1.8952909999915482,
+      "routerSkippedNets": [],
+      "status": "met"
+    },
+    {
+      "name": "U2 DQS0 pair (original matching)",
+      "nets": [
+        "/S0SDQS0_P",
+        "/S0SDQS0_N"
+      ],
+      "memoryRef": "U2",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "HARDWARE/A64-OLinuXino/1. Latest hardware revision/A64-OLinuXino hardware revision H/A64-OlinuXino_Rev_H.kicad_pcb",
+      "sourceSha256": "3acf7af7d39d54ba87343845d78851b0245a6290841cb463c42c7e41696404f4",
+      "severity": "error",
+      "maxLengthSkew": 1.974587,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "lengthsMm": {
+        "/S0SDQS0_P": 21.02263399999331,
+        "/S0SDQS0_N": 21.022634
+      },
+      "actualMinMm": 21.02263399999331,
+      "actualMaxMm": 21.022634,
+      "actualSkewMm": 6.689759857181343e-12,
+      "marginMm": 1.9745869999933103,
+      "routerSkippedNets": [],
+      "status": "met"
+    },
+    {
+      "name": "U2 byte1 DQ/DM to DQS (original matching)",
+      "nets": [
+        "/S0SDQ11",
+        "/S0SDQ14",
+        "/S0SDQ9",
+        "/S0SDQ13",
+        "/S0SDQ8",
+        "/S0SDQ15",
+        "/S0SDQ10",
+        "/S0SDQ12",
+        "/S0SDQM1",
+        "/S0SDQS1_P",
+        "/S0SDQS1_N"
+      ],
+      "memoryRef": "U2",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "HARDWARE/A64-OLinuXino/1. Latest hardware revision/A64-OLinuXino hardware revision H/A64-OlinuXino_Rev_H.kicad_pcb",
+      "sourceSha256": "3acf7af7d39d54ba87343845d78851b0245a6290841cb463c42c7e41696404f4",
+      "severity": "error",
+      "maxLengthSkew": 0.553798,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "skewReference": "references",
+      "referenceNets": [
+        "/S0SDQS1_P",
+        "/S0SDQS1_N"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/S0SDQ11": null,
+        "/S0SDQ14": null,
+        "/S0SDQ9": null,
+        "/S0SDQ13": null,
+        "/S0SDQ8": null,
+        "/S0SDQ15": null,
+        "/S0SDQ10": null,
+        "/S0SDQ12": null,
+        "/S0SDQM1": null,
+        "/S0SDQS1_P": null,
+        "/S0SDQS1_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [],
+      "status": "incomplete"
+    },
+    {
+      "name": "U2 DQS1 pair (original matching)",
+      "nets": [
+        "/S0SDQS1_P",
+        "/S0SDQS1_N"
+      ],
+      "memoryRef": "U2",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "HARDWARE/A64-OLinuXino/1. Latest hardware revision/A64-OLinuXino hardware revision H/A64-OlinuXino_Rev_H.kicad_pcb",
+      "sourceSha256": "3acf7af7d39d54ba87343845d78851b0245a6290841cb463c42c7e41696404f4",
+      "severity": "error",
+      "maxLengthSkew": 0.054759,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "lengthsMm": {
+        "/S0SDQS1_P": null,
+        "/S0SDQS1_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [],
+      "status": "incomplete"
+    },
+    {
+      "name": "U2 clock pair (original matching)",
+      "nets": [
+        "/S0SCK_P",
+        "/S0SCK_N"
+      ],
+      "memoryRef": "U2",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "HARDWARE/A64-OLinuXino/1. Latest hardware revision/A64-OLinuXino hardware revision H/A64-OlinuXino_Rev_H.kicad_pcb",
+      "sourceSha256": "3acf7af7d39d54ba87343845d78851b0245a6290841cb463c42c7e41696404f4",
+      "severity": "error",
+      "maxLengthSkew": 0.045185,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/S0SCK_P": null,
+        "/S0SCK_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/S0SCK_P",
+        "/S0SCK_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U2 address/command to CK (original matching)",
+      "nets": [
+        "/S0SA0",
+        "/S0SA1",
+        "/S0SA10",
+        "/S0SA11",
+        "/S0SA12",
+        "/S0SA13",
+        "/S0SA14",
+        "/S0SA15",
+        "/S0SA2",
+        "/S0SA3",
+        "/S0SA4",
+        "/S0SA5",
+        "/S0SA6",
+        "/S0SA7",
+        "/S0SA8",
+        "/S0SA9",
+        "/S0SBA0",
+        "/S0SBA1",
+        "/S0SBA2",
+        "/S0SCAS",
+        "/S0SCKE0",
+        "/S0SCKE1",
+        "/S0SCS0",
+        "/S0SCS1",
+        "/S0SODT0",
+        "/S0SODT1",
+        "/S0SRAS",
+        "/S0SWE",
+        "/S0SCK_P",
+        "/S0SCK_N"
+      ],
+      "memoryRef": "U2",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "HARDWARE/A64-OLinuXino/1. Latest hardware revision/A64-OLinuXino hardware revision H/A64-OlinuXino_Rev_H.kicad_pcb",
+      "sourceSha256": "3acf7af7d39d54ba87343845d78851b0245a6290841cb463c42c7e41696404f4",
+      "severity": "error",
+      "maxLengthSkew": 2.185016,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "skewReference": "references",
+      "referenceNets": [
+        "/S0SCK_P",
+        "/S0SCK_N"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/S0SA0": null,
+        "/S0SA1": null,
+        "/S0SA10": null,
+        "/S0SA11": null,
+        "/S0SA12": null,
+        "/S0SA13": null,
+        "/S0SA14": null,
+        "/S0SA15": null,
+        "/S0SA2": null,
+        "/S0SA3": null,
+        "/S0SA4": null,
+        "/S0SA5": null,
+        "/S0SA6": null,
+        "/S0SA7": null,
+        "/S0SA8": null,
+        "/S0SA9": null,
+        "/S0SBA0": null,
+        "/S0SBA1": null,
+        "/S0SBA2": null,
+        "/S0SCAS": null,
+        "/S0SCKE0": null,
+        "/S0SCKE1": null,
+        "/S0SCS0": null,
+        "/S0SCS1": null,
+        "/S0SODT0": null,
+        "/S0SODT1": null,
+        "/S0SRAS": null,
+        "/S0SWE": null,
+        "/S0SCK_P": null,
+        "/S0SCK_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/S0SA0",
+        "/S0SA1",
+        "/S0SA10",
+        "/S0SA11",
+        "/S0SA12",
+        "/S0SA13",
+        "/S0SA14",
+        "/S0SA15",
+        "/S0SA2",
+        "/S0SA3",
+        "/S0SA4",
+        "/S0SA5",
+        "/S0SA6",
+        "/S0SA7",
+        "/S0SA8",
+        "/S0SA9",
+        "/S0SBA0",
+        "/S0SBA1",
+        "/S0SBA2",
+        "/S0SCAS",
+        "/S0SCKE0",
+        "/S0SCKE1",
+        "/S0SCS0",
+        "/S0SCS1",
+        "/S0SODT0",
+        "/S0SODT1",
+        "/S0SRAS",
+        "/S0SWE",
+        "/S0SCK_P",
+        "/S0SCK_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U3 byte0 DQ/DM to DQS (original matching)",
+      "nets": [
+        "/S0SDQ22",
+        "/S0SDQ16",
+        "/S0SDQ21",
+        "/S0SDQ19",
+        "/S0SDQ20",
+        "/S0SDQ17",
+        "/S0SDQ23",
+        "/S0SDQ18",
+        "/S0SDQM2",
+        "/S0SDQS2_P",
+        "/S0SDQS2_N"
+      ],
+      "memoryRef": "U3",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "HARDWARE/A64-OLinuXino/1. Latest hardware revision/A64-OLinuXino hardware revision H/A64-OlinuXino_Rev_H.kicad_pcb",
+      "sourceSha256": "3acf7af7d39d54ba87343845d78851b0245a6290841cb463c42c7e41696404f4",
+      "severity": "error",
+      "maxLengthSkew": 1.48567,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "skewReference": "references",
+      "referenceNets": [
+        "/S0SDQS2_P",
+        "/S0SDQS2_N"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/S0SDQ22": null,
+        "/S0SDQ16": null,
+        "/S0SDQ21": null,
+        "/S0SDQ19": null,
+        "/S0SDQ20": null,
+        "/S0SDQ17": null,
+        "/S0SDQ23": null,
+        "/S0SDQ18": null,
+        "/S0SDQM2": null,
+        "/S0SDQS2_P": null,
+        "/S0SDQS2_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [],
+      "status": "incomplete"
+    },
+    {
+      "name": "U3 DQS0 pair (original matching)",
+      "nets": [
+        "/S0SDQS2_P",
+        "/S0SDQS2_N"
+      ],
+      "memoryRef": "U3",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "HARDWARE/A64-OLinuXino/1. Latest hardware revision/A64-OLinuXino hardware revision H/A64-OlinuXino_Rev_H.kicad_pcb",
+      "sourceSha256": "3acf7af7d39d54ba87343845d78851b0245a6290841cb463c42c7e41696404f4",
+      "severity": "error",
+      "maxLengthSkew": 0.005948,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "lengthsMm": {
+        "/S0SDQS2_P": null,
+        "/S0SDQS2_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [],
+      "status": "incomplete"
+    },
+    {
+      "name": "U3 byte1 DQ/DM to DQS (original matching)",
+      "nets": [
+        "/S0SDQ26",
+        "/S0SDQ29",
+        "/S0SDQ25",
+        "/S0SDQ31",
+        "/S0SDQ24",
+        "/S0SDQ30",
+        "/S0SDQ27",
+        "/S0SDQ28",
+        "/S0SDQM3",
+        "/S0SDQS3_P",
+        "/S0SDQS3_N"
+      ],
+      "memoryRef": "U3",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "HARDWARE/A64-OLinuXino/1. Latest hardware revision/A64-OLinuXino hardware revision H/A64-OlinuXino_Rev_H.kicad_pcb",
+      "sourceSha256": "3acf7af7d39d54ba87343845d78851b0245a6290841cb463c42c7e41696404f4",
+      "severity": "error",
+      "maxLengthSkew": 0.980346,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "skewReference": "references",
+      "referenceNets": [
+        "/S0SDQS3_P",
+        "/S0SDQS3_N"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/S0SDQ26": null,
+        "/S0SDQ29": null,
+        "/S0SDQ25": null,
+        "/S0SDQ31": null,
+        "/S0SDQ24": null,
+        "/S0SDQ30": null,
+        "/S0SDQ27": null,
+        "/S0SDQ28": null,
+        "/S0SDQM3": null,
+        "/S0SDQS3_P": null,
+        "/S0SDQS3_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [],
+      "status": "incomplete"
+    },
+    {
+      "name": "U3 DQS1 pair (original matching)",
+      "nets": [
+        "/S0SDQS3_P",
+        "/S0SDQS3_N"
+      ],
+      "memoryRef": "U3",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "HARDWARE/A64-OLinuXino/1. Latest hardware revision/A64-OLinuXino hardware revision H/A64-OlinuXino_Rev_H.kicad_pcb",
+      "sourceSha256": "3acf7af7d39d54ba87343845d78851b0245a6290841cb463c42c7e41696404f4",
+      "severity": "error",
+      "maxLengthSkew": 0.001616,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "lengthsMm": {
+        "/S0SDQS3_P": null,
+        "/S0SDQS3_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [],
+      "status": "incomplete"
+    },
+    {
+      "name": "U3 clock pair (original matching)",
+      "nets": [
+        "/S0SCK_P",
+        "/S0SCK_N"
+      ],
+      "memoryRef": "U3",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "HARDWARE/A64-OLinuXino/1. Latest hardware revision/A64-OLinuXino hardware revision H/A64-OlinuXino_Rev_H.kicad_pcb",
+      "sourceSha256": "3acf7af7d39d54ba87343845d78851b0245a6290841cb463c42c7e41696404f4",
+      "severity": "error",
+      "maxLengthSkew": 0.018126,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/S0SCK_P": null,
+        "/S0SCK_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/S0SCK_P",
+        "/S0SCK_N"
+      ],
+      "status": "incomplete"
+    },
+    {
+      "name": "U3 address/command to CK (original matching)",
+      "nets": [
+        "/S0SA0",
+        "/S0SA1",
+        "/S0SA10",
+        "/S0SA11",
+        "/S0SA12",
+        "/S0SA13",
+        "/S0SA14",
+        "/S0SA15",
+        "/S0SA2",
+        "/S0SA3",
+        "/S0SA4",
+        "/S0SA5",
+        "/S0SA6",
+        "/S0SA7",
+        "/S0SA8",
+        "/S0SA9",
+        "/S0SBA0",
+        "/S0SBA1",
+        "/S0SBA2",
+        "/S0SCAS",
+        "/S0SCKE0",
+        "/S0SCKE1",
+        "/S0SCS0",
+        "/S0SCS1",
+        "/S0SODT0",
+        "/S0SODT1",
+        "/S0SRAS",
+        "/S0SWE",
+        "/S0SCK_P",
+        "/S0SCK_N"
+      ],
+      "memoryRef": "U3",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "HARDWARE/A64-OLinuXino/1. Latest hardware revision/A64-OLinuXino hardware revision H/A64-OlinuXino_Rev_H.kicad_pcb",
+      "sourceSha256": "3acf7af7d39d54ba87343845d78851b0245a6290841cb463c42c7e41696404f4",
+      "severity": "error",
+      "maxLengthSkew": 1.559146,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "skewReference": "references",
+      "referenceNets": [
+        "/S0SCK_P",
+        "/S0SCK_N"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/S0SA0": null,
+        "/S0SA1": null,
+        "/S0SA10": null,
+        "/S0SA11": null,
+        "/S0SA12": null,
+        "/S0SA13": null,
+        "/S0SA14": null,
+        "/S0SA15": null,
+        "/S0SA2": null,
+        "/S0SA3": null,
+        "/S0SA4": null,
+        "/S0SA5": null,
+        "/S0SA6": null,
+        "/S0SA7": null,
+        "/S0SA8": null,
+        "/S0SA9": null,
+        "/S0SBA0": null,
+        "/S0SBA1": null,
+        "/S0SBA2": null,
+        "/S0SCAS": null,
+        "/S0SCKE0": null,
+        "/S0SCKE1": null,
+        "/S0SCS0": null,
+        "/S0SCS1": null,
+        "/S0SODT0": null,
+        "/S0SODT1": null,
+        "/S0SRAS": null,
+        "/S0SWE": null,
+        "/S0SCK_P": null,
+        "/S0SCK_N": null
+      },
+      "actualMinMm": null,
+      "actualMaxMm": null,
+      "actualSkewMm": null,
+      "marginMm": null,
+      "routerSkippedNets": [
+        "/S0SA0",
+        "/S0SA1",
+        "/S0SA10",
+        "/S0SA11",
+        "/S0SA12",
+        "/S0SA13",
+        "/S0SA14",
+        "/S0SA15",
+        "/S0SA2",
+        "/S0SA3",
+        "/S0SA4",
+        "/S0SA5",
+        "/S0SA6",
+        "/S0SA7",
+        "/S0SA8",
+        "/S0SA9",
+        "/S0SBA0",
+        "/S0SBA1",
+        "/S0SBA2",
+        "/S0SCAS",
+        "/S0SCKE0",
+        "/S0SCKE1",
+        "/S0SCS0",
+        "/S0SCS1",
+        "/S0SODT0",
+        "/S0SODT1",
+        "/S0SRAS",
+        "/S0SWE",
+        "/S0SCK_P",
+        "/S0SCK_N"
+      ],
+      "status": "incomplete"
+    }
+  ],
+  "ddrConstraintNotes": [
+    "The pinned reference files declare no numeric DDR length/skew target. No hardware maximum is inferred from an absent optional field; original-copper preservation is benchmarked separately.",
+    "Allwinner A64 PCB Layout Guide V1.0 pp20–21 requires the two shared clock/address branch lengths to differ by less than 50 mil. Assessment compares U2 and U3 paths of each shared net, so their common trunk cancels. This is not a within-byte tolerance.",
+    "Necessary DQ/DM-to-DQS, P/N and address/control-to-CK relationships without published numeric budgets use this board's original measured mismatch as benchmark preservation targets. No half-H3 budgets, cross-byte equalization or unverified DQS-to-CK rule is added. All original vendor/project requirements remain separate. Full paths sum both sides of series resistors."
+  ],
+  "ddrRoutingTargets": [
+    {
+      "name": "DDR_original_U2_byte0",
+      "group": "byte0",
+      "connections": [
+        ".U1 > .pin204",
+        ".U1 > .pin165",
+        ".U1 > .pin201",
+        ".U1 > .pin167",
+        ".U1 > .pin183",
+        ".U1 > .pin166",
+        ".U1 > .pin168",
+        ".U1 > .pin186",
+        ".U1 > .pin184"
+      ],
+      "minLength": 21.022634,
+      "maxLengthSkew": 1.9745869999999985
+    },
+    {
+      "name": "DDR_original_U2_byte1",
+      "group": "byte1",
+      "connections": [
+        ".U1 > .pin171",
+        ".U1 > .pin190",
+        ".U1 > .pin205",
+        ".U1 > .pin188",
+        ".U1 > .pin169",
+        ".U1 > .pin187",
+        ".U1 > .pin208",
+        ".U1 > .pin191",
+        ".U1 > .pin206"
+      ],
+      "minLength": 23.445123000000002,
+      "maxLengthSkew": 0.553797000000002
+    },
+    {
+      "name": "DDR_original_U3_byte0",
+      "group": "byte2",
+      "connections": [
+        ".U1 > .pin198",
+        ".U1 > .pin181",
+        ".U1 > .pin180",
+        ".U1 > .pin164",
+        ".U1 > .pin162",
+        ".U1 > .pin177",
+        ".U1 > .pin176",
+        ".U1 > .pin196",
+        ".U1 > .pin178"
+      ],
+      "minLength": 21.17283,
+      "maxLengthSkew": 1.4856690000000004
+    },
+    {
+      "name": "DDR_original_U3_byte1",
+      "group": "byte3",
+      "connections": [
+        ".U1 > .pin230",
+        ".U1 > .pin214",
+        ".U1 > .pin213",
+        ".U1 > .pin228",
+        ".U1 > .pin256",
+        ".U1 > .pin269",
+        ".U1 > .pin270",
+        ".U1 > .pin283",
+        ".U1 > .pin257"
+      ],
+      "minLength": 10.184287,
+      "maxLengthSkew": 0.9803459999999998
+    },
+    {
+      "name": "U2 DQS0 pair (original matching)",
+      "group": "byte0",
+      "connections": [
+        ".U1 > .pin185",
+        ".U1 > .pin203"
+      ],
+      "minLength": 21.022634,
+      "maxLengthSkew": 1.9745869999999985
+    },
+    {
+      "name": "U2 DQS1 pair (original matching)",
+      "group": "byte1",
+      "connections": [
+        ".U1 > .pin189",
+        ".U1 > .pin170"
+      ],
+      "minLength": 23.445123000000002,
+      "maxLengthSkew": 0.05475899999999964
+    },
+    {
+      "name": "U3 DQS0 pair (original matching)",
+      "group": "byte2",
+      "connections": [
+        ".U1 > .pin163",
+        ".U1 > .pin179"
+      ],
+      "minLength": 21.17283,
+      "maxLengthSkew": 0.005947000000001561
+    },
+    {
+      "name": "U3 DQS1 pair (original matching)",
+      "group": "byte3",
+      "connections": [
+        ".U1 > .pin229",
+        ".U1 > .pin243"
+      ],
+      "minLength": 10.184287,
+      "maxLengthSkew": 0.0016150000000000042
+    }
+  ],
+  "ddrLaneAudit": {
+    "lanes": [
+      {
+        "group": "U2 byte0",
+        "signals": [
+          "/S0SDQ4",
+          "/S0SDQ0",
+          "/S0SDQ2",
+          "/S0SDQ7",
+          "/S0SDQ5",
+          "/S0SDQ6",
+          "/S0SDQ1",
+          "/S0SDQ3",
+          "/S0SDQM0",
+          "/S0SDQS0_P",
+          "/S0SDQS0_N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U2 byte0 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 1.895291,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 DQS0",
+        "signals": [
+          "/S0SDQS0_P",
+          "/S0SDQS0_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U2 byte0 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 1.895291,
+            "unit": "mm"
+          },
+          {
+            "name": "U2 DQS0 pair (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 1.974587,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 byte1",
+        "signals": [
+          "/S0SDQ11",
+          "/S0SDQ14",
+          "/S0SDQ9",
+          "/S0SDQ13",
+          "/S0SDQ8",
+          "/S0SDQ15",
+          "/S0SDQ10",
+          "/S0SDQ12",
+          "/S0SDQM1",
+          "/S0SDQS1_P",
+          "/S0SDQS1_N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U2 byte1 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 0.553798,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 DQS1",
+        "signals": [
+          "/S0SDQS1_P",
+          "/S0SDQS1_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U2 byte1 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 0.553798,
+            "unit": "mm"
+          },
+          {
+            "name": "U2 DQS1 pair (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 0.054759,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 clock",
+        "signals": [
+          "/S0SCK_P",
+          "/S0SCK_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U2/U3 clock branch matching (Allwinner)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 1.27,
+            "unit": "mm"
+          },
+          {
+            "name": "U2 clock pair (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 0.045185,
+            "unit": "mm"
+          },
+          {
+            "name": "U2 address/command to CK (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 2.185016,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U2 address/command",
+        "signals": [
+          "/S0SA0",
+          "/S0SA1",
+          "/S0SA10",
+          "/S0SA11",
+          "/S0SA12",
+          "/S0SA13",
+          "/S0SA14",
+          "/S0SA15",
+          "/S0SA2",
+          "/S0SA3",
+          "/S0SA4",
+          "/S0SA5",
+          "/S0SA6",
+          "/S0SA7",
+          "/S0SA8",
+          "/S0SA9",
+          "/S0SBA0",
+          "/S0SBA1",
+          "/S0SBA2",
+          "/S0SCAS",
+          "/S0SCKE0",
+          "/S0SCKE1",
+          "/S0SCS0",
+          "/S0SCS1",
+          "/S0SODT0",
+          "/S0SODT1",
+          "/S0SRAS",
+          "/S0SWE"
+        ],
+        "requirement": "Address/control to associated CK",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U2/U3 address/command branch matching (Allwinner)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 1.27,
+            "unit": "mm"
+          },
+          {
+            "name": "U2 address/command to CK (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 2.185016,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U3 byte0",
+        "signals": [
+          "/S0SDQ22",
+          "/S0SDQ16",
+          "/S0SDQ21",
+          "/S0SDQ19",
+          "/S0SDQ20",
+          "/S0SDQ17",
+          "/S0SDQ23",
+          "/S0SDQ18",
+          "/S0SDQM2",
+          "/S0SDQS2_P",
+          "/S0SDQS2_N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U3 byte0 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 1.48567,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U3 DQS0",
+        "signals": [
+          "/S0SDQS2_P",
+          "/S0SDQS2_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U3 byte0 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 1.48567,
+            "unit": "mm"
+          },
+          {
+            "name": "U3 DQS0 pair (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 0.005948,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U3 byte1",
+        "signals": [
+          "/S0SDQ26",
+          "/S0SDQ29",
+          "/S0SDQ25",
+          "/S0SDQ31",
+          "/S0SDQ24",
+          "/S0SDQ30",
+          "/S0SDQ27",
+          "/S0SDQ28",
+          "/S0SDQM3",
+          "/S0SDQS3_P",
+          "/S0SDQS3_N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U3 byte1 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 0.980346,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U3 DQS1",
+        "signals": [
+          "/S0SDQS3_P",
+          "/S0SDQS3_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U3 byte1 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 0.980346,
+            "unit": "mm"
+          },
+          {
+            "name": "U3 DQS1 pair (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 0.001616,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U3 clock",
+        "signals": [
+          "/S0SCK_P",
+          "/S0SCK_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U2/U3 clock branch matching (Allwinner)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 1.27,
+            "unit": "mm"
+          },
+          {
+            "name": "U3 clock pair (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 0.018126,
+            "unit": "mm"
+          },
+          {
+            "name": "U3 address/command to CK (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 1.559146,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U3 address/command",
+        "signals": [
+          "/S0SA0",
+          "/S0SA1",
+          "/S0SA10",
+          "/S0SA11",
+          "/S0SA12",
+          "/S0SA13",
+          "/S0SA14",
+          "/S0SA15",
+          "/S0SA2",
+          "/S0SA3",
+          "/S0SA4",
+          "/S0SA5",
+          "/S0SA6",
+          "/S0SA7",
+          "/S0SA8",
+          "/S0SA9",
+          "/S0SBA0",
+          "/S0SBA1",
+          "/S0SBA2",
+          "/S0SCAS",
+          "/S0SCKE0",
+          "/S0SCKE1",
+          "/S0SCS0",
+          "/S0SCS1",
+          "/S0SODT0",
+          "/S0SODT1",
+          "/S0SRAS",
+          "/S0SWE"
+        ],
+        "requirement": "Address/control to associated CK",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U2/U3 address/command branch matching (Allwinner)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 1.27,
+            "unit": "mm"
+          },
+          {
+            "name": "U3 address/command to CK (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 1.559146,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      }
+    ],
+    "relationships": [
+      {
+        "memory": "U2",
+        "relationship": "Between byte strobes",
+        "decision": "No additional cross-byte equalization target; bytes retain their independent matching goals."
+      },
+      {
+        "memory": "U2",
+        "relationship": "DQS to clock",
+        "decision": "No separate DQS-to-CK cap added: the reference does not publish one."
+      },
+      {
+        "memory": "U3",
+        "relationship": "Between byte strobes",
+        "decision": "No additional cross-byte equalization target; bytes retain their independent matching goals."
+      },
+      {
+        "memory": "U3",
+        "relationship": "DQS to clock",
+        "decision": "No separate DQS-to-CK cap added: the reference does not publish one."
+      }
+    ],
+    "excludedSignals": [
+      {
+        "signal": "/S0SRST",
+        "decision": "Asynchronous RESET: no new lane-skew limit; retain only any explicit original-project rule",
+        "originalChecks": []
+      }
+    ]
+  }
+}
