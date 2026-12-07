@@ -1,0 +1,50 @@
+name: STM32 validation - BGA solver change checks and snapshot
+
+on:
+  push:
+    branches: [ci/stm32-validation]
+    paths: ['harness/stm32-bga-pr.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/bga-escape-routing-solver
+          ref: d236a18d3ddf9a33e11b6e77bd3f49b0de933f39
+          path: bga
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Apply the change and run the repository checks
+        run: |
+          cd bga
+          cp -r ../harness-repo/harness/stm32/bga-pr-overlay/. .
+          bun install > /dev/null 2>&1
+          bunx biome format --write lib tests > /dev/null
+          echo "=====FORMAT====="; bun run format:check 2>&1 | tail -3
+          echo "=====TYPECHECK====="; bun run typecheck 2>&1 | tail -15; echo "typecheck exit ${PIPESTATUS[0]}"
+          echo "=====UPDATE-SNAPSHOT====="
+          BUN_UPDATE_SNAPSHOTS=1 bun test --timeout 120000 tests/stm32mp157-core-handoff-net-order.test.ts 2>&1 | tail -12
+          echo "=====FULL-TEST====="
+          bun test --timeout 120000 2>&1 | tail -40
+          echo "=====CHANGED====="
+          git status --short
+      - name: Publish the changed files
+        if: always()
+        run: |
+          cd bga
+          mkdir -p ../out/bga-pr
+          for f in $(git status --short | awk '{print $2}' | grep -E "^(lib|tests)/"); do mkdir -p "../out/bga-pr/$(dirname "$f")"; cp "$f" "../out/bga-pr/$f"; done
+          cd ../harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          git fetch -q origin stm32/results && git checkout -q -B r FETCH_HEAD
+          rm -rf bga-pr && cp -r ../out/. . && git add -A bga-pr && git commit -qm "bga pr files" && git push -q origin HEAD:stm32/results

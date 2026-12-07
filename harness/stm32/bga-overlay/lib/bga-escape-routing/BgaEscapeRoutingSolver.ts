@@ -228,9 +228,9 @@ export class BgaEscapeRoutingSolver extends BaseSolver {
     this.updateRoutingStats()
   }
 
-  /** Route again with the blocked nets first, on copper holding only the fixed
-   * board and the reserved escapes. Each net is promoted once, so the restarts
-   * end; a promoted net that finds no path fails. */
+  /** Routes again with the nets blocked in this pass first, on copper holding
+   * only the fixed board and the reserved escapes. Each net is promoted once,
+   * so the restarts end; a promoted net that finds no path fails. */
   private restartWithBlockedNetsFirst(): void {
     const blockedNets = this.blockedNets
     for (const net of blockedNets) this.promotedNets.add(net)
