@@ -1,4 +1,4 @@
-name: Core full-board DDR repro tests
+name: Core phases repro and fix on main
 
 on:
   push:
@@ -11,18 +11,16 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: repro, ref: repro/phases-future-routing-intent }
-          - { name: fix, ref: fix/phases-future-routing-intent }
+        name: [repro, fix]
     steps:
       - uses: actions/checkout@v4
         with:
           repository: tscircuit/core
-          ref: ${{ matrix.ref }}
+          ref: 9060226
           path: core
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -32,15 +30,25 @@ jobs:
           bun-version: 1.4.2
       - name: Test
         run: |
-          cd core && git log --oneline -1 && bun install > /dev/null 2>&1
+          cd core && git log --oneline -1
           git apply ../harness-repo/harness/core-exp/board-tests/${{ matrix.name }}.patch && git add -A
-          tests="tests/repros/h3-routing-phase-future-intent.test.tsx tests/repros/repro-a13-ddr-byte-buses-then-remaining.test.tsx tests/repros/repro-a64-ddr-byte-buses-then-remaining.test.tsx"
-          bunx biome format --write $tests tests/fixtures/native-ddr-routing-board.tsx 2>&1 | tail -2
-          bunx tsc --noEmit 2>&1 | head -20; echo TSC_DONE
-          bun test tests/repros/h3-routing-phase-future-intent.test.tsx 2>&1 | grep -E "\(pass\)|\(fail\)|error:|does not match" | head -5
-          BUN_UPDATE_SNAPSHOTS=1 bun test tests/repros/repro-a13-ddr-byte-buses-then-remaining.test.tsx tests/repros/repro-a64-ddr-byte-buses-then-remaining.test.tsx 2>&1 | grep -E "\(pass\)|\(fail\)|error:|Expected|Received|^ +[0-9]+ (pass|fail)" | cut -c1-400 | head -30
+          bun install > /dev/null 2>&1; grep '"version"' node_modules/@tscircuit/bus-lanes-solver/package.json
+          bunx biome format --write lib tests/repros/h3-routing-phase-future-intent.test.tsx tests/repros/repro-a13-ddr-byte-buses-then-remaining.test.tsx tests/fixtures/native-ddr-routing-board.tsx tests/fixtures/h3-routing-phase-intent/snapshot.ts $(ls tests/utils/autorouting/bus-lanes-planned-route-handoff.test.tsx tests/utils/autorouting/later-routing-requests-drc-tolerances.test.tsx 2>/dev/null) 2>&1 | tail -2
+          bunx tsc --noEmit 2>&1 | head -30; echo TSC_DONE
+          show() { grep -E "\(pass\)|\(fail\)|\(skip\)|error:|Expected|Received|^[-+] |does not match|^ +[0-9]+ (pass|fail|skip)" | cut -c1-400 | head -40; }
+          BUN_UPDATE_SNAPSHOTS=1 bun test tests/repros/h3-routing-phase-future-intent.test.tsx 2>&1 | show
+          if [ "${{ matrix.name }}" = fix ]; then
+            BUN_UPDATE_SNAPSHOTS=1 bun test tests/utils/autorouting/bus-lanes-planned-route-handoff.test.tsx 2>&1 | show
+            bun test tests/utils/autorouting/later-routing-requests-drc-tolerances.test.tsx 2>&1 | show
+          fi
+          bun test tests/repros/unconstrained-bus-split-phases-control.test.tsx tests/repros/length-matched-bus-partial-global-cohort.test.tsx tests/repros/length-matched-bus-complete-phase-control.test.tsx tests/repros/repro-length-matched-bus-split-across-phases.test.tsx --timeout 120000 2>&1 | show
+          # The A13 test is skipped in CI; run it here to refresh its snapshot.
+          a13=tests/repros/repro-a13-ddr-byte-buses-then-remaining.test.tsx
+          sed -i 's/^test\.skip(/test(/' $a13
+          BUN_UPDATE_SNAPSHOTS=1 bun test $a13 2>&1 | show
+          sed -i 's/^test(/test.skip(/' $a13
           git add -A && git status --short
-          mkdir -p ../out && git diff --cached --binary > ../out/board-${{ matrix.name }}.result.patch
+          mkdir -p ../out && git diff --cached --binary > ../out/core-${{ matrix.name }}.result.patch
       - name: Publish
         run: |
           cd harness-repo
