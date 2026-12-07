@@ -1,0 +1,21 @@
+bun test v1.4.2 (744846f84)
+
+::group::tests/repros/diag-imx6-matched-args.test.tsx:
+autoroutingphase: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+Async effect error in PcbTraceRender "autorouting":
+Error: diag stop
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/repros/diag-imx6-matched-args.test.tsx:28:33)
+    at emit (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/IsolatedCircuit.ts:376:7)
+    at create (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/local-autorouter-strategies.ts:169:9)
+    at _runLocalAutorouting (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:1935:50)
+    at async <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/components/primitive-components/Group/Group.ts:2282:22)
+(pass) diag: dump i.MX6 matched bus-lanes router args [17507.04ms]
+
+::endgroup::
+
+ 1 pass
+ 0 fail
+ 1 expect() calls
+Ran 1 test across 1 file. [18.83s]
+test exit 0
+seconds 19
