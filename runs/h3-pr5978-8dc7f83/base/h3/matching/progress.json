@@ -1,0 +1,60 @@
+{
+  "renderCompleted": true,
+  "renderMs": 10615.948392,
+  "phases": [
+    {
+      "phase": "byte0",
+      "stage": 0,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 1669.985746,
+      "durationMs": 7267.828513999999,
+      "connections": 11,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "byte1",
+      "stage": 1,
+      "solver": "BusLanesPipelineSolver",
+      "status": "failed",
+      "startedMs": 9012.985299,
+      "durationMs": 1160.4758309999997,
+      "connections": 11,
+      "cacheStatus": "disabled"
+    }
+  ],
+  "errors": [
+    "Generated native surface approaches could not satisfy full-path geometry and matching",
+    "Error: Generated native surface approaches could not satisfy full-path geometry and matching"
+  ],
+  "solverEvents": [
+    {
+      "type": "solver:started",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#512 />",
+      "elapsedMs": 1166.1505750000001
+    },
+    {
+      "type": "solver:ended",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#512 />",
+      "solved": true,
+      "failed": false,
+      "iterations": 25,
+      "error": null,
+      "elapsedMs": 1168.6181190000002
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#512 />",
+      "elapsedMs": 1674.0186620000002
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#512 />",
+      "elapsedMs": 9019.659409
+    }
+  ]
+}
