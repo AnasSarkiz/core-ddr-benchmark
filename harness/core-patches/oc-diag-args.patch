@@ -1,0 +1,41 @@
+diff --git a/tests/repros/diag-orangecrab-matched-args.test.tsx b/tests/repros/diag-orangecrab-matched-args.test.tsx
+new file mode 100644
+index 0000000..fb68f82
+--- /dev/null
++++ b/tests/repros/diag-orangecrab-matched-args.test.tsx
+@@ -0,0 +1,35 @@
++import { expect, test } from "bun:test"
++import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
++import { gunzipSync, gzipSync } from "node:zlib"
++import { NativeDdrBoard } from "@tscircuit/core-ddr-benchmark/circuits/native-ddr-board"
++import { getTestFixture } from "tests/fixtures/get-test-fixture"
++
++test("diag: dump OrangeCrab matched bus-lanes router args", async () => {
++  const source = JSON.parse(
++    gunzipSync(
++      readFileSync(
++        new URL(
++          "./circuits/orangecrab.json.gz",
++          import.meta.resolve("@tscircuit/core-ddr-benchmark/package.json"),
++        ),
++      ),
++    ).toString("utf8"),
++  )
++  const { circuit } = getTestFixture()
++  let starts = 0
++  mkdirSync("../out", { recursive: true })
++  circuit.on("solver:started", (event) => {
++    if (event.solverName !== "BusLanesPipelineSolver") return
++    starts++
++    writeFileSync(
++      `../out/oc-matched-bus-lanes-args-${starts}.json.gz`,
++      gzipSync(JSON.stringify(event.solverConstructorArgs)),
++    )
++    console.log("bus-lanes start", starts, new Date().toISOString())
++    if (starts === 2) throw new Error("diag stop")
++  })
++  circuit.add(<NativeDdrBoard source={source} matchLengths />)
++  await circuit.renderUntilSettled()
++  console.log(circuit.db.pcb_autorouting_error.list().map((e) => e.message))
++  expect(starts).toBe(2)
++}, 120_000)
