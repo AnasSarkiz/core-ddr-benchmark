@@ -1,0 +1,108 @@
+{
+  "renderCompleted": true,
+  "renderMs": 78022.8508,
+  "phases": [
+    {
+      "phase": "byte0",
+      "stage": 0,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 1439.860303,
+      "durationMs": 12934.264408000001,
+      "connections": 8,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "byte1",
+      "stage": 1,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 14446.003946,
+      "durationMs": 2511.0947760000017,
+      "connections": 8,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "match_DDR_original_U11_address_command",
+      "stage": 2,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 17029.892747,
+      "durationMs": 2906.5835339999976,
+      "connections": 3,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "match_DDR_original_U12_address_command",
+      "stage": 3,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 19999.305792,
+      "durationMs": 1060.1123540000008,
+      "connections": 3,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "remaining",
+      "stage": 4,
+      "solver": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+      "status": "failed",
+      "startedMs": 21122.277282,
+      "durationMs": 56427.155791,
+      "connections": 33,
+      "cacheStatus": "disabled"
+    }
+  ],
+  "errors": [
+    "Pipeline9 primary high-density routing failed: B01 failed: No path found for source_net_22_mst1; regional fallback failed: Failed to solve 1 nodes, topology_merge_9260. err0: GrowShrinkHighDensityIntraNodeSolver failed after resizing to 16x. Last error: All solvers failed in hyper solver. Example failures: Candidate solution rejected by validator, Candidate solution rejected by validator, Ran out of candidate nodes to explore, Ran out of candidate nodes to explore, Ran out of candidate nodes to explore. (capacity-autorouter@0.0.1165)",
+    "AutorouterError: Pipeline9 primary high-density routing failed: B01 failed: No path found for source_net_22_mst1; regional fallback failed: Failed to solve 1 nodes, topology_merge_9260. err0: GrowShrinkHighDensityIntraNodeSolver failed after resizing to 16x. Last error: All solvers failed in hyper solver. Example failures: Candidate solution rejected by validator, Candidate solution rejected by validator, Ran out of candidate nodes to explore, Ran out of candidate nodes to explore, Ran out of candidate nodes to explore. (capacity-autorouter@0.0.1165)"
+  ],
+  "solverEvents": [
+    {
+      "type": "solver:started",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#654 />",
+      "elapsedMs": 951.8006310000001
+    },
+    {
+      "type": "solver:ended",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#654 />",
+      "solved": true,
+      "failed": false,
+      "iterations": 25,
+      "error": null,
+      "elapsedMs": 953.27876
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#654 />",
+      "elapsedMs": 1443.7836989999998
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#654 />",
+      "elapsedMs": 14450.408537000001
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#654 />",
+      "elapsedMs": 17035.904552
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#654 />",
+      "elapsedMs": 20004.45768
+    },
+    {
+      "type": "solver:started",
+      "solverName": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+      "componentName": "<board#654 />",
+      "elapsedMs": 21140.217991
+    }
+  ]
+}
