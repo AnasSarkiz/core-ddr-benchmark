@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         circuit: [stmp157, a13, a64, h3, orangecrab, h616, glider, imx6, icepi, butterstick]
-        variant: [bl73, bl73-envelope]
+        variant: [as-is]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -45,14 +45,14 @@ jobs:
           bun install --ignore-scripts > /dev/null
           grep '"version"' node_modules/@tscircuit/capacity-autorouter/package.json node_modules/@tscircuit/bus-lanes-solver/package.json
       - uses: actions/checkout@v4
-        if: matrix.variant != 'bl73'
+        if: matrix.variant == 'envelope'
         with:
           repository: tscircuit/bus-lanes-solver
           ref: ${{ steps.cfg.outputs.bus_lanes_ref }}
           path: bl
           persist-credentials: false
       - name: Build the changed bus-lanes and put it in Core
-        if: matrix.variant != 'bl73'
+        if: matrix.variant == 'envelope'
         run: |
           cd bl
           git log --oneline -1
