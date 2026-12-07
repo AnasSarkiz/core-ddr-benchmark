@@ -1,0 +1,17 @@
+bun test v1.4.2 (744846f84)
+
+::group::tests/repros/repro-orangecrab-length-matched-control-bus.test.tsx:
+autoroutingphase: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `board`. It was passed a child from NativeDdrMatchedBoard. See https://react.dev/link/warning-keys for more information.
+(pass) OrangeCrab's length-matched data byte routers keep escape sites for the control bus [29656.44ms]
+
+::endgroup::
+
+ 1 pass
+ 0 fail
+ 5 expect() calls
+Ran 1 test across 1 file. [30.91s]
+test exit 0
+seconds 31
