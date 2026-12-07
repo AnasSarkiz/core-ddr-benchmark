@@ -1,0 +1,92 @@
+{
+  "renderCompleted": true,
+  "renderMs": 160488.657646,
+  "phases": [
+    {
+      "phase": "byte0",
+      "stage": 0,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 1479.368724,
+      "durationMs": 5336.954646,
+      "connections": 8,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "byte1",
+      "stage": 1,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 6893.124662,
+      "durationMs": 5738.575134999999,
+      "connections": 8,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "ram_byte0",
+      "stage": 2,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 12711.257367,
+      "durationMs": 1487.1691200000005,
+      "connections": 8,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "ram_byte1",
+      "stage": 3,
+      "solver": "BusLanesPipelineSolver",
+      "status": "failed",
+      "startedMs": 14281.060707999999,
+      "durationMs": 145754.166658,
+      "connections": 8,
+      "cacheStatus": "disabled"
+    }
+  ],
+  "errors": [
+    "Generated native surface approaches could not satisfy full-path geometry and matching",
+    "Error: Generated native surface approaches could not satisfy full-path geometry and matching"
+  ],
+  "solverEvents": [
+    {
+      "type": "solver:started",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#497 />",
+      "elapsedMs": 925.1011100000001
+    },
+    {
+      "type": "solver:ended",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#497 />",
+      "solved": true,
+      "failed": false,
+      "iterations": 25,
+      "error": null,
+      "elapsedMs": 926.925526
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#497 />",
+      "elapsedMs": 1482.79983
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#497 />",
+      "elapsedMs": 6900.106643
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#497 />",
+      "elapsedMs": 12719.442160999999
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#497 />",
+      "elapsedMs": 14284.118532
+    }
+  ]
+}
