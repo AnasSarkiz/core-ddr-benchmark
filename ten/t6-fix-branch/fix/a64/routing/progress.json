@@ -1,0 +1,108 @@
+{
+  "renderCompleted": true,
+  "renderMs": 253236.845464,
+  "phases": [
+    {
+      "phase": "byte0",
+      "stage": 0,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 2945.401403,
+      "durationMs": 22348.751372000002,
+      "connections": 8,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "byte1",
+      "stage": 1,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 25429.209325000003,
+      "durationMs": 68517.820526,
+      "connections": 8,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "byte2",
+      "stage": 2,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 94087.450288,
+      "durationMs": 12063.444724,
+      "connections": 8,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "byte3",
+      "stage": 3,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 106274.584875,
+      "durationMs": 36.60195399999793,
+      "connections": 8,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "remaining",
+      "stage": 4,
+      "solver": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+      "status": "failed",
+      "startedMs": 106459.45280099999,
+      "durationMs": 145932.200005,
+      "connections": 45,
+      "cacheStatus": "disabled"
+    }
+  ],
+  "errors": [
+    "Pipeline9 primary high-density routing failed: B01 failed: No path found for source_net_17_mst1; regional fallback failed: Failed to solve 1 nodes, cmn_3__sub_1_0. err0: GrowShrinkHighDensityIntraNodeSolver failed after resizing to 8x. Last error: All solvers failed in hyper solver. Example failures: ViaPossibilitiesSolver2 failed with: Exceeded max via count of 5, ViaPossibilitiesSolver2 failed with: Exceeded max via count of 5, SingleHighDensityRouteSolver ran out of iterations (MAX_ITERATIONS=10000), SingleHighDensityRouteSolver ran out of iterations (MAX_ITERATIONS=10000), SingleHighDensityRouteSolver ran out of iterations (MAX_ITERATIONS=10000). (capacity-autorouter@0.0.1165)",
+    "AutorouterError: Pipeline9 primary high-density routing failed: B01 failed: No path found for source_net_17_mst1; regional fallback failed: Failed to solve 1 nodes, cmn_3__sub_1_0. err0: GrowShrinkHighDensityIntraNodeSolver failed after resizing to 8x. Last error: All solvers failed in hyper solver. Example failures: ViaPossibilitiesSolver2 failed with: Exceeded max via count of 5, ViaPossibilitiesSolver2 failed with: Exceeded max via count of 5, SingleHighDensityRouteSolver ran out of iterations (MAX_ITERATIONS=10000), SingleHighDensityRouteSolver ran out of iterations (MAX_ITERATIONS=10000), SingleHighDensityRouteSolver ran out of iterations (MAX_ITERATIONS=10000). (capacity-autorouter@0.0.1165)"
+  ],
+  "solverEvents": [
+    {
+      "type": "solver:started",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#705 />",
+      "elapsedMs": 2074.561026
+    },
+    {
+      "type": "solver:ended",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#705 />",
+      "solved": true,
+      "failed": false,
+      "iterations": 25,
+      "error": null,
+      "elapsedMs": 2077.0714239999998
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#705 />",
+      "elapsedMs": 2951.944095
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#705 />",
+      "elapsedMs": 25438.486808
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#705 />",
+      "elapsedMs": 94093.566272
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#705 />",
+      "elapsedMs": 106285.881368
+    },
+    {
+      "type": "solver:started",
+      "solverName": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+      "componentName": "<board#705 />",
+      "elapsedMs": 106477.961585
+    }
+  ]
+}

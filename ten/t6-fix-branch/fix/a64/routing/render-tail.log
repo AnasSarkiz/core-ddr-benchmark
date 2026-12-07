@@ -1,0 +1,33 @@
+autoroutingphase: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+Could not find longest segment for source_net_6_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_63 while trying to reach 6 segments.
+Could not find longest segment for source_net_63 while trying to reach 6 segments.
+Could not find longest segment for source_net_6_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_6_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_63 while trying to reach 6 segments.
+Could not find longest segment for source_net_63 while trying to reach 6 segments.
+Could not find longest segment for source_net_6_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_6_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_63 while trying to reach 6 segments.
+Could not find longest segment for source_net_63 while trying to reach 6 segments.
+Could not find longest segment for source_net_6_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_6_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_63 while trying to reach 6 segments.
+Could not find longest segment for source_net_63 while trying to reach 6 segments.
+Could not find longest segment for source_net_6_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_6_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_63 while trying to reach 6 segments.
+Could not find longest segment for source_net_63 while trying to reach 6 segments.
+Could not find longest segment for source_net_6_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_6_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_63 while trying to reach 6 segments.
+Could not find longest segment for source_net_63 while trying to reach 6 segments.
+Could not find longest segment for source_net_6_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_76 while trying to reach 6 segments.
+Could not find longest segment for source_net_76 while trying to reach 6 segments.
+Could not find longest segment for source_net_76 while trying to reach 6 segments.
+Could not find longest segment for source_net_76 while trying to reach 6 segments.
+Async effect error in PcbTraceRender "autorouting":
+AutorouterError: Pipeline9 primary high-density routing failed: B01 failed: No path found for source_net_17_mst1; regional fallback failed: Failed to solve 1 nodes, cmn_3__sub_1_0. err0: GrowShrinkHighDensityIntraNodeSolver failed after resizing to 8x. Last error: All solvers failed in hyper solver. Example failures: ViaPossibilitiesSolver2 failed with: Exceeded max via count of 5, ViaPossibilitiesSolver2 failed with: Exceeded max via count of 5, SingleHighDensityRouteSolver ran out of iterations (MAX_ITERATIONS=10000), SingleHighDensityRouteSolver ran out of iterations (MAX_ITERATIONS=10000), SingleHighDensityRouteSolver ran out of iterations (MAX_ITERATIONS=10000). (capacity-autorouter@0.0.1165)
+    at runCycleAndQueueNextCycle (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/CapacityMeshAutorouter.ts:332:24)
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/CapacityMeshAutorouter.ts:392:27)
