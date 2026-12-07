@@ -1,0 +1,344 @@
+{
+  "missing_traces": [],
+  "disconnected_ports": [],
+  "trace_overlap": [],
+  "pad_trace": [],
+  "via_trace": [],
+  "via_pad": [],
+  "via_spacing": [],
+  "contiguous": [],
+  "via_in_pad": [],
+  "hole_trace": [],
+  "width": [
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_net_0",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [U3.BALL_C4 to U4.BALL_N3] is routed thinner than requested (requested: 0.121mm, actual: 0.0889mm).",
+      "center": {
+        "x": 4.7403349374395205,
+        "y": 4.558479819011743
+      },
+      "source_trace_id": "source_net_0",
+      "pcb_trace_id": "source_net_0_0",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_48",
+        "pcb_port_310"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_net_3",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [U3.BALL_C2 to U4.BALL_R7] is routed thinner than requested (requested: 0.121mm, actual: 0.0889mm).",
+      "center": {
+        "x": 4.746759425592002,
+        "y": 6.000399450615714
+      },
+      "source_trace_id": "source_net_3",
+      "pcb_trace_id": "source_net_3_0",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_16",
+        "pcb_port_297"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_net_7",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [U3.BALL_C7 to U4.BALL_M7] is routed thinner than requested (requested: 0.121mm, actual: 0.0889mm).",
+      "center": {
+        "x": 4.768555215442788,
+        "y": 3.203267779437625
+      },
+      "source_trace_id": "source_net_7",
+      "pcb_trace_id": "source_net_7_0",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_93",
+        "pcb_port_315"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_net_8",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [U3.BALL_D3 to U4.BALL_P3] is routed thinner than requested (requested: 0.121mm, actual: 0.0889mm).",
+      "center": {
+        "x": 4.136732220563788,
+        "y": 5.528555215444446
+      },
+      "source_trace_id": "source_net_8",
+      "pcb_trace_id": "source_net_8_0",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_33",
+        "pcb_port_304"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_net_12",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [U3.BALL_C3 to U4.BALL_R8] is routed thinner than requested (requested: 0.121mm, actual: 0.0889mm).",
+      "center": {
+        "x": 4.355171572773325,
+        "y": 4.985791043371506
+      },
+      "source_trace_id": "source_net_12",
+      "pcb_trace_id": "source_net_12_0",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_32",
+        "pcb_port_296"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_net_17",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [U3.BALL_B7 to U4.BALL_N8] is routed thinner than requested (requested: 0.121mm, actual: 0.0889mm).",
+      "center": {
+        "x": 5.309144568015564,
+        "y": 3.4882217935758506
+      },
+      "source_trace_id": "source_net_17",
+      "pcb_trace_id": "source_net_17_0",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_92",
+        "pcb_port_308"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_net_22",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [U3.BALL_D18 to U4.BALL_K9] is routed thinner than requested (requested: 0.121mm, actual: 0.0889mm).",
+      "center": {
+        "x": 4.389136251910179,
+        "y": -2.4264613988174126
+      },
+      "source_trace_id": "source_net_22",
+      "pcb_trace_id": "source_net_22_0",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_273",
+        "pcb_port_325"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_net_23",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [U3.BALL_A12 to U4.BALL_L2] is routed thinner than requested (requested: 0.121mm, actual: 0.0889mm).",
+      "center": {
+        "x": 6.064414240946715,
+        "y": 1.0693869553852908
+      },
+      "source_trace_id": "source_net_23",
+      "pcb_trace_id": "source_net_23_0",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_177",
+        "pcb_port_323"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_net_40",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [U3.BALL_G16 to U4.BALL_E7] is routed thinner than requested (requested: 0.089mm, actual: 0.0889mm).",
+      "center": {
+        "x": 2.560456166627315,
+        "y": -1.420690194241126
+      },
+      "source_trace_id": "source_net_40",
+      "pcb_trace_id": "source_net_40_0",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_244",
+        "pcb_port_357"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_net_42",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [U3.BALL_H17 to U4.BALL_B7] is routed thinner than requested (requested: 0.089mm, actual: 0.0889mm).",
+      "center": {
+        "x": 2.1263575074320116,
+        "y": -1.9163762043767092
+      },
+      "source_trace_id": "source_net_42",
+      "pcb_trace_id": "source_net_42_0",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_261",
+        "pcb_port_375"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_net_43",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [U3.BALL_C13 to U4.BALL_K1] is routed thinner than requested (requested: 0.121mm, actual: 0.0889mm).",
+      "center": {
+        "x": 4.265831366169497,
+        "y": 0.49289944361256
+      },
+      "source_trace_id": "source_net_43",
+      "pcb_trace_id": "source_net_43_0",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_196",
+        "pcb_port_330"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_net_44",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [U3.BALL_C12 to U4.BALL_J3] is routed thinner than requested (requested: 0.121mm, actual: 0.0889mm).",
+      "center": {
+        "x": 4.353492420750086,
+        "y": 1.1053535094872118
+      },
+      "source_trace_id": "source_net_44",
+      "pcb_trace_id": "source_net_44_0",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_179",
+        "pcb_port_334"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_net_49",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [U3.BALL_B12 to U4.BALL_L3] is routed thinner than requested (requested: 0.121mm, actual: 0.0889mm).",
+      "center": {
+        "x": 5.226507579249909,
+        "y": 1.10535350948721
+      },
+      "source_trace_id": "source_net_49",
+      "pcb_trace_id": "source_net_49_0",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_178",
+        "pcb_port_322"
+      ]
+    }
+  ],
+  "ddr_constraints": [
+    {
+      "type": "ddr_constraint_error",
+      "message": "DDR3_CTRL_LM1.0: reference target exceeded by 23.296836 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "DDR3_DQS0_LM1.0: reference target exceeded by 7.158255 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "DDR3_DQS1_LM1.0: reference target exceeded by 9.972735 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U4 byte0 DQ/DM to DQS (§9.2): reference target exceeded by 3.180097 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U4 DQS0 pair (§9.7): reference target exceeded by 1.496788 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U4 byte1 DQ/DM to DQS (§9.2): reference target exceeded by 4.951267 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U4 DQS1 pair (§9.7): reference target exceeded by 0.453478 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U4 clock pair (§9.11): reference target exceeded by 3.890254 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U4 inter-byte DQS (§9.9): reference target exceeded by 2.918946 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U4 address/command to CK (§9.10): reference target exceeded by 13.335625 mm"
+    }
+  ],
+  "ddr_matching": [
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 byte0: skew increased by 4.812804 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 DQS0: skew increased by 1.736430 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 byte1: skew increased by 9.870971 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 DQS1: skew increased by 0.613743 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 clock: skew increased by 3.334921 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 address/command: skew increased by 24.044655 mm from the original routed board"
+    }
+  ],
+  "ddr_package_matching": [],
+  "ddr_delay_matching": []
+}
