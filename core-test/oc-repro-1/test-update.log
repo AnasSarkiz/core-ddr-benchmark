@@ -1,0 +1,15 @@
+bun test v1.4.2 (744846f84)
+
+::group::tests/repros/repro-orangecrab-length-matched-control-bus.test.tsx:
+autoroutingphase: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+::error title=error: Test "OrangeCrab's length-matched data bytes are routed without keeping escape sites for the control bus" timed out after 120000ms::
+(fail) OrangeCrab's length-matched data bytes are routed without keeping escape sites for the control bus [120038.11ms]
+  ^ this test timed out after 120000ms.
+
+::endgroup::
+
+ 0 pass
+ 1 fail
+Ran 1 test across 1 file. [121.85s]
+test exit 1
+seconds 122

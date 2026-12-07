@@ -1,0 +1,5 @@
+node_modules/@tscircuit/core-ddr-benchmark/circuits/native-ddr-board.tsx(127,11): error TS2322: Type '{ key: string; name: string; connectsTo: string[]; nominalTraceWidth: number; routingPhaseIndex: number | undefined; }' is not assignable to type 'NetProps'.
+  Property 'key' does not exist on type 'NetProps'.
+node_modules/@tscircuit/core-ddr-benchmark/circuits/native-ddr-board.tsx(140,11): error TS2322: Type '{ routingPhaseIndex: number; pcbAllowedLayers: ("top" | "bottom" | "inner1" | "inner2" | "inner3" | "inner4" | "inner5" | "inner6" | "inner7" | "inner8" | { name: "top" | "bottom" | ... 7 more ... | "inner8"; })[] | undefined; ... 5 more ...; key: string; }' is not assignable to type 'BusProps'.
+  Property 'key' does not exist on type 'BusProps'.
+tsc exit 2
