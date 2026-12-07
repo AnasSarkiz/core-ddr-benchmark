@@ -1,0 +1,62 @@
+segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_7_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Could not find longest segment for source_net_1_mst1 while trying to reach 6 segments.
+Async effect error in PcbTraceRender "autorouting":
+AutorouterError: Pipeline9 primary high-density routing failed: B01 failed: No path found for source_net_1_mst1; regional fallback failed: Failed to solve 1 nodes, topology_merge_9287. err0: GrowShrinkHighDensityIntraNodeSolver failed after resizing to 16x. Last error: All solvers failed in hyper solver. Example failures: Candidate solution rejected by validator, Candidate solution rejected by validator, CachedIntraNodeRouteSolver ran out of iterations (MAX_ITERATIONS=2828.42712474619), CachedIntraNodeRouteSolver ran out of iterations (MAX_ITERATIONS=2828.42712474619), CachedIntraNodeRouteSolver ran out of iterations (MAX_ITERATIONS=2828.42712474619). (capacity-autorouter@0.0.1165)
+    at runCycleAndQueueNextCycle (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/CapacityMeshAutorouter.ts:332:24)
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/CapacityMeshAutorouter.ts:392:27)
