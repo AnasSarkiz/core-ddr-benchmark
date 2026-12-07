@@ -1,3 +1,3 @@
-core_ref=8dc7f83dcec7f0e1cefd60bbf7a2f5aa820114af
+core_ref=90602266c2e86bd626319ad6cc0646a0615fef74
 bus_lanes_ref=3659838622ced7a9968c36bb607ee5b1d7a0cf03
-run_label=t2-pr5978-8dc7f83
+run_label=t3-core-9060226

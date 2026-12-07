@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         circuit: [stmp157, a13, a64, h3, orangecrab, h616, glider, imx6, icepi, butterstick]
-        variant: [as-is]
+        variant: [reserve]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -42,6 +42,11 @@ jobs:
           cd core
           git log --oneline -1
           sed -i 's#bus-lanes-solver/0.0.70.tgz#bus-lanes-solver/0.0.73.tgz#' package.json
+          # reserve: Core asks the solver to keep escape sites for pads later requests connect.
+          if [ "${{ matrix.variant }}" = reserve ]; then
+            sed -i 's#new BusLanesPipelineSolver(getBusLanesInputFromSrj(input))#new BusLanesPipelineSolver(getBusLanesInputFromSrj(input), { reserveEscapeSites: true })#' lib/utils/autorouting/BusLanesAutorouter.ts
+            grep -n "reserveEscapeSites" lib/utils/autorouting/BusLanesAutorouter.ts
+          fi
           bun install --ignore-scripts > /dev/null
           grep '"version"' node_modules/@tscircuit/capacity-autorouter/package.json node_modules/@tscircuit/bus-lanes-solver/package.json
       - uses: actions/checkout@v4
