@@ -1,4 +1,4 @@
 core_ref=90602266c2e86bd626319ad6cc0646a0615fef74
 autorouter_base_ref=98db01586b9f3b8912ddf82ea6c0a0481809f95c
-autorouter_fix_ref=51fa40e1bfc167af7c5799848fc30351c9169c61
-run_label=autorouter-pr-51fa40e
+autorouter_fix_ref=ba0f7c6732479b735bd637bd3bbf63d37d598d55
+run_label=autorouter-pr-ba0f7c6
