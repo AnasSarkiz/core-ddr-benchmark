@@ -1,0 +1,94 @@
+name: Glider matching - ten DDR boards through Core with a bus-lanes change
+
+on:
+  push:
+    branches: [ci/glider-matching]
+    paths: ['harness/glider-ten.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [stmp157, a13, a64, h3, orangecrab, h616, glider, imx6, icepi, butterstick]
+        variant: [bl73, bl73-envelope]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Read the run configuration
+        id: cfg
+        run: |
+          cd harness-repo
+          cat harness/glider-ten.trigger
+          for key in core_ref bus_lanes_ref run_label; do
+            echo "$key=$(grep "^$key=" harness/glider-ten.trigger | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: ${{ steps.cfg.outputs.core_ref }}
+          path: core
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.3'
+      - name: Install Core with bus-lanes 0.0.73
+        run: |
+          cd core
+          git log --oneline -1
+          sed -i 's#bus-lanes-solver/0.0.70.tgz#bus-lanes-solver/0.0.73.tgz#' package.json
+          bun install --ignore-scripts > /dev/null
+          grep '"version"' node_modules/@tscircuit/capacity-autorouter/package.json node_modules/@tscircuit/bus-lanes-solver/package.json
+      - uses: actions/checkout@v4
+        if: matrix.variant != 'bl73'
+        with:
+          repository: tscircuit/bus-lanes-solver
+          ref: ${{ steps.cfg.outputs.bus_lanes_ref }}
+          path: bl
+          persist-credentials: false
+      - name: Build the changed bus-lanes and put it in Core
+        if: matrix.variant != 'bl73'
+        run: |
+          cd bl
+          git log --oneline -1
+          git apply ../harness-repo/harness/glider/lane-envelope.patch
+          git diff --stat
+          bun install --ignore-scripts > /dev/null 2>&1
+          bunx tsup > build.log 2>&1; tail -3 build.log
+          ls -la dist/index.js
+          rm -f ../core/node_modules/@tscircuit/bus-lanes-solver/dist/index.js
+          cp dist/index.js ../core/node_modules/@tscircuit/bus-lanes-solver/dist/index.js
+          grep -c "compactLimitMm" ../core/node_modules/@tscircuit/bus-lanes-solver/dist/index.js
+      - name: Route
+        run: |
+          cd core
+          bun run benchmark:ddr --circuit ${{ matrix.circuit }} --timeout 300 > route.log 2>&1 || true
+          tail -5 route.log
+          cat ddr-benchmark-results/report.md
+      - name: Publish results
+        if: always()
+        run: |
+          circuit=${{ matrix.circuit }}
+          src=core/ddr-benchmark-results
+          dest=out/${{ steps.cfg.outputs.run_label }}/${{ matrix.variant }}/$circuit
+          mkdir -p "$dest"
+          cp $src/results.json $src/report.md core/route.log "$dest"/ 2>/dev/null || true
+          for mode in routing matching; do
+            a=$src/$circuit/attempts/$mode
+            [ -d "$a" ] || continue
+            mkdir -p "$dest/$mode"
+            for f in progress.json assessment.json findings.json; do cp "$a/$f" "$dest/$mode"/ 2>/dev/null || true; done
+            tail -c 6000 "$a/render.log" > "$dest/$mode/render-tail.log" 2>/dev/null || true
+          done
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            if git fetch -q origin glider-matching/results 2>/dev/null; then git checkout -q -B r FETCH_HEAD; else git checkout -q --orphan r && git rm -rqf . ; fi
+            mkdir -p ten && cp -r ../out/. ten/ && git add -A ten && git commit -qm "ten ${{ steps.cfg.outputs.run_label }} ${{ matrix.variant }} $circuit" && git push -q origin HEAD:glider-matching/results && break
+            sleep $((RANDOM % 15 + 3))
+          done

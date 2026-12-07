@@ -1,0 +1,21 @@
+diff --git a/lib/negotiate-lanes.ts b/lib/negotiate-lanes.ts
+index 1327df9..cf993ef 100644
+--- a/lib/negotiate-lanes.ts
++++ b/lib/negotiate-lanes.ts
+@@ -107,9 +107,15 @@ export function* negotiateLanes({
+     const members = connections.filter((c) =>
+       bus.connectionNames.includes(c.name),
+     )
+-    const limit =
++    const compactLimitMm =
+       // Reserve one percent of the compact search envelope for length tuning.
+       1.5 * 0.99 * Math.max(...members.map((c) => length(c.pointsToConnect)))
++    // Every lane of a bus with a minimum length is brought up to that length,
++    // so a lane route is not too long before it reaches it.
++    const limit = Math.max(
++      compactLimitMm,
++      (bus.minLength ?? 0) + (bus.maxLengthSkew ?? 0),
++    )
+     for (const member of members) {
+       const hardLimit = hardLengthLimitsMm.get(member.name)!
+       limits.set(member.name, Math.min(limit, hardLimit))
