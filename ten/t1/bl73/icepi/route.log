@@ -1,0 +1,2 @@
+$ bun scripts/benchmark-ddr/run.ts --circuit icepi --timeout "300"
+icepi: passed, 50/50 nets, 245.49s, kept routing
