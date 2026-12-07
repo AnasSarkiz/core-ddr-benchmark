@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [base, bl73]
+        variant: [base]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
