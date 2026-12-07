@@ -16,9 +16,13 @@ jobs:
       fail-fast: false
       matrix:
         circuit: [stmp157, a13, a64, h3, orangecrab, h616, glider, imx6, icepi, butterstick]
-        variant: [passes]
+        variant: [base, passes]
         include:
           - circuit: stmp157
+            variant: pr9
+          - circuit: h616
+            variant: pr9
+          - circuit: imx6
             variant: pr9
     steps:
       - uses: actions/checkout@v4

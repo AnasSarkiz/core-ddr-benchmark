@@ -1,0 +1,54 @@
+name: STM32 validation - BGA solver timing
+
+on:
+  push:
+    branches: [ci/stm32-validation]
+    paths: ['harness/stm32-bga-timing.trigger']
+
+jobs:
+  timing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Fetch the captured inputs
+        run: |
+          cd harness-repo
+          git fetch -q origin stm32/results
+          mkdir -p ../results && git archive FETCH_HEAD bga-inputs | tar -x -C ../results
+          ls -la ../results/bga-inputs/base-core-9060226
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/tscircuit-autorouter
+          ref: abf945fb8166c281f556be4684e40dcf67526dad
+          path: autorouter
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/bga-escape-routing-solver
+          ref: a444afe551690e3d0abb9ab66c10aaa4da3fba9f
+          path: bga-main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/bga-escape-routing-solver
+          ref: d236a18d3ddf9a33e11b6e77bd3f49b0de933f39
+          path: bga-pr9
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.3'
+      - name: Time the solver variants
+        run: |
+          cd autorouter
+          bun install > /dev/null 2>&1
+          pkg=node_modules/@tscircuit/bga-escape-routing-solver
+          mkdir -p $pkg/variants/main $pkg/variants/pr9 $pkg/variants/passes
+          cp -r ../bga-main/lib $pkg/variants/main/lib
+          cp -r ../bga-pr9/lib $pkg/variants/pr9/lib
+          cp -r ../bga-pr9/lib $pkg/variants/passes/lib
+          cp -r ../harness-repo/harness/stm32/bga-overlay/lib/. $pkg/variants/passes/lib/
+          cp ../harness-repo/harness/stm32/time-bga-solver.ts scripts/stm32-time-bga-solver.ts
+          nproc; grep -m1 "model name" /proc/cpuinfo
+          bun scripts/stm32-time-bga-solver.ts "$PWD/$pkg/variants" "$PWD/../results/bga-inputs/base-core-9060226" 3 2>&1 | grep -E "^BGATIME|rror" | cut -c1-400
