@@ -1,0 +1,59 @@
+{
+  "missing_traces": [],
+  "disconnected_ports": [],
+  "trace_overlap": [],
+  "pad_trace": [],
+  "via_trace": [],
+  "via_pad": [],
+  "via_spacing": [],
+  "contiguous": [],
+  "via_in_pad": [],
+  "hole_trace": [],
+  "width": [],
+  "ddr_constraints": [
+    {
+      "type": "ddr_constraint_error",
+      "message": "U4 byte0 DQ/DM to DQS (§9.2): reference target exceeded by 2.647295 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U4 byte1 DQ/DM to DQS (§9.2): reference target exceeded by 3.600449 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U4 DQS1 pair (§9.7): reference target exceeded by 0.385709 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U4 clock pair (§9.11): reference target exceeded by 1.020230 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U4 inter-byte DQS (§9.9): reference target exceeded by 1.351781 mm"
+    }
+  ],
+  "ddr_matching": [
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 byte0: skew increased by 3.306429 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 DQS0: skew increased by 0.006973 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 byte1: skew increased by 4.471227 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 DQS1: skew increased by 0.545974 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 clock: skew increased by 0.464897 mm from the original routed board"
+    }
+  ],
+  "ddr_package_matching": [],
+  "ddr_delay_matching": []
+}
