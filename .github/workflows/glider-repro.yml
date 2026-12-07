@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [bl73, bl73-reserve-matched]
+        variant: [base, pr5978-reserve-matched]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -41,7 +41,7 @@ jobs:
           cd core
           git log --oneline -1
           # bl73: the bus-lanes release that has the reserveEscapeSites option.
-          if [ "${{ matrix.variant }}" != base ]; then
+          if [ "${{ matrix.variant }}" = bl73 ] || [ "${{ matrix.variant }}" = bl73-reserve ] || [ "${{ matrix.variant }}" = bl73-reserve-matched ]; then
             sed -i 's#bus-lanes-solver/0.0.70.tgz#bus-lanes-solver/0.0.73.tgz#' package.json
             grep bus-lanes-solver package.json
           fi
@@ -51,6 +51,7 @@ jobs:
             grep -n "reserveEscapeSites" lib/utils/autorouting/BusLanesAutorouter.ts
           fi
           if [ "${{ matrix.variant }}" = bl73-reserve-matched ]; then python3 ../harness-repo/harness/glider/reserve-matched.py; fi
+          if [ "${{ matrix.variant }}" = pr5978-reserve-matched ]; then python3 ../harness-repo/harness/glider/reserve-matched-on-5978.py; fi
           bun install --ignore-scripts > /dev/null
           grep '"version"' node_modules/@tscircuit/capacity-autorouter/package.json node_modules/@tscircuit/bus-lanes-solver/package.json
       - name: Route
