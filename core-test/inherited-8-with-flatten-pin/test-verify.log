@@ -1,0 +1,55 @@
+bun test v1.4.2 (744846f84)
+
+::group::tests/repros/repro159-matchpack-led-matrix-iterations.test.tsx:
+trace: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+(pass) repro159: matchpack lays out a 12x12 WLED matrix schematic [103451.36ms]
+
+::endgroup::
+
+::group::tests/repros/repro126-courtyard-rotation.test.tsx:
+(pass) repro126-knockout-rotation [1068.68ms]
+
+::endgroup::
+
+::group::tests/repros/repro4628-footprint-origin-packed.test.tsx:
+(pass) packing preserves the authored origin under rotations and both PCB layers [264.65ms]
+
+::endgroup::
+
+::group::tests/repros/repro164-rp2040-swd-status-led-layout.test.tsx:
+(pass) repro164: RP2040 SWD and status LED layout [685.77ms]
+
+::endgroup::
+
+::group::tests/repros/repro156-ti-multisheet-autolayout.test.tsx:
+(pass) repro156: TI wireless subcircuits PCB autolayout [6197.48ms]
+
+::endgroup::
+
+::group::tests/components/primitive-components/schematic-section-voltage-sources.test.tsx:
+AutoroutingPipelineSolver9_PreloadedTraceGraph error: Error: ExpandEdgesToEmptySpaceSolver bounds must be finite, got {"minX":null,"maxX":null,"minY":null,"maxY":null}
+Async effect error in PcbTraceRender "autorouting":
+AutorouterError: ExpandEdgesToEmptySpaceSolver bounds must be finite, got {"minX":null,"maxX":null,"minY":null,"maxY":null} (capacity-autorouter@0.0.1165)
+    at runCycleAndQueueNextCycle (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/CapacityMeshAutorouter.ts:402:19)
+    at toMatchSchematicSnapshot (unknown)
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/components/primitive-components/schematic-section-voltage-sources.test.tsx:46:19)
+(pass) SchematicSection lays out voltage sources with long names [480.84ms]
+
+::endgroup::
+
+::group::tests/features/spice-analysis/ngspice-spice-analysis03-half-bridge-rectifier.test.tsx:
+(pass) spice-analysis with the ngspice engine for a half-bridge rectifier circuit [1929.87ms]
+
+::endgroup::
+
+::group::tests/features/spice-analysis/ngspice-spice-analysis04-full-bridge-rectifier.test.tsx:
+(pass) spice-analysis with the ngspice engine for a full-bridge rectifier circuit with differential voltage probe [707.63ms]
+
+::endgroup::
+
+ 8 pass
+ 0 fail
+ 41 expect() calls
+Ran 8 tests across 8 files. [116.10s]
+test exit 0
+seconds 116
