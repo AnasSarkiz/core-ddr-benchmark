@@ -1,0 +1,40 @@
+name: STM32 validation - Pipeline 9 wall time per stage
+
+on:
+  push:
+    branches: [ci/stm32-validation]
+    paths: ['harness/stm32-profile.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [stmp157]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Fetch the phase inputs
+        run: |
+          cd harness-repo
+          git fetch -q origin stm32/results
+          mkdir -p ../results && git archive FETCH_HEAD runs/final-5df4bb6/fix/${{ matrix.circuit }} | tar -x -C ../results
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/tscircuit-autorouter, ref: 763ee3df399f1baec6b8e5a00f387fa45368aef3, path: autorouter, persist-credentials: false, fetch-depth: 50 }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.4.3' }
+      - name: Profile Pipeline 9 on the remaining phase
+        run: |
+          cd autorouter
+          git log --oneline -1
+          bun install > /dev/null 2>&1
+          cp ../harness-repo/harness/stm32/profile-pipeline9.ts scripts/stm32-profile-pipeline9.ts
+          src=../results/runs/final-5df4bb6/fix/${{ matrix.circuit }}
+          number=$(python3 -c "import json,sys; print([p['stage']+1 for p in json.load(open(sys.argv[1]))['phases'] if p['phase']=='remaining'][0])" "$src/progress.json")
+          grep -m1 "model name" /proc/cpuinfo
+          bun scripts/stm32-profile-pipeline9.ts ${{ matrix.circuit }} "$src/phase-$number-start.srj.json.gz" 2>&1 | grep -E "^P9(PROFILE|WALL)|rror" | cut -c1-700
