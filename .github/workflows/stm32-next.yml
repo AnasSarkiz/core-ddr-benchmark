@@ -1,0 +1,90 @@
+name: STM32 validation - where the time goes after the fix
+
+on:
+  push:
+    branches: [ci/stm32-validation]
+    paths: ['harness/stm32-next.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [stmp157, h616, imx6]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Fetch the phase inputs
+        run: |
+          cd harness-repo
+          git fetch -q origin stm32/results
+          mkdir -p ../results && git archive FETCH_HEAD runs/final-5df4bb6/fix/${{ matrix.circuit }} | tar -x -C ../results
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/tscircuit-autorouter, ref: 763ee3d, path: autorouter, persist-credentials: false, fetch-depth: 50 }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.4.3' }
+      - name: Profile Pipeline 9 on the remaining phase
+        run: |
+          cd autorouter
+          git log --oneline -1
+          bun install > /dev/null 2>&1
+          cp ../harness-repo/harness/stm32/profile-pipeline9.ts scripts/stm32-profile-pipeline9.ts
+          src=../results/runs/final-5df4bb6/fix/${{ matrix.circuit }}
+          number=$(python3 -c "import json,sys; print([p['stage']+1 for p in json.load(open(sys.argv[1]))['phases'] if p['phase']=='remaining'][0])" "$src/progress.json")
+          grep -m1 "model name" /proc/cpuinfo
+          bun scripts/stm32-profile-pipeline9.ts ${{ matrix.circuit }} "$src/phase-$number-start.srj.json.gz" 2>&1 | grep -E "^P9|rror" | cut -c1-700
+  attempts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [stmp157, h616]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/core, ref: 7960585f4060f3578ac0799f9d861b9d493f2801, path: core, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/tscircuit-autorouter, ref: 763ee3d, path: autorouter, persist-credentials: false, fetch-depth: 50 }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.4.3' }
+      - name: Install Core with autorouter main
+        run: |
+          (cd core && bun install --ignore-scripts > /dev/null)
+          cd autorouter && bun install > /dev/null 2>&1 && bun run build > build.log 2>&1; tail -1 build.log
+          grep '"version"' package.json
+          rm -rf ../core/node_modules/@tscircuit/capacity-autorouter/dist && cp -r dist ../core/node_modules/@tscircuit/capacity-autorouter/dist
+      - name: Route and keep both attempts
+        run: |
+          cd core
+          bun run benchmark:ddr --circuit ${{ matrix.circuit }} --timeout 300 > route.log 2>&1 || true
+          tail -5 route.log
+          find ddr-benchmark-results -maxdepth 4 -type d | head -30
+          dest=../out/next-core-7960585/${{ matrix.circuit }}
+          mkdir -p "$dest"
+          cp ddr-benchmark-results/results.json ddr-benchmark-results/report.md "$dest"/
+          for mode in routing matching; do
+            a=ddr-benchmark-results/${{ matrix.circuit }}/attempts/$mode
+            [ -d "$a" ] || continue
+            mkdir -p "$dest/$mode"
+            ls -la "$a" | head -30
+            for f in progress.json assessment.json findings.json; do cp "$a/$f" "$dest/$mode"/ 2>/dev/null || true; done
+            tail -c 60000 "$a/render.log" > "$dest/$mode/render-tail.log" 2>/dev/null || true
+            for f in "$a"/phase-*-start.srj.json; do [ -f "$f" ] && gzip -9c "$f" > "$dest/$mode/$(basename "$f").gz"; done
+          done
+      - name: Publish
+        if: always()
+        run: |
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5; do
+            git fetch -q origin stm32/results && git checkout -q -B r FETCH_HEAD
+            mkdir -p runs && cp -r ../out/. runs/ && git add -A runs && git commit -qm "next ${{ matrix.circuit }}" && git push -q origin HEAD:stm32/results && break
+            sleep $((RANDOM % 10 + 3))
+          done
