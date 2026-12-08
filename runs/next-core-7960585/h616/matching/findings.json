@@ -1,0 +1,444 @@
+{
+  "missing_traces": [],
+  "disconnected_ports": [
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_P20] is not connected to net [DDR_032] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_218"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_64"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_M2] is not connected to net [DDR_032] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_351"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_65"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_U15] is not connected to net [DDR_033] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_265"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_66"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_N8] is not connected to net [DDR_033] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_360"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_67"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_U20] is not connected to net [DDR_034] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_270"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_68"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_M3] is not connected to net [DDR_034] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_352"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_69"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_N16] is not connected to net [DDR_035] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_199"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_70"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_K3] is not connected to net [DDR_035] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_340"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_71"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_V15] is not connected to net [DDR_036] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_279"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_72"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_K9] is not connected to net [DDR_036] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_343"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_73"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_P13] is not connected to net [DDR_037] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_214"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_74"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_J9] is not connected to net [DDR_037] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_337"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_75"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [C7.pin2] is not connected to net [DDR_038] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_383"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_3"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_76"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [R4.pin2] is not connected to net [DDR_038] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_381"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_2"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_77"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_U14] is not connected to net [DDR_038] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_264"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_78"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_K7] is not connected to net [DDR_038] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_341"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_79"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [C7.pin1] is not connected to net [DDR_039] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_382"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_3"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_80"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [R4.pin1] is not connected to net [DDR_039] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_380"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_2"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_81"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_T14] is not connected to net [DDR_039] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_245"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_82"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_J7] is not connected to net [DDR_039] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_335"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_83"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_P21] is not connected to net [DDR_040] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_219"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_84"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_L2] is not connected to net [DDR_040] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_345"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_85"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_N19] is not connected to net [DDR_041] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_201"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_86"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_L1] is not connected to net [DDR_041] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_344"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_87"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_N20] is not connected to net [DDR_048] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_202"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_100"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_K1] is not connected to net [DDR_048] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_338"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_101"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_N21] is not connected to net [DDR_049] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_203"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_102"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_J1] is not connected to net [DDR_049] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_332"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_103"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_T16] is not connected to net [DDR_050] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_247"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_104"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_J3] is not connected to net [DDR_050] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_334"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_105"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_U21] is not connected to net [DDR_051] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_271"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_106"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_T2] is not connected to net [DDR_051] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_375"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_107"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U1.BALL_V20] is not connected to net [DDR_052] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_282"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_108"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U2.BALL_L3] is not connected to net [DDR_052] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_346"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_109"
+    }
+  ],
+  "trace_overlap": [],
+  "pad_trace": [],
+  "via_trace": [],
+  "via_pad": [],
+  "via_spacing": [],
+  "contiguous": [],
+  "via_in_pad": [],
+  "hole_trace": [],
+  "width": [],
+  "ddr_constraints": [
+    {
+      "type": "ddr_constraint_error",
+      "message": "L_BYTE_LANE_LEN: reference target exceeded by 0.776124 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "H_BYTE_LANE_LEN: reference target exceeded by 0.954864 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U2 byte1 DQ/DM to DQS (original matching): original matching target exceeded by 1.528176 mm"
+    }
+  ],
+  "ddr_matching": [
+    {
+      "type": "ddr_matching_error",
+      "message": "U2 byte1: skew increased by 0.491061 mm from the original routed board"
+    }
+  ],
+  "ddr_package_matching": [],
+  "ddr_delay_matching": []
+}
