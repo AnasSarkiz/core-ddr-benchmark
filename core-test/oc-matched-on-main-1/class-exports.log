@@ -1,0 +1,3 @@
+$ bun run scripts/check-class-exports.ts
+Class export check passed.
+class-exports exit 0
