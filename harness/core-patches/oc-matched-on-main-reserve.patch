@@ -1,0 +1,75 @@
+diff --git a/lib/utils/autorouting/local-autorouter-strategies.ts b/lib/utils/autorouting/local-autorouter-strategies.ts
+index 83b94ea..2e6807d 100644
+--- a/lib/utils/autorouting/local-autorouter-strategies.ts
++++ b/lib/utils/autorouting/local-autorouter-strategies.ts
+@@ -148,7 +148,14 @@ const localAutorouterStrategies = new Map<string, LocalAutorouterStrategy>([
+       getSolverName: () => "BusLanesPipelineSolver",
+       create: ({ simpleRouteJson, hasLaterBusRequest, onSolverStarted }) => {
+         const options: BusLanesPipelineOptions = {
+-          reserveEscapeSites: "auto",
++          reserveEscapeSites: simpleRouteJson.buses?.some(
++            (bus) =>
++              bus.minLength !== undefined ||
++              bus.maxLength !== undefined ||
++              bus.maxLengthSkew !== undefined,
++          )
++            ? true
++            : "auto",
+           hasLaterBusRequest,
+         }
+         onSolverStarted?.({
+diff --git a/tests/repros/diag-orangecrab-matched-on-main.test.tsx b/tests/repros/diag-orangecrab-matched-on-main.test.tsx
+new file mode 100644
+index 0000000..b3094d0
+--- /dev/null
++++ b/tests/repros/diag-orangecrab-matched-on-main.test.tsx
+@@ -0,0 +1,49 @@
++import { expect, test } from "bun:test"
++import { readFileSync } from "node:fs"
++import { gunzipSync } from "node:zlib"
++import { NativeDdrBoard } from "@tscircuit/core-ddr-benchmark/circuits/native-ddr-board"
++import { getTestFixture } from "tests/fixtures/get-test-fixture"
++
++test("diag: OrangeCrab length-matched board on main", async () => {
++  const source = JSON.parse(
++    gunzipSync(
++      readFileSync(
++        new URL(
++          "./circuits/orangecrab.json.gz",
++          import.meta.resolve("@tscircuit/core-ddr-benchmark/package.json"),
++        ),
++      ),
++    ).toString("utf8"),
++  )
++  const { circuit } = getTestFixture()
++  const started = performance.now()
++  const seconds = () => ((performance.now() - started) / 1000).toFixed(1)
++  circuit.on("solver:started", (event) => {
++    const [simpleRouteJson, options] = event.solverConstructorArgs ?? []
++    console.log(
++      `DIAG t=${seconds()}s start ${event.solverName} connections=${simpleRouteJson?.connections?.length} buses=${JSON.stringify(
++        (simpleRouteJson?.buses ?? []).map((bus: any) => [
++          bus.maxLengthSkew,
++          bus.minLength,
++          bus.maxLength,
++        ]),
++      )} options=${JSON.stringify(
++        Object.fromEntries(
++          Object.entries(options ?? {}).filter(
++            ([, value]) => typeof value !== "object",
++          ),
++        ),
++      )}`,
++    )
++  })
++  circuit.add(<NativeDdrBoard source={source} matchLengths />)
++  await circuit.renderUntilSettled()
++  console.log(
++    `DIAG t=${seconds()}s done nets=${circuit.db.source_net.list().length} traces=${circuit.db.pcb_trace.list().length} errors=${JSON.stringify(
++      circuit.db.pcb_autorouting_error
++        .list()
++        .map((error) => error.message.slice(0, 300)),
++    )}`,
++  )
++  expect(circuit.db.pcb_autorouting_error.list()).toEqual([])
++}, 240_000)
