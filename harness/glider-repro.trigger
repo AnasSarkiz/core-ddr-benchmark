@@ -1,3 +1,3 @@
-core_ref=8dc7f83dcec7f0e1cefd60bbf7a2f5aa820114af
+core_ref=cd1282b7de5739df17605df9a6b2d932057a6b6a
 circuit=orangecrab
-run_label=oc-pr5978-8dc7f83
+run_label=oc-main-cd1282b

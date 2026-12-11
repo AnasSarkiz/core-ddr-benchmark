@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [base, pr5978-reserve-matched]
+        variant: [base]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -70,6 +70,8 @@ jobs:
           mkdir -p "$dest"
           cp $src/results.json $src/report.md core/route.log "$dest"/ 2>/dev/null || true
           git -C core rev-parse HEAD > "$dest/core-commit.txt"
+          # Keep whatever the benchmark wrote for the board (its layout differs between benchmark revisions).
+          (cd $src && find . -maxdepth 4 -type f \( -name "progress.json" -o -name "assessment.json" -o -name "findings.json" -o -name "*.log" \) | head -40 | while read f; do mkdir -p "$OLDPWD/$dest/files/$(dirname "$f")"; cp "$f" "$OLDPWD/$dest/files/$f"; done) || true
           for mode in routing matching; do
             a=$src/$circuit/attempts/$mode
             [ -d "$a" ] || continue
