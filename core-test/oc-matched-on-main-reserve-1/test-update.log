@@ -1,0 +1,50 @@
+bun test v1.4.2 (744846f84)
+
+::group::tests/repros/diag-orangecrab-matched-on-main.test.tsx:
+autoroutingphase: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+DIAG t=0.3s start LayoutPipelineSolver connections=undefined buses=[] options={}
+DIAG t=0.8s start BusLanesPipelineSolver connections=11 buses=[[1,null,null]] options={"reserveEscapeSites":true,"hasLaterBusRequest":true}
+DIAG t=2.5s start BusLanesPipelineSolver connections=11 buses=[[1,null,null]] options={"reserveEscapeSites":true,"hasLaterBusRequest":true}
+DIAG t=4.6s start BusLanesPipelineSolver connections=25 buses=[[0.2521820000000002,null,null]] options={"reserveEscapeSites":true,"hasLaterBusRequest":false}
+DIAG t=29.5s start AutoroutingPipelineSolver9_PreloadedTraceGraph connections=undefined buses=[] options={}
+Async effect error in PcbTraceRender "autorouting":
+AutorouterError: BGA escape routing: candidate violates board clearance (failed-node re-planning stopped after 0 re-plans: the failure is not tied to a single node) (capacity-autorouter@0.0.1176)
+    at runCycleAndQueueNextCycle (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/CapacityMeshAutorouter.ts:332:24)
+    at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/lib/utils/autorouting/CapacityMeshAutorouter.ts:392:27)
+DIAG t=38.5s done nets=50 traces=47 errors=["BGA escape routing: candidate violates board clearance (failed-node re-planning stopped after 0 re-plans: the failure is not tied to a single node) (capacity-autorouter@0.0.1176)"]
+43 |       circuit.db.pcb_autorouting_error
+44 |         .list()
+45 |         .map((error) => error.message.slice(0, 300)),
+46 |     )}`,
+47 |   )
+48 |   expect(circuit.db.pcb_autorouting_error.list()).toEqual([])
+                                                       ^
+error: expect(received).toEqual(expected)
+
+- []
++ [
++   {
++     "error_type": "pcb_autorouting_error",
++     "message": "BGA escape routing: candidate violates board clearance (failed-node re-planning stopped after 0 re-plans: the failure is not tied to a single node) (capacity-autorouter@0.0.1176)",
++     "pcb_autorouting_error_id": "pcb_autorouting_error_0",
++     "pcb_error_id": "pcb_autorouter_error_subcircuit_subcircuit_source_group_0",
++     "type": "pcb_autorouting_error",
++   },
++ ]
+
+- Expected  - 1
++ Received  + 9
+
+      at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/repros/diag-orangecrab-matched-on-main.test.tsx:48:51)
+
+::error file=core/tests/repros/diag-orangecrab-matched-on-main.test.tsx,line=48,col=51,title=error: expect(received).toEqual(expected)::- []%0A+ [%0A+   {%0A+     "error_type": "pcb_autorouting_error",%0A+     "message": "BGA escape routing: candidate violates board clearance (failed-node re-planning stopped after 0 re-plans: the failure is not tied to a single node) (capacity-autorouter@0.0.1176)",%0A+     "pcb_autorouting_error_id": "pcb_autorouting_error_0",%0A+     "pcb_error_id": "pcb_autorouter_error_subcircuit_subcircuit_source_group_0",%0A+     "type": "pcb_autorouting_error",%0A+   },%0A+ ]%0A%0A- Expected  - 1%0A+ Received  + 9%0A%0A      at <anonymous> (/home/runner/work/core-ddr-benchmark/core-ddr-benchmark/core/tests/repros/diag-orangecrab-matched-on-main.test.tsx:48:51)
+(fail) diag: OrangeCrab length-matched board on main [38542.70ms]
+
+::endgroup::
+
+ 0 pass
+ 1 fail
+ 1 expect() calls
+Ran 1 test across 1 file. [40.09s]
+test exit 1
+seconds 40
