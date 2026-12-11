@@ -1,0 +1,38 @@
+{
+  "missing_traces": [],
+  "disconnected_ports": [],
+  "trace_overlap": [],
+  "pad_trace": [],
+  "via_trace": [],
+  "via_pad": [],
+  "via_spacing": [],
+  "contiguous": [],
+  "via_in_pad": [],
+  "hole_trace": [],
+  "width": [],
+  "ddr_constraints": [],
+  "ddr_matching": [
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 byte0: skew increased by 0.659133 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 DQS0: skew increased by 0.049787 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 byte1: skew increased by 0.870777 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 DQS1: skew increased by 0.160264 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U4 address/command: skew increased by 0.694732 mm from the original routed board"
+    }
+  ],
+  "ddr_package_matching": [],
+  "ddr_delay_matching": []
+}
