@@ -547,10 +547,10 @@ index 0000000..0eaa7c9
 \ No newline at end of file
 diff --git a/tests/repros/h3-routing-phase-future-intent.test.tsx b/tests/repros/h3-routing-phase-future-intent.test.tsx
 new file mode 100644
-index 0000000..a932c00
+index 0000000..3995dda
 --- /dev/null
 +++ b/tests/repros/h3-routing-phase-future-intent.test.tsx
-@@ -0,0 +1,62 @@
+@@ -0,0 +1,66 @@
 +import { expect, test } from "bun:test"
 +import "tests/fixtures/extend-expect-any-svg"
 +import { createHash } from "node:crypto"
@@ -591,8 +591,12 @@ index 0000000..a932c00
 +  await circuit.renderUntilSettled()
 +
 +  expect(busLanesStarts).toHaveLength(1)
-+  // The router is built from the byte 0 request alone.
-+  expect(busLanesStarts[0]!.solverConstructorArgs).toHaveLength(1)
++  // Beside its request the router is told only that a later bus phase
++  // exists, not what the later phases route.
++  expect(busLanesStarts[0]!.solverConstructorArgs[1]).toEqual({
++    reserveEscapeSites: "auto",
++    hasLaterBusRequest: true,
++  })
 +  const phaseSimpleRouteJson: SimpleRouteJson = busLanesStarts[0]!.solverParams
 +  expect(phaseSimpleRouteJson.connections).toHaveLength(8)
 +  expect(circuit.db.pcb_smtpad.list()).toHaveLength(445)
