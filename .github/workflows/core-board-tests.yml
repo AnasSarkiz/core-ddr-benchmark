@@ -15,12 +15,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [fix]
+        name: [repro, fix]
     steps:
       - uses: actions/checkout@v4
         with:
           repository: tscircuit/core
-          ref: 90602266c2e86bd626319ad6cc0646a0615fef74
+          ref: 16b450555cab81fd42c93e777d20d21f5bb9e23e
           path: core
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -33,7 +33,7 @@ jobs:
           cd core && git log --oneline -1
           git apply ../harness-repo/harness/core-exp/board-tests/${{ matrix.name }}.patch && git add -A
           bun install > /dev/null 2>&1; grep '"version"' node_modules/@tscircuit/bus-lanes-solver/package.json
-          bunx biome format --write lib tests/features/autorouter-bus-lanes.test.tsx tests/repros/h3-routing-phase-future-intent.test.tsx tests/repros/repro-a13-ddr-byte-buses-then-remaining.test.tsx tests/fixtures/native-ddr-routing-board.tsx tests/fixtures/h3-routing-phase-intent/snapshot.ts $(ls tests/utils/autorouting/bus-lanes-planned-route-handoff.test.tsx tests/utils/autorouting/later-routing-requests-drc-tolerances.test.tsx 2>/dev/null) 2>&1 | tail -2
+          bunx biome format --write lib tests/repros/h3-routing-phase-future-intent.test.tsx tests/repros/repro-a13-ddr-byte-buses-then-remaining.test.tsx tests/fixtures/native-ddr-routing-board.tsx tests/fixtures/h3-routing-phase-intent/snapshot.ts $(ls tests/utils/autorouting/bus-lanes-planned-route-handoff.test.tsx tests/utils/autorouting/later-routing-requests-drc-tolerances.test.tsx 2>/dev/null) 2>&1 | tail -2
           bunx tsc --noEmit 2>&1 | head -30; echo TSC_DONE
           bun run check:class-exports 2>&1 | tail -3
           show() { grep -E "\(pass\)|\(fail\)|\(skip\)|error:|Expected|Received|^[-+] |does not match|^ +[0-9]+ (pass|fail|skip)" | cut -c1-400 | head -40; }
@@ -42,9 +42,12 @@ jobs:
             BUN_UPDATE_SNAPSHOTS=1 bun test tests/utils/autorouting/bus-lanes-planned-route-handoff.test.tsx 2>&1 | show
             bun test tests/utils/autorouting/later-routing-requests-drc-tolerances.test.tsx 2>&1 | show
           fi
-          bun test tests/repros/unconstrained-bus-split-phases-control.test.tsx tests/repros/length-matched-bus-partial-global-cohort.test.tsx tests/repros/length-matched-bus-complete-phase-control.test.tsx tests/repros/repro-length-matched-bus-split-across-phases.test.tsx --timeout 120000 2>&1 | show
-          bun test tests/features/autorouter-bus-lanes.test.tsx 2>&1 | show
-          BUN_UPDATE_SNAPSHOTS=1 bun test tests/features/autorouter-bus-lanes-am3352.test.tsx 2>&1 | show
+          bun test tests/features/autorouter-bus-lanes.test.tsx tests/repros/unconstrained-bus-split-phases-control.test.tsx tests/repros/length-matched-bus-partial-global-cohort.test.tsx tests/repros/length-matched-bus-complete-phase-control.test.tsx tests/repros/repro-length-matched-bus-split-across-phases.test.tsx --timeout 120000 2>&1 | show
+          # The A13 test is skipped in CI; run it here to refresh its snapshot.
+          a13=tests/repros/repro-a13-ddr-byte-buses-then-remaining.test.tsx
+          sed -i 's/^test\.skip(/test(/' $a13
+          BUN_UPDATE_SNAPSHOTS=1 bun test $a13 2>&1 | show
+          sed -i 's/^test(/test.skip(/' $a13
           git add -A && git status --short
           mkdir -p ../out && git diff --cached --binary > ../out/core-${{ matrix.name }}.result.patch
       - name: Publish
