@@ -13,13 +13,14 @@ jobs:
       fail-fast: false
       matrix:
         circuit: [h3, a64, stmp157, a13, orangecrab, h616, glider, imx6, icepi, butterstick]
-        variant: [main]
+        variant: [fixp]
     steps:
       - name: Variant
         id: v
         run: |
           case "${{ matrix.variant }}" in
             main*) echo "ref=main" >> $GITHUB_OUTPUT ;;
+            fixp) echo "ref=16b450555cab81fd42c93e777d20d21f5bb9e23e" >> $GITHUB_OUTPUT ;;
             fix*) echo "ref=fix/phases-future-routing-intent" >> $GITHUB_OUTPUT ;;
           esac
       - uses: actions/checkout@v4
@@ -31,16 +32,19 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.4.3'
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
       - name: Prepare
         run: |
           cd core && git log --oneline -1
+          if [ "${{ matrix.variant }}" = fixp ]; then git apply ../harness-repo/harness/core-exp/board-tests/fix.patch; fi
           case "${{ matrix.variant }}" in
             *73*) sed -i -E 's#bus-lanes-solver/0\.0\.7[0-9]\.tgz#bus-lanes-solver/0.0.73.tgz#' package.json ;;
           esac
           case "${{ matrix.variant }}" in
             *r) sed -i 's#getBusLanesInputFromSrj(input))#getBusLanesInputFromSrj(input), { reserveEscapeSites: true })#' lib/utils/autorouting/BusLanesAutorouter.ts ;;
           esac
-          git diff | grep '^[+-]' | grep -v '^[+-][+-]' | cut -c1-200
+          git diff --stat | tail -3
           bun install --ignore-scripts > /dev/null 2>&1 || bun install > /dev/null 2>&1
           grep '"version"' node_modules/@tscircuit/bus-lanes-solver/package.json node_modules/@tscircuit/capacity-autorouter/package.json
       - name: Route
