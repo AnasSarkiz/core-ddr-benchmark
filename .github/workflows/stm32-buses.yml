@@ -1,0 +1,66 @@
+name: STM32 validation - where the bus phase spends its time
+
+on:
+  push:
+    branches: [ci/stm32-validation]
+    paths: ['harness/stm32-buses.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/core, ref: 78e95866a6209b8734617783403873c69158496b, path: core, persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.4.3' }
+      - name: Route STM32MP157 on Core main and keep the phase requests
+        run: |
+          cd core && bun install --ignore-scripts > /dev/null
+          bun run benchmark:ddr --circuit stmp157 --timeout 300 > route.log 2>&1 || true
+          tail -4 route.log
+          find ddr-benchmark-results -maxdepth 3 | head -40
+          dest=../out/next3/stmp157; mkdir -p "$dest"
+          cp ddr-benchmark-results/results.json ddr-benchmark-results/report.md "$dest"/
+          for f in $(find ddr-benchmark-results/stmp157 -name 'phase-*-start.srj.json'); do gzip -9c "$f" > "$dest/$(basename "$f").gz"; done
+          cp ddr-benchmark-results/stmp157/progress.json "$dest"/ 2>/dev/null || true
+          ls -la "$dest"
+      - name: Publish
+        if: always()
+        run: |
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          git fetch -q origin stm32/results && git checkout -q -B r FETCH_HEAD
+          mkdir -p runs && cp -r ../out/. runs/ && git add -A runs && git commit -qm "next3 stmp157" && git push -q origin HEAD:stm32/results
+  trace:
+    needs: route
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        busLanes: ['0.0.81', '0.0.82']
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Fetch the phase request
+        run: |
+          cd harness-repo && git fetch -q origin stm32/results
+          mkdir -p ../results && git archive FETCH_HEAD runs/next3/stmp157 | tar -x -C ../results && ls -la ../results/runs/next3/stmp157
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/core, ref: 78e95866a6209b8734617783403873c69158496b, path: core, persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.4.3' }
+      - name: Trace the bus-lanes pipeline
+        run: |
+          cd core && bun install --ignore-scripts > /dev/null
+          if [ "${{ matrix.busLanes }}" != "0.0.81" ]; then bun add --ignore-scripts "@tscircuit/bus-lanes-solver@https://jscdn.tscircuit.com/@tscircuit/bus-lanes-solver/${{ matrix.busLanes }}.tgz" > /dev/null 2>&1; fi
+          grep '"version"' node_modules/@tscircuit/bus-lanes-solver/package.json
+          mkdir -p scripts && cp ../harness-repo/harness/stm32/trace-bus-lanes.ts scripts/stm32-trace-bus-lanes.ts
+          grep -m1 "model name" /proc/cpuinfo
+          bun scripts/stm32-trace-bus-lanes.ts "bus-lanes-${{ matrix.busLanes }}" ../results/runs/next3/stmp157/phase-1-start.srj.json.gz 600 2>&1 | grep -E "^BL|rror" | cut -c1-700
