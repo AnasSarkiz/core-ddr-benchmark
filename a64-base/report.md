@@ -24,9 +24,9 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | P80 time | 300.0s |
 | Core DDR | P90 time | 300.0s |
 | Core DDR | P95 time | 300.0s |
-| Core DDR | Memory P50 | 1145.9 MiB |
-| Core DDR | Memory P80 | 1145.9 MiB |
-| Core DDR | Memory P90 | 1145.9 MiB |
+| Core DDR | Memory P50 | 1285.5 MiB |
+| Core DDR | Memory P80 | 1285.5 MiB |
+| Core DDR | Memory P90 | 1285.5 MiB |
 | Core DDR | Average vias | n/a |
 | Core DDR | Average wire length (mm) | n/a |
 
@@ -112,8 +112,8 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 12.178s | 100.0% |
-| **Total** | **12.178s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 10.184s | 100.0% |
+| **Total** | **10.184s** | **100.0%** |
 
 </details>
 
@@ -128,8 +128,8 @@ Times are summed; unfinished phases are excluded.
 | a64 | Skew checks failed | 0 |
 | a64 | Skew checks incomplete | 14 |
 | a64 | Skew checks uncertain | 0 |
-| a64 | Wall time | 15.1s |
-| a64 | Peak RSS | 1145.9 MiB |
+| a64 | Wall time | 12.4s |
+| a64 | Peak RSS | 1285.5 MiB |
 | a64 | Vias | 0 |
 | a64 | Wire length (mm) | 0.00 |
 | a64 | DRC issues | 0 |
@@ -154,7 +154,7 @@ Times are summed; unfinished phases are excluded.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · AMD EPYC 9V74 80-Core Processor · 300s render budget per circuit.
+Bun 1.4.3 · linux x64 · AMD EPYC 9V45 96-Core Processor · 300s render budget per circuit.
 Benchmark render fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 Assessment fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 
