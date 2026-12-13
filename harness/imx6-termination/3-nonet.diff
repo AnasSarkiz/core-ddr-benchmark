@@ -1,0 +1,23 @@
+diff --git a/lib/escape-site-reservations.ts b/lib/escape-site-reservations.ts
+index 87ce988..fdd29b0 100644
+--- a/lib/escape-site-reservations.ts
++++ b/lib/escape-site-reservations.ts
+@@ -577,12 +577,15 @@ function getEnclosedPassivePadReservations(
+       escapeReservationContext,
+     )
+     if (!site) continue
+-    reservations.push(
+-      getViaSiteReservation(
++    reservations.push({
++      ...getViaSiteReservation(
+         { pad, center: site, layers: [...copperLayers], viaDiameter },
+         escapeReservationContext,
+       ),
+-    )
++      // Lanes find their pads by the ids of their net, so the site carries
++      // none of them.
++      connectedTo: [],
++    })
+   }
+   return reservations
+ }
