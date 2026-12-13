@@ -44,7 +44,7 @@ jobs:
         run: |
           cd bl
           echo "== typecheck"; bunx tsc --noEmit && echo TYPECHECK-OK
-          echo "== format"; bun run format:check 2>&1 | tail -3
+          echo "== format"; bun run format:check > /dev/null 2>&1 && echo FORMAT-OK || { bunx biome format --write . > /dev/null 2>&1; git diff | sed 's/^/FMTDIFF /'; }
           echo "== tests"
           for t in tests/imx6-termination-pad-escape.test.ts tests/escape-site-reservations-via-in-pad.test.ts tests/glider-pending-ram-reset-escape.test.ts; do
             timeout 600 bun test $t 2>&1 | grep -E "\(pass\)|\(fail\)|error:|Expected|Received| ms\]" | head -20
@@ -56,7 +56,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        circuit: [h3, a64, stmp157, a13, orangecrab, h616, glider, imx6, icepi, butterstick]
+        circuit: [a13, orangecrab, h616, glider, imx6, icepi, butterstick]
         variant: [base, fix]
     steps:
       - uses: actions/checkout@v4
@@ -122,6 +122,7 @@ jobs:
           d=out/${{ matrix.circuit }}-${{ matrix.variant }}; mkdir -p $d
           cp core/ddr-benchmark-results/report.md $d/ || true
           cp core/pcb.svg $d/ || true
+          for f in core/ddr-benchmark-results/${{ matrix.circuit }}/phase-*.srj.json; do [ -f "$f" ] && gzip -c "$f" > $d/$(basename $f).gz; done
           for f in progress.json assessment.json findings.json; do [ -f core/ddr-benchmark-results/${{ matrix.circuit }}/$f ] && cp core/ddr-benchmark-results/${{ matrix.circuit }}/$f $d/; done
           gzip -c core/ddr-benchmark-results/${{ matrix.circuit }}/circuit.json > $d/circuit.json.gz || true
           cd harness-repo

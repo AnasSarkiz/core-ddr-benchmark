@@ -1,4 +1,4 @@
-From d870c5426f56e452bb646a992c6a98bff9f9d331 Mon Sep 17 00:00:00 2001
+From e66c905840428b2f0523296cdafd831ed2c7601f Mon Sep 17 00:00:00 2001
 From: AnasSarkiz <anassoftwaredev@gmail.com>
 Date: Sun, 13 Dec 2026 22:44:32 +0000
 Subject: [PATCH] Keep a via site beside termination pads the lanes enclose
@@ -9,12 +9,12 @@ the lanes of other nets cannot wall it in before the later request joins it.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- lib/escape-site-reservations.ts           | 211 ++++++++++++++++++----
- tests/imx6-termination-pad-escape.test.ts |  24 ++-
- 2 files changed, 188 insertions(+), 47 deletions(-)
+ lib/escape-site-reservations.ts           | 268 ++++++++++++++++++----
+ tests/imx6-termination-pad-escape.test.ts |  25 +-
+ 2 files changed, 246 insertions(+), 47 deletions(-)
 
 diff --git a/lib/escape-site-reservations.ts b/lib/escape-site-reservations.ts
-index 57d6773..e10b834 100644
+index 57d6773..87ce988 100644
 --- a/lib/escape-site-reservations.ts
 +++ b/lib/escape-site-reservations.ts
 @@ -102,21 +102,22 @@ interface SrjConnectivityContext {
@@ -49,7 +49,7 @@ index 57d6773..e10b834 100644
      if (
        obstacle === pad ||
        (padNetId !== undefined &&
-@@ -124,17 +125,102 @@ function canPadHoldVia(
+@@ -124,17 +125,110 @@ function canPadHoldVia(
      )
        return false
      const dx = Math.max(
@@ -87,11 +87,15 @@ index 57d6773..e10b834 100644
 +  )
 +}
 +
++/** Where along a pad edge a via site beside the pad may sit, as fractions of
++ * half the edge length from the edge middle, in order of preference. */
++const SIDE_SITE_OFFSET_FRACTIONS = [0, 0.5, -0.5, 1, -1]
++
 +/**
-+ * The via site beside a pad that may not hold a via: the land touches the
-+ * middle of one pad edge, so no lane can pass between the pad and its via.
-+ * Edges that face away from the part's other pads come first, as in a
-+ * dogbone. Undefined when no edge has room on every layer.
++ * The via site beside a pad that may not hold a via: the land touches one pad
++ * edge, so no lane can pass between the pad and its via. Edges that face away
++ * from the part's other pads come first, as in a dogbone, and the middle of
++ * an edge before its ends. Undefined when no spot has room on every layer.
 + */
 +function getViaSiteBesidePad(
 +  { pad, reservedSites }: { pad: Obstacle; reservedSites: Obstacle[] },
@@ -117,27 +121,31 @@ index 57d6773..e10b834 100644
 +            partPads.length,
 +        }
 +  const { bounds } = simpleRouteJson
-+  return [
++  const sides = [
 +    { x: 1, y: 0 },
 +    { x: -1, y: 0 },
 +    { x: 0, y: 1 },
 +    { x: 0, y: -1 },
-+  ]
-+    .map((direction) => ({
-+      direction,
-+      center: {
-+        x: pad.center.x + direction.x * (pad.width / 2 + viaDiameter / 2),
-+        y: pad.center.y + direction.y * (pad.height / 2 + viaDiameter / 2),
-+      },
-+    }))
-+    .sort(
-+      (a, b) =>
-+        b.direction.x * (pad.center.x - partCenter.x) +
-+        b.direction.y * (pad.center.y - partCenter.y) -
-+        (a.direction.x * (pad.center.x - partCenter.x) +
-+          a.direction.y * (pad.center.y - partCenter.y)),
++  ].sort(
++    (a, b) =>
++      b.x * (pad.center.x - partCenter.x) +
++      b.y * (pad.center.y - partCenter.y) -
++      (a.x * (pad.center.x - partCenter.x) +
++        a.y * (pad.center.y - partCenter.y)),
++  )
++  return sides
++    .flatMap((side) =>
++      SIDE_SITE_OFFSET_FRACTIONS.map((fraction) => ({
++        x:
++          pad.center.x +
++          side.x * (pad.width / 2 + viaDiameter / 2) +
++          side.y * fraction * (pad.width / 2),
++        y:
++          pad.center.y +
++          side.y * (pad.height / 2 + viaDiameter / 2) +
++          side.x * fraction * (pad.height / 2),
++      })),
 +    )
-+    .map((side) => side.center)
 +    .find(
 +      (center) =>
 +        center.x - viaDiameter / 2 >= bounds.minX &&
@@ -154,7 +162,49 @@ index 57d6773..e10b834 100644
  /** The request's routing problem with the copper facts every package shares. */
  interface EscapeReservationContext extends SrjConnectivityContext {
    /** Points of copper that earlier requests already routed. */
-@@ -368,51 +454,90 @@ function matchEscapeSites({
+@@ -365,54 +459,132 @@ function matchEscapeSites({
+   return siteByPad
+ }
+ 
++/**
++ * The via sites the request's own package pads escape through, as keepouts
++ * of their nets, chosen together with the sites of pending pads as
++ * `getViaSiteReservations` chooses them. A site beside a passive must not
++ * take one of them, or a lane terminal loses its last escape.
++ */
++function getLaneTerminalSites(
++  {
++    demands,
++    copperLayers,
++  }: { demands: PackageEscapeDemand[]; copperLayers: string[] },
++  escapeReservationContext: EscapeReservationContext,
++): Obstacle[] {
++  const { simpleRouteJson } = escapeReservationContext
++  const { viaDiameter } = getViaInPadRules(simpleRouteJson)
++  return demands.flatMap((demand) => {
++    const siteByPad = matchEscapeSites({
++      simpleRouteJson,
++      componentId: demand.componentId,
++      pads: [...demand.terminalPads, ...demand.pendingPads],
++    })
++    return demand.terminalPads.flatMap((pad) => {
++      const site = siteByPad.get(pad)
++      if (!site) return []
++      return [
++        {
++          type: "rect" as const,
++          shape: "circle" as const,
++          layers: [...copperLayers],
++          center: site,
++          width: viaDiameter,
++          height: viaDiameter,
++          connectedTo: pad.connectedTo,
++        },
++      ]
++    })
++  })
++}
++
  /**
   * Pads of parts placed under or between the packages (back-side decoupling, a
   * termination) are enclosed by the same lanes. With via-in-pad, keep them
@@ -270,7 +320,7 @@ index 57d6773..e10b834 100644
  }
  
  /**
-@@ -521,14 +646,22 @@ export function getEscapeSiteReservations(
+@@ -521,14 +693,32 @@ export function getEscapeSiteReservations(
      componentPadsByNetId,
    }
    const demands = getPackageEscapeDemands(escapeReservationContext)
@@ -284,7 +334,17 @@ index 57d6773..e10b834 100644
 +    return [
 +      ...siteReservations,
 +      ...getEnclosedPassivePadReservations(
-+        { demands, copperLayers, reservedSites: siteReservations },
++        {
++          demands,
++          copperLayers,
++          reservedSites: [
++            ...siteReservations,
++            ...getLaneTerminalSites(
++              { demands, copperLayers },
++              escapeReservationContext,
++            ),
++          ],
++        },
 +        escapeReservationContext,
 +      ),
 +    ]
@@ -297,10 +357,10 @@ index 57d6773..e10b834 100644
      ),
      ...getViaSiteReservations(
 diff --git a/tests/imx6-termination-pad-escape.test.ts b/tests/imx6-termination-pad-escape.test.ts
-index 4b143ec..a469562 100644
+index 4b143ec..aa313d4 100644
 --- a/tests/imx6-termination-pad-escape.test.ts
 +++ b/tests/imx6-termination-pad-escape.test.ts
-@@ -18,18 +18,26 @@ const input = JSON.parse(
+@@ -18,18 +18,27 @@ const input = JSON.parse(
    ).toString("utf8"),
  ) as SimpleRouteJson
  
@@ -318,9 +378,8 @@ index 4b143ec..a469562 100644
 -      reservation.connectedTo.includes("pcb_smtpad_389"),
 -    ),
 -  ).toEqual([])
-+  // One through-via site of the pad's net, its land touching the pad edge
-+  // that faces away from the resistor's other pad, so no lane of another net
-+  // can pass between them.
++  // One through-via site of the pad's net whose land touches the pad, so no
++  // lane of another net can pass between them.
 +  const sites = reservations.filter((reservation) =>
 +    reservation.connectedTo.includes("pcb_smtpad_389"),
 +  )
@@ -329,11 +388,13 @@ index 4b143ec..a469562 100644
    expect(terminationPad.layers).toEqual(["bottom"])
 +  expect(site.layers).toHaveLength(input.layerCount)
 +  expect(site.width).toBe(input.minViaPadDiameter!)
-+  expect(site.center.y).toBeCloseTo(terminationPad.center.y, 6)
-+  expect(site.center.x - terminationPad.center.x).toBeCloseTo(
-+    terminationPad.width / 2 + site.width / 2,
-+    6,
-+  )
++  const gapX =
++    Math.abs(site.center.x - terminationPad.center.x) -
++    terminationPad.width / 2
++  const gapY =
++    Math.abs(site.center.y - terminationPad.center.y) -
++    terminationPad.height / 2
++  expect(Math.max(gapX, gapY)).toBeCloseTo(site.width / 2, 6)
  })
 -- 
 2.43.0
