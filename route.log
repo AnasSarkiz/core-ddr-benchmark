@@ -1,0 +1,2 @@
+$ bun scripts/benchmark-ddr/run.ts --circuit "h3" --timeout "300"
+h3: timeout, 0/53 nets, 300.06s

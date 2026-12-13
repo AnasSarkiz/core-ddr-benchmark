@@ -1,0 +1,148 @@
+## Benchmark Results
+
+Each circuit ran locally in a fresh process.
+
+Dataset: `core-ddr` · Scenarios: 1
+Commit: [`adb7801`](https://github.com/tscircuit/core/commit/adb7801c3ecce3ec080763fb9a8f926d951443c8)
+
+| Solver | Metric | Local |
+| --- | --- | ---: |
+| Core DDR | Completion | 0.0% (0/1) |
+| Core DDR | DRC pass | 0.0% (0/1) |
+| Core DDR | Connected nets | 0/53 |
+| Core DDR | DRC issues | n/a |
+| Core DDR | Failed | 0 |
+| Core DDR | Timeouts | 1 |
+| Core DDR | Crashes | 0 |
+| Core DDR | Skew checks passed | 0 |
+| Core DDR | Skew checks failed | 0 |
+| Core DDR | Skew checks incomplete | 9 |
+| Core DDR | Skew checks uncertain | 0 |
+| Core DDR | P50 time | 300.0s |
+| Core DDR | P60 time | 300.0s |
+| Core DDR | P70 time | 300.0s |
+| Core DDR | P80 time | 300.0s |
+| Core DDR | P90 time | 300.0s |
+| Core DDR | P95 time | 300.0s |
+| Core DDR | Memory P50 | 1028.8 MiB |
+| Core DDR | Memory P80 | 1028.8 MiB |
+| Core DDR | Memory P90 | 1028.8 MiB |
+| Core DDR | Average vias | n/a |
+| Core DDR | Average wire length (mm) | n/a |
+
+Completion = all requested nets routed. DRC pass = completed routing and clean physical checks. Length/skew misses are reported separately and do not discard a route.
+Failed and timed-out circuits count as 300s in timing percentiles. Lower time is better. Vias and wire length use 0 completed circuits.
+
+### Length matching
+
+Skew counts are individual required checks, not whole boards. Incomplete = missing routes; uncertain = unresolved timing. Lower skew is better.
+
+| Metric | Local |
+| --- | ---: |
+| Measured groups | 0/6 |
+| Mean skew (mm) | n/a |
+| Worst skew (mm) | n/a |
+
+Mean and worst use 0 complete groups. Missing results are n/a.
+
+<details>
+<summary>Matching against the original board</summary>
+
+Preserved means no worse than the original board. Timing limits are checked separately. ST P/N pairs are informational.
+
+| Circuit | Lane | Original (mm) | Local (mm) | Matching |
+| --- | --- | ---: | ---: | --- |
+| h3 | DU1 byte0 | 7.932 | n/a | Incomplete |
+| h3 | DU1 DQS0 | 0.014 | n/a | Incomplete |
+| h3 | DU1 byte1 | 6.816 | n/a | Incomplete |
+| h3 | DU1 DQS1 | 0.023 | n/a | Incomplete |
+| h3 | DU1 clock | 0.066 | n/a | Incomplete |
+| h3 | DU1 address/command | 15.015 | n/a | Incomplete |
+
+</details>
+
+<details>
+<summary>Length and skew checks</summary>
+
+Values use the unit in Target. Orig = original-board matching target. Info = comparison only. Timing estimates can be uncertain.
+
+| Circuit | Check | Target | Local | Status |
+| --- | --- | ---: | ---: | --- |
+| h3 | DU1 byte0 DQ to DQS | ≤1.270 mm | n/a | Incomplete |
+| h3 | DU1 DQS0 pair | ≤0.254 mm | n/a | Incomplete |
+| h3 | DU1 byte1 DQ to DQS | ≤1.270 mm | n/a | Incomplete |
+| h3 | DU1 DQS1 pair | ≤0.254 mm | n/a | Incomplete |
+| h3 | DU1 clock pair | ≤0.254 mm | n/a | Incomplete |
+| h3 | DU1 DQS to CK | ≤20.320 mm | n/a | Incomplete |
+| h3 | DU1 address/command to CK | ≤15.240 mm | n/a | Incomplete |
+| h3 | DU1 byte0 DM to DQS | Orig ≤1.327 mm | n/a | Incomplete |
+| h3 | DU1 byte1 DM to DQS | Orig ≤0.168 mm | n/a | Incomplete |
+
+</details>
+
+<details>
+<summary>Lane audit</summary>
+
+Full signal mappings, sources and routing targets are in results.json.
+
+| Circuit | Groups | Cross-lane decisions | Reset/static paths | Uncovered signals |
+| --- | ---: | ---: | ---: | ---: |
+| h3 | 6 | 2 | 1 | 0 |
+
+</details>
+
+<details>
+<summary>Local pipeline stage timings</summary>
+
+**Core DDR**
+
+Stage timings unavailable for this report.
+
+</details>
+
+<details>
+<summary>Per-circuit results (1)</summary>
+
+| Circuit | Metric | Local |
+| --- | --- | ---: |
+| h3 | Outcome | Timeout |
+| h3 | Connected nets | 0/53 |
+| h3 | Skew checks passed | 0 |
+| h3 | Skew checks failed | 0 |
+| h3 | Skew checks incomplete | 9 |
+| h3 | Skew checks uncertain | 0 |
+| h3 | Wall time | 300.1s |
+| h3 | Peak RSS | 1028.8 MiB |
+| h3 | Vias | 0 |
+| h3 | Wire length (mm) | 0.00 |
+| h3 | DRC issues | 0 |
+| h3 | Unfinished phase | BUSES (BusLanesPipelineSolver) |
+
+</details>
+
+<details>
+<summary>Dependency versions</summary>
+
+| Package | Local |
+| --- | --- |
+| @tscircuit/bus-lanes-solver | 0.0.82 |
+| @tscircuit/capacity-autorouter | 0.0.1177 |
+| @tscircuit/fanout-solver | 0.0.108 |
+| @tscircuit/checks | 0.0.285 |
+| @tscircuit/props | 0.0.754 |
+| circuit-json | 0.0.570 |
+
+</details>
+
+<details>
+<summary>Runtime, provenance and scope</summary>
+
+Bun 1.4.3 · linux x64 · AMD EPYC 9V74 80-Core Processor · 300s render budget per circuit.
+Benchmark render fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
+Assessment fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
+
+Fresh process per circuit. Validation is timed separately. Connectivity uses final saved copper.
+
+Fixtures keep original placements and routing rules. Detailed sources, audit decisions and model assumptions are retained in results.json.
+
+</details>
