@@ -1,0 +1,46 @@
+name: H3 and STM32MP157 - bus phase requests on Core main
+
+on:
+  push:
+    branches: [ci/h3-stm32-bus-phase]
+    paths: ['harness/h3stm/requests.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [h3, stmp157]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/core, ref: adb7801c3ecce3ec080763fb9a8f926d951443c8, path: core, persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.4.3' }
+      - name: Route on Core main and keep the phase requests
+        run: |
+          cd core && git log -1 --format='%H %s' && bun install --ignore-scripts > /dev/null
+          grep '"version"' node_modules/@tscircuit/bus-lanes-solver/package.json
+          bun run benchmark:ddr --circuit ${{ matrix.circuit }} --timeout 300 > route.log 2>&1 || true
+          tail -6 route.log
+          dest=../out/h3stm-main/${{ matrix.circuit }}; mkdir -p "$dest"
+          cp ddr-benchmark-results/results.json ddr-benchmark-results/report.md route.log "$dest"/ || true
+          for f in $(find ddr-benchmark-results/${{ matrix.circuit }} -name 'phase-*.srj.json'); do gzip -9c "$f" > "$dest/$(basename "$f").gz"; done
+          gzip -9c ddr-benchmark-results/${{ matrix.circuit }}/circuit.json > "$dest/circuit.json.gz" || true
+          ls -la "$dest"
+      - name: Publish
+        if: always()
+        run: |
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5; do
+            if git fetch -q origin h3stm/results 2>/dev/null; then git checkout -q -f -B r FETCH_HEAD; else git checkout -q --orphan r && git rm -rq --cached .; fi
+            mkdir -p runs && cp -r ../out/. runs/ && git add -A runs && git commit -qm "requests ${{ matrix.circuit }}" && git push -q origin HEAD:h3stm/results && break
+            sleep $((RANDOM % 10 + 3))
+          done
