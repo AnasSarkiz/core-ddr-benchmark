@@ -11,8 +11,8 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | DRC pass | 0.0% (0/1) |
 | Core DDR | Connected nets | 0/74 |
 | Core DDR | DRC issues | n/a |
-| Core DDR | Failed | 1 |
-| Core DDR | Timeouts | 0 |
+| Core DDR | Failed | 0 |
+| Core DDR | Timeouts | 1 |
 | Core DDR | Crashes | 0 |
 | Core DDR | Skew checks passed | 0 |
 | Core DDR | Skew checks failed | 0 |
@@ -24,9 +24,9 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | P80 time | 300.0s |
 | Core DDR | P90 time | 300.0s |
 | Core DDR | P95 time | 300.0s |
-| Core DDR | Memory P50 | 1322.8 MiB |
-| Core DDR | Memory P80 | 1322.8 MiB |
-| Core DDR | Memory P90 | 1322.8 MiB |
+| Core DDR | Memory P50 | 1322.4 MiB |
+| Core DDR | Memory P80 | 1322.4 MiB |
+| Core DDR | Memory P90 | 1322.4 MiB |
 | Core DDR | Average vias | n/a |
 | Core DDR | Average wire length (mm) | n/a |
 
@@ -107,13 +107,7 @@ Full signal mappings, sources and routing targets are in results.json.
 
 **Core DDR**
 
-Recorded phases from 1/1 circuits (1 partial).
-Times are summed; unfinished phases are excluded.
-
-| Stage | Total time | % of stage time |
-| --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 231.597s | 100.0% |
-| **Total** | **231.597s** | **100.0%** |
+Stage timings unavailable for this report.
 
 </details>
 
@@ -122,14 +116,14 @@ Times are summed; unfinished phases are excluded.
 
 | Circuit | Metric | Local |
 | --- | --- | ---: |
-| stmp157 | Outcome | Failed |
+| stmp157 | Outcome | Timeout |
 | stmp157 | Connected nets | 0/74 |
 | stmp157 | Skew checks passed | 0 |
 | stmp157 | Skew checks failed | 0 |
 | stmp157 | Skew checks incomplete | 12 |
 | stmp157 | Skew checks uncertain | 0 |
-| stmp157 | Wall time | 234.0s |
-| stmp157 | Peak RSS | 1322.8 MiB |
+| stmp157 | Wall time | 300.1s |
+| stmp157 | Peak RSS | 1322.4 MiB |
 | stmp157 | Vias | 0 |
 | stmp157 | Wire length (mm) | 0.00 |
 | stmp157 | DRC issues | 0 |
@@ -154,7 +148,7 @@ Times are summed; unfinished phases are excluded.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · Intel(R) Xeon(R) 6975P-C · 300s render budget per circuit.
+Bun 1.4.3 · linux x64 · AMD EPYC 7763 64-Core Processor · 300s render budget per circuit.
 Benchmark render fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 Assessment fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 
