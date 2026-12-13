@@ -1,0 +1,44 @@
+{
+  "renderCompleted": true,
+  "renderMs": 281213.233474,
+  "phases": [
+    {
+      "phase": "BUSES",
+      "stage": 0,
+      "solver": "BusLanesPipelineSolver",
+      "status": "failed",
+      "startedMs": 2550.137647,
+      "durationMs": 278321.232609,
+      "connections": 52,
+      "cacheStatus": "disabled"
+    }
+  ],
+  "errors": [
+    "_BusLanesPipelineSolver ran out of iterations",
+    "Error: _BusLanesPipelineSolver ran out of iterations"
+  ],
+  "solverEvents": [
+    {
+      "type": "solver:started",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#455 />",
+      "elapsedMs": 2010.433011
+    },
+    {
+      "type": "solver:ended",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#455 />",
+      "solved": true,
+      "failed": false,
+      "iterations": 25,
+      "error": null,
+      "elapsedMs": 2012.8533670000002
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#455 />",
+      "elapsedMs": 2553.812894
+    }
+  ]
+}
