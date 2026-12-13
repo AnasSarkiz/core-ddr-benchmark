@@ -1,0 +1,74 @@
+name: i.MX6 - capture the Core phases and bus-lanes requests
+
+on:
+  push:
+    branches: [ci/imx6-remaining-reach]
+    paths: ['harness/imx6/capture.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [imx6]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Config
+        id: cfg
+        run: |
+          . harness-repo/harness/imx6/config.sh
+          echo "core=$CORE_REF" >> $GITHUB_OUTPUT
+          echo "bus=${BUS_REF:-}" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: ${{ steps.cfg.outputs.core }}
+          path: core
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.3'
+      - name: Install
+        run: |
+          cd core && git log --oneline -1
+          bun install > /dev/null 2>&1 || bun install
+          grep '"version"' node_modules/@tscircuit/bus-lanes-solver/package.json node_modules/@tscircuit/capacity-autorouter/package.json
+      - name: Record solver requests
+        run: |
+          w=core/node_modules/@tscircuit/core-ddr-benchmark/scripts/worker.tsx
+          python3 - "$w" <<'PY'
+          import sys
+          p = sys.argv[1]
+          s = open(p).read()
+          old = "    progress.solverEvents.push({ ...metadata, elapsedMs: performance.now() - started })"
+          new = old + "\n    if (eventName === \"solver:started\") writeFileSync(join(output, `solver-${progress.solverEvents.length}-${metadata.solverName}.args.json`), JSON.stringify(solverConstructorArgs ?? [solverParams]))"
+          assert old in s
+          open(p, "w").write(s.replace(old, new))
+          PY
+      - name: Route
+        run: |
+          cd core
+          bun run benchmark:ddr --circuit ${{ matrix.circuit }} --timeout 300 > route.log 2>&1 || true
+          tail -5 route.log
+          cat ddr-benchmark-results/report.md | grep -E "Connected nets|DRC issues|Skew|P50 time"
+          bun -e 'const p=JSON.parse(await Bun.file("ddr-benchmark-results/${{ matrix.circuit }}/progress.json").text()); console.log("PHASES", p.phases.map(x=>`${x.phase}:${x.status}:${((x.durationMs??0)/1000).toFixed(1)}s`).join(" "), "| ERR", JSON.stringify(p.errors??[]).slice(0,600))' || true
+      - name: Publish
+        if: always()
+        run: |
+          mkdir -p out/${{ matrix.circuit }}
+          cd core/ddr-benchmark-results/${{ matrix.circuit }}
+          for f in *; do gzip -c "$f" > "$GITHUB_WORKSPACE/out/${{ matrix.circuit }}/$f.gz"; done
+          cp ../report.md "$GITHUB_WORKSPACE/out/${{ matrix.circuit }}/report.md"
+          cd "$GITHUB_WORKSPACE/harness-repo"
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5; do
+            if git fetch -q origin diag/imx6-remaining-reach 2>/dev/null; then git checkout -q -B d FETCH_HEAD; else git checkout -q --orphan d; git rm -rq --cached . ; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +; fi
+            rm -rf capture-${{ matrix.circuit }} && cp -r ../out/${{ matrix.circuit }} capture-${{ matrix.circuit }}
+            git add -A && git commit -qm "capture ${{ matrix.circuit }} on core ${{ steps.cfg.outputs.core }}" && git push -q origin HEAD:diag/imx6-remaining-reach && break; sleep 9
+          done
