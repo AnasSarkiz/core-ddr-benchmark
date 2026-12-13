@@ -23,7 +23,7 @@
     "ddr_delay_matching": 0
   },
   "geometryErrors": [],
-  "validationMs": 1970.4884149999998,
+  "validationMs": 1047.978083,
   "ddrSkew": {
     "U2 byte0": {
       "lengthsMm": {
