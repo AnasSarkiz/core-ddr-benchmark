@@ -24,9 +24,9 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | P80 time | 300.0s |
 | Core DDR | P90 time | 300.0s |
 | Core DDR | P95 time | 300.0s |
-| Core DDR | Memory P50 | 1529.9 MiB |
-| Core DDR | Memory P80 | 1529.9 MiB |
-| Core DDR | Memory P90 | 1529.9 MiB |
+| Core DDR | Memory P50 | 1577.2 MiB |
+| Core DDR | Memory P80 | 1577.2 MiB |
+| Core DDR | Memory P90 | 1577.2 MiB |
 | Core DDR | Average vias | n/a |
 | Core DDR | Average wire length (mm) | n/a |
 
@@ -100,8 +100,8 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 128.090s | 100.0% |
-| **Total** | **128.090s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 217.694s | 100.0% |
+| **Total** | **217.694s** | **100.0%** |
 
 </details>
 
@@ -116,8 +116,8 @@ Times are summed; unfinished phases are excluded.
 | glider | Skew checks failed | 0 |
 | glider | Skew checks incomplete | 8 |
 | glider | Skew checks uncertain | 0 |
-| glider | Wall time | 130.0s |
-| glider | Peak RSS | 1529.9 MiB |
+| glider | Wall time | 220.5s |
+| glider | Peak RSS | 1577.2 MiB |
 | glider | Vias | 0 |
 | glider | Wire length (mm) | 0.00 |
 | glider | DRC issues | 0 |
@@ -142,7 +142,7 @@ Times are summed; unfinished phases are excluded.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · AMD EPYC 9V45 96-Core Processor · 300s render budget per circuit.
+Bun 1.4.3 · linux x64 · AMD EPYC 7763 64-Core Processor · 300s render budget per circuit.
 Benchmark render fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 Assessment fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 
