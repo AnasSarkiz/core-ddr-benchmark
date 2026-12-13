@@ -1,0 +1,103 @@
+{
+  "missing_traces": [],
+  "disconnected_ports": [],
+  "trace_overlap": [],
+  "pad_trace": [],
+  "via_trace": [],
+  "via_pad": [],
+  "via_spacing": [],
+  "contiguous": [],
+  "via_in_pad": [],
+  "hole_trace": [],
+  "width": [],
+  "ddr_constraints": [
+    {
+      "type": "ddr_constraint_error",
+      "message": "U11 byte0 DQ/DM to DQS (§9.2): reference target exceeded by 4.731603 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U11 byte1 DQ/DM to DQS (§9.2): reference target exceeded by 3.324755 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U11 address/command to CK (§9.10): reference target exceeded by 9.319722 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U12 byte0 DQ/DM to DQS (§9.2): reference target exceeded by 21.900424 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U12 DQS0 pair (§9.7): reference target exceeded by 11.008668 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U12 byte1 DQ/DM to DQS (§9.2): reference target exceeded by 31.808099 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U12 DQS1 pair (§9.7): reference target exceeded by 16.138785 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U12 inter-byte DQS (§9.9): reference target exceeded by 18.185031 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U12 address/command to CK (§9.10): reference target exceeded by 18.116515 mm"
+    }
+  ],
+  "ddr_matching": [
+    {
+      "type": "ddr_matching_error",
+      "message": "U11 byte0: skew increased by 6.166930 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U11 DQS0: skew increased by 0.211821 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U11 byte1: skew increased by 2.767538 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U11 DQS1: skew increased by 0.178311 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U11 clock: skew increased by 0.208478 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U11 address/command: skew increased by 3.715902 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U12 byte0: skew increased by 21.236796 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U12 DQS0: skew increased by 11.077028 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U12 byte1: skew increased by 29.331835 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U12 DQS1: skew increased by 16.332606 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U12 clock: skew increased by 0.037578 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U12 address/command: skew increased by 9.754033 mm from the original routed board"
+    }
+  ],
+  "ddr_package_matching": [],
+  "ddr_delay_matching": []
+}
