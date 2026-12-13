@@ -1,0 +1,44 @@
+{
+  "renderCompleted": true,
+  "renderMs": 18413.539689,
+  "phases": [
+    {
+      "phase": "BUSES",
+      "stage": 0,
+      "solver": "BusLanesPipelineSolver",
+      "status": "failed",
+      "startedMs": 3124.05118,
+      "durationMs": 14732.656461,
+      "connections": 76,
+      "cacheStatus": "disabled"
+    }
+  ],
+  "errors": [
+    "Error: Native carrier matching exhausted its routing plans",
+    "Error: Error: Native carrier matching exhausted its routing plans"
+  ],
+  "solverEvents": [
+    {
+      "type": "solver:started",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#709 />",
+      "elapsedMs": 2294.146736
+    },
+    {
+      "type": "solver:ended",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#709 />",
+      "solved": true,
+      "failed": false,
+      "iterations": 25,
+      "error": null,
+      "elapsedMs": 2296.502491
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#709 />",
+      "elapsedMs": 3130.502782
+    }
+  ]
+}
