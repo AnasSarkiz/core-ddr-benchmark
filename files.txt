@@ -1,0 +1,11 @@
+total 1464
+drwxr-xr-x 2 runner runner   4096 Dec 13 22:50 .
+drwxr-xr-x 3 runner runner   4096 Dec 13 22:50 ..
+-rw-r--r-- 1 runner runner  43219 Dec 13 22:50 assessment.json
+-rw-r--r-- 1 runner runner 820355 Dec 13 22:50 circuit.json
+-rw-r--r-- 1 runner runner  86458 Dec 13 22:50 findings.json
+-rw-r--r-- 1 runner runner 261253 Dec 13 22:50 phase-1-error.srj.json
+-rw-r--r-- 1 runner runner 261253 Dec 13 22:49 phase-1-start.srj.json
+-rw-r--r-- 1 runner runner   1072 Dec 13 22:50 progress.json
+-rw-r--r-- 1 runner runner    243 Dec 13 22:50 render.log
+-rw-r--r-- 1 runner runner      0 Dec 13 22:50 validation.log
