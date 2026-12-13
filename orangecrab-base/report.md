@@ -18,15 +18,15 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | Skew checks failed | 0 |
 | Core DDR | Skew checks incomplete | 0 |
 | Core DDR | Skew checks uncertain | 0 |
-| Core DDR | P50 time | 39.8s |
-| Core DDR | P60 time | 39.8s |
-| Core DDR | P70 time | 39.8s |
-| Core DDR | P80 time | 39.8s |
-| Core DDR | P90 time | 39.8s |
-| Core DDR | P95 time | 39.8s |
-| Core DDR | Memory P50 | 1317.6 MiB |
-| Core DDR | Memory P80 | 1317.6 MiB |
-| Core DDR | Memory P90 | 1317.6 MiB |
+| Core DDR | P50 time | 27.4s |
+| Core DDR | P60 time | 27.4s |
+| Core DDR | P70 time | 27.4s |
+| Core DDR | P80 time | 27.4s |
+| Core DDR | P90 time | 27.4s |
+| Core DDR | P95 time | 27.4s |
+| Core DDR | Memory P50 | 1312.4 MiB |
+| Core DDR | Memory P80 | 1312.4 MiB |
+| Core DDR | Memory P90 | 1312.4 MiB |
 | Core DDR | Average vias | 98.00 |
 | Core DDR | Average wire length (mm) | 809.42 |
 
@@ -102,9 +102,9 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 26.201s | 73.0% |
-| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 9.685s | 27.0% |
-| **Total** | **35.886s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 17.437s | 70.6% |
+| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 7.255s | 29.4% |
+| **Total** | **24.691s** | **100.0%** |
 
 </details>
 
@@ -119,8 +119,8 @@ Times are summed; unfinished phases are excluded.
 | orangecrab | Skew checks failed | 0 |
 | orangecrab | Skew checks incomplete | 0 |
 | orangecrab | Skew checks uncertain | 0 |
-| orangecrab | Wall time | 39.8s |
-| orangecrab | Peak RSS | 1317.6 MiB |
+| orangecrab | Wall time | 27.4s |
+| orangecrab | Peak RSS | 1312.4 MiB |
 | orangecrab | Vias | 98 |
 | orangecrab | Wire length (mm) | 809.42 |
 | orangecrab | DRC issues | 0 |
@@ -145,7 +145,7 @@ Times are summed; unfinished phases are excluded.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · AMD EPYC 7763 64-Core Processor · 300s render budget per circuit.
+Bun 1.4.3 · linux x64 · Intel(R) Xeon(R) 6975P-C · 300s render budget per circuit.
 Benchmark render fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 Assessment fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 
