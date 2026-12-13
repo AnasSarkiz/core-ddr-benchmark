@@ -1,0 +1,2 @@
+$ bun scripts/benchmark-ddr/run.ts --circuit "imx6" --timeout "300"
+imx6: failed, 42/53 nets, 42.25s
