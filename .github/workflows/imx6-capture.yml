@@ -46,8 +46,8 @@ jobs:
           import sys
           p = sys.argv[1]
           s = open(p).read()
-          old = "    progress.solverEvents.push({ ...metadata, elapsedMs: performance.now() - started })"
-          new = old + "\n    if (eventName === \"solver:started\") writeFileSync(join(output, `solver-${progress.solverEvents.length}-${metadata.solverName}.args.json`), JSON.stringify(solverConstructorArgs ?? [solverParams]))"
+          old = "const { solverParams, solverConstructorArgs, ...metadata } = event"
+          new = old + "\n    if (eventName === \"solver:started\") writeFileSync(join(output, `solver-${progress.solverEvents.length + 1}-${metadata.solverName}.args.json`), JSON.stringify(solverConstructorArgs ?? [solverParams]))"
           assert old in s
           open(p, "w").write(s.replace(old, new))
           PY
