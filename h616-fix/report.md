@@ -24,9 +24,9 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | P80 time | 300.0s |
 | Core DDR | P90 time | 300.0s |
 | Core DDR | P95 time | 300.0s |
-| Core DDR | Memory P50 | 991.1 MiB |
-| Core DDR | Memory P80 | 991.1 MiB |
-| Core DDR | Memory P90 | 991.1 MiB |
+| Core DDR | Memory P50 | 1096.2 MiB |
+| Core DDR | Memory P80 | 1096.2 MiB |
+| Core DDR | Memory P90 | 1096.2 MiB |
 | Core DDR | Average vias | n/a |
 | Core DDR | Average wire length (mm) | n/a |
 
@@ -104,8 +104,8 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 278.321s | 100.0% |
-| **Total** | **278.321s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 231.276s | 100.0% |
+| **Total** | **231.276s** | **100.0%** |
 
 </details>
 
@@ -120,8 +120,8 @@ Times are summed; unfinished phases are excluded.
 | h616 | Skew checks failed | 0 |
 | h616 | Skew checks incomplete | 9 |
 | h616 | Skew checks uncertain | 0 |
-| h616 | Wall time | 281.3s |
-| h616 | Peak RSS | 991.1 MiB |
+| h616 | Wall time | 233.4s |
+| h616 | Peak RSS | 1096.2 MiB |
 | h616 | Vias | 0 |
 | h616 | Wire length (mm) | 0.00 |
 | h616 | DRC issues | 0 |
@@ -146,7 +146,7 @@ Times are summed; unfinished phases are excluded.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · INTEL(R) XEON(R) PLATINUM 8573C · 300s render budget per circuit.
+Bun 1.4.3 · linux x64 · Intel(R) Xeon(R) 6975P-C · 300s render budget per circuit.
 Benchmark render fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 Assessment fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 
