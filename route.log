@@ -1,0 +1,2 @@
+$ bun scripts/benchmark-ddr/run.ts --circuit "a13" --timeout "300"
+a13: passed, 96/96 nets, 31.55s
