@@ -1,0 +1,57 @@
+{
+  "renderCompleted": true,
+  "renderMs": 39724.39701,
+  "phases": [
+    {
+      "phase": "BUSES",
+      "stage": 0,
+      "solver": "BusLanesPipelineSolver",
+      "status": "completed",
+      "startedMs": 2812.341579,
+      "durationMs": 31345.990326,
+      "connections": 94,
+      "cacheStatus": "disabled"
+    },
+    {
+      "phase": "REMAINING",
+      "stage": 1,
+      "solver": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+      "status": "completed",
+      "startedMs": 34229.759662,
+      "durationMs": 4659.370212000002,
+      "connections": 2,
+      "cacheStatus": "disabled"
+    }
+  ],
+  "errors": [],
+  "solverEvents": [
+    {
+      "type": "solver:started",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#494 />",
+      "elapsedMs": 2101.525526
+    },
+    {
+      "type": "solver:ended",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#494 />",
+      "solved": true,
+      "failed": false,
+      "iterations": 25,
+      "error": null,
+      "elapsedMs": 2104.133118
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#494 />",
+      "elapsedMs": 2815.5747380000003
+    },
+    {
+      "type": "solver:started",
+      "solverName": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
+      "componentName": "<board#494 />",
+      "elapsedMs": 34241.872221
+    }
+  ]
+}

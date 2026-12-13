@@ -1,0 +1,626 @@
+{
+  "requestedNets": 96,
+  "connectedNets": 96,
+  "unconnectedNets": [],
+  "pcbTraces": 96,
+  "vias": 78,
+  "wireLengthMm": 986.8334616782099,
+  "findings": {
+    "missing_traces": 0,
+    "disconnected_ports": 0,
+    "trace_overlap": 0,
+    "pad_trace": 0,
+    "via_trace": 0,
+    "via_pad": 0,
+    "via_spacing": 0,
+    "contiguous": 0,
+    "via_in_pad": 0,
+    "hole_trace": 0,
+    "width": 0,
+    "ddr_constraints": 5,
+    "ddr_matching": 5,
+    "ddr_package_matching": 0,
+    "ddr_delay_matching": 0
+  },
+  "geometryErrors": [],
+  "validationMs": 519.136677,
+  "ddrSkew": {
+    "U200 byte0": {
+      "lengthsMm": {
+        "/DDR3 Memory/ddr-d0": 23.254615959936515,
+        "/DDR3 Memory/ddr-d1": 11.89460678118655,
+        "/DDR3 Memory/ddr-d2": 24.634513947258856,
+        "/DDR3 Memory/ddr-d3": 10.846078643762688,
+        "/DDR3 Memory/ddr-d4": 28.466747994292486,
+        "/DDR3 Memory/ddr-d5": 9.851966094067262,
+        "/DDR3 Memory/ddr-d6": 28.996897513308994,
+        "/DDR3 Memory/ddr-d7": 11.397550920552396,
+        "/DDR3 Memory/ddr-dm0": 21.76937628497876,
+        "/DDR3 Memory/ddr-dqs0+": 21.29819068515389,
+        "/DDR3 Memory/ddr-dqs0-": 21.115494902320787
+      },
+      "minLengthMm": 9.851966094067262,
+      "maxLengthMm": 28.996897513308994,
+      "skewMm": 19.144931419241733,
+      "maxSkewMm": 4.575716,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 3.518671000000001,
+      "referenceDeltaMm": 15.626260419241731,
+      "matchingStatus": "regressed"
+    },
+    "U200 DQS0": {
+      "lengthsMm": {
+        "/DDR3 Memory/ddr-dqs0+": 21.29819068515389,
+        "/DDR3 Memory/ddr-dqs0-": 21.115494902320787
+      },
+      "minLengthMm": 21.115494902320787,
+      "maxLengthMm": 21.29819068515389,
+      "skewMm": 0.18269578283310395,
+      "maxSkewMm": 0.226855,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 0.22685399999999944,
+      "referenceDeltaMm": -0.0441582171668955,
+      "matchingStatus": "preserved"
+    },
+    "U200 byte1": {
+      "lengthsMm": {
+        "/DDR3 Memory/ddr-d8": 13.87572509939085,
+        "/DDR3 Memory/ddr-d9": 22.136237341529167,
+        "/DDR3 Memory/ddr-d10": 11.53100288425443,
+        "/DDR3 Memory/ddr-d11": 23.640401397563426,
+        "/DDR3 Memory/ddr-d12": 13.0129833995939,
+        "/DDR3 Memory/ddr-d13": 22.190652929257592,
+        "/DDR3 Memory/ddr-d14": 11.798770837220808,
+        "/DDR3 Memory/ddr-d15": 33.48129972728002,
+        "/DDR3 Memory/ddr-dm1": 23.558018831513312,
+        "/DDR3 Memory/ddr-dqs1+": 27.629681528275196,
+        "/DDR3 Memory/ddr-dqs1-": 16.664915408594535
+      },
+      "minLengthMm": 11.53100288425443,
+      "maxLengthMm": 33.48129972728002,
+      "skewMm": 21.950296843025587,
+      "maxSkewMm": 4.92674,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 3.3879819999999974,
+      "referenceDeltaMm": 18.56231484302559,
+      "matchingStatus": "regressed"
+    },
+    "U200 DQS1": {
+      "lengthsMm": {
+        "/DDR3 Memory/ddr-dqs1+": 27.629681528275196,
+        "/DDR3 Memory/ddr-dqs1-": 16.664915408594535
+      },
+      "minLengthMm": 16.664915408594535,
+      "maxLengthMm": 27.629681528275196,
+      "skewMm": 10.964766119680661,
+      "maxSkewMm": 0.644203,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 0.6442019999999999,
+      "referenceDeltaMm": 10.320564119680661,
+      "matchingStatus": "regressed"
+    },
+    "U200 clock": {
+      "lengthsMm": {
+        "/DDR3 Memory/ddr-ck+": 13.19997740497511,
+        "/DDR3 Memory/ddr-ck-": 14.602128880445191
+      },
+      "minLengthMm": 13.19997740497511,
+      "maxLengthMm": 14.602128880445191,
+      "skewMm": 1.402151475470081,
+      "maxSkewMm": 0.605243,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 0.605241999999997,
+      "referenceDeltaMm": 0.7969094754700841,
+      "matchingStatus": "regressed"
+    },
+    "U200 address/command": {
+      "lengthsMm": {
+        "/DDR3 Memory/ddr-a0": 23.023267402091435,
+        "/DDR3 Memory/ddr-a1": 46.43941456284014,
+        "/DDR3 Memory/ddr-a10": 12.531785001591125,
+        "/DDR3 Memory/ddr-a11": 13.851755403194158,
+        "/DDR3 Memory/ddr-a12": 16.83981178009781,
+        "/DDR3 Memory/ddr-a13": 32.81319360369923,
+        "/DDR3 Memory/ddr-a14": 12.805876618407357,
+        "/DDR3 Memory/ddr-a2": 21.44035855674236,
+        "/DDR3 Memory/ddr-a3": 25.988929534987285,
+        "/DDR3 Memory/ddr-a4": 14.13003160096713,
+        "/DDR3 Memory/ddr-a5": 25.630755506108468,
+        "/DDR3 Memory/ddr-a6": 12.354045993825412,
+        "/DDR3 Memory/ddr-a7": 24.693091591021535,
+        "/DDR3 Memory/ddr-a8": 12.55820946407323,
+        "/DDR3 Memory/ddr-a9": 22.674714972614186,
+        "/DDR3 Memory/ddr-ba0": 21.850997808111654,
+        "/DDR3 Memory/ddr-ba1": 16.347217894846192,
+        "/DDR3 Memory/ddr-ba2": 20.139728970890847,
+        "/DDR3 Memory/ddr-cas": 21.974387424795673,
+        "/DDR3 Memory/ddr-cke": 11.083067790949684,
+        "/DDR3 Memory/ddr-odt": 31.512657830551,
+        "/DDR3 Memory/ddr-ras": 19.497016857022196,
+        "/DDR3 Memory/ddr-we": 33.203417190192724
+      },
+      "minLengthMm": 11.083067790949684,
+      "maxLengthMm": 46.43941456284014,
+      "skewMm": 35.35634677189046,
+      "maxSkewMm": 37.232372,
+      "limitBasis": "length_window",
+      "limitSeverity": "error",
+      "limitOrigin": "original_matching",
+      "referenceSkewMm": 18.625959,
+      "referenceDeltaMm": 16.730387771890456,
+      "matchingStatus": "regressed"
+    }
+  },
+  "ddrConstraints": [
+    {
+      "name": "U200 byte0 DQ/DM to DQS (original matching)",
+      "nets": [
+        "/DDR3 Memory/ddr-d0",
+        "/DDR3 Memory/ddr-d1",
+        "/DDR3 Memory/ddr-d2",
+        "/DDR3 Memory/ddr-d3",
+        "/DDR3 Memory/ddr-d4",
+        "/DDR3 Memory/ddr-d5",
+        "/DDR3 Memory/ddr-d6",
+        "/DDR3 Memory/ddr-d7",
+        "/DDR3 Memory/ddr-dm0",
+        "/DDR3 Memory/ddr-dqs0+",
+        "/DDR3 Memory/ddr-dqs0-"
+      ],
+      "memoryRef": "U200",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "hardware/module.kicad_pcb",
+      "sourceSha256": "563b646fbd1f021c43a337798882e54ed024c39823280f8b93ddc59c9aa7cb33",
+      "severity": "error",
+      "maxLengthSkew": 2.287858,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "skewReference": "references",
+      "referenceNets": [
+        "/DDR3 Memory/ddr-dqs0+",
+        "/DDR3 Memory/ddr-dqs0-"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/DDR3 Memory/ddr-d0": 23.254615959936515,
+        "/DDR3 Memory/ddr-d1": 11.89460678118655,
+        "/DDR3 Memory/ddr-d2": 24.634513947258856,
+        "/DDR3 Memory/ddr-d3": 10.846078643762688,
+        "/DDR3 Memory/ddr-d4": 28.466747994292486,
+        "/DDR3 Memory/ddr-d5": 9.851966094067262,
+        "/DDR3 Memory/ddr-d6": 28.996897513308994,
+        "/DDR3 Memory/ddr-d7": 11.397550920552396,
+        "/DDR3 Memory/ddr-dm0": 21.76937628497876,
+        "/DDR3 Memory/ddr-dqs0+": 21.29819068515389,
+        "/DDR3 Memory/ddr-dqs0-": 21.115494902320787
+      },
+      "actualMinMm": 9.851966094067262,
+      "actualMaxMm": 28.996897513308994,
+      "actualSkewMm": 11.44622459108663,
+      "marginMm": -9.15836659108663,
+      "routerSkippedNets": [],
+      "status": "exceeded"
+    },
+    {
+      "name": "U200 DQS0 pair (original matching)",
+      "nets": [
+        "/DDR3 Memory/ddr-dqs0+",
+        "/DDR3 Memory/ddr-dqs0-"
+      ],
+      "memoryRef": "U200",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "hardware/module.kicad_pcb",
+      "sourceSha256": "563b646fbd1f021c43a337798882e54ed024c39823280f8b93ddc59c9aa7cb33",
+      "severity": "error",
+      "maxLengthSkew": 0.226855,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/DDR3 Memory/ddr-dqs0+": 21.29819068515389,
+        "/DDR3 Memory/ddr-dqs0-": 21.115494902320787
+      },
+      "actualMinMm": 21.115494902320787,
+      "actualMaxMm": 21.29819068515389,
+      "actualSkewMm": 0.18269578283310395,
+      "marginMm": 0.04415921716689605,
+      "routerSkippedNets": [],
+      "status": "met"
+    },
+    {
+      "name": "U200 byte1 DQ/DM to DQS (original matching)",
+      "nets": [
+        "/DDR3 Memory/ddr-d8",
+        "/DDR3 Memory/ddr-d9",
+        "/DDR3 Memory/ddr-d10",
+        "/DDR3 Memory/ddr-d11",
+        "/DDR3 Memory/ddr-d12",
+        "/DDR3 Memory/ddr-d13",
+        "/DDR3 Memory/ddr-d14",
+        "/DDR3 Memory/ddr-d15",
+        "/DDR3 Memory/ddr-dm1",
+        "/DDR3 Memory/ddr-dqs1+",
+        "/DDR3 Memory/ddr-dqs1-"
+      ],
+      "memoryRef": "U200",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "hardware/module.kicad_pcb",
+      "sourceSha256": "563b646fbd1f021c43a337798882e54ed024c39823280f8b93ddc59c9aa7cb33",
+      "severity": "error",
+      "maxLengthSkew": 2.46337,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "skewReference": "references",
+      "referenceNets": [
+        "/DDR3 Memory/ddr-dqs1+",
+        "/DDR3 Memory/ddr-dqs1-"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/DDR3 Memory/ddr-d8": 13.87572509939085,
+        "/DDR3 Memory/ddr-d9": 22.136237341529167,
+        "/DDR3 Memory/ddr-d10": 11.53100288425443,
+        "/DDR3 Memory/ddr-d11": 23.640401397563426,
+        "/DDR3 Memory/ddr-d12": 13.0129833995939,
+        "/DDR3 Memory/ddr-d13": 22.190652929257592,
+        "/DDR3 Memory/ddr-d14": 11.798770837220808,
+        "/DDR3 Memory/ddr-d15": 33.48129972728002,
+        "/DDR3 Memory/ddr-dm1": 23.558018831513312,
+        "/DDR3 Memory/ddr-dqs1+": 27.629681528275196,
+        "/DDR3 Memory/ddr-dqs1-": 16.664915408594535
+      },
+      "actualMinMm": 11.53100288425443,
+      "actualMaxMm": 33.48129972728002,
+      "actualSkewMm": 16.816384318685483,
+      "marginMm": -14.353014318685483,
+      "routerSkippedNets": [],
+      "status": "exceeded"
+    },
+    {
+      "name": "U200 DQS1 pair (original matching)",
+      "nets": [
+        "/DDR3 Memory/ddr-dqs1+",
+        "/DDR3 Memory/ddr-dqs1-"
+      ],
+      "memoryRef": "U200",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "hardware/module.kicad_pcb",
+      "sourceSha256": "563b646fbd1f021c43a337798882e54ed024c39823280f8b93ddc59c9aa7cb33",
+      "severity": "error",
+      "maxLengthSkew": 0.644203,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/DDR3 Memory/ddr-dqs1+": 27.629681528275196,
+        "/DDR3 Memory/ddr-dqs1-": 16.664915408594535
+      },
+      "actualMinMm": 16.664915408594535,
+      "actualMaxMm": 27.629681528275196,
+      "actualSkewMm": 10.964766119680661,
+      "marginMm": -10.320563119680662,
+      "routerSkippedNets": [],
+      "status": "exceeded"
+    },
+    {
+      "name": "U200 clock pair (original matching)",
+      "nets": [
+        "/DDR3 Memory/ddr-ck+",
+        "/DDR3 Memory/ddr-ck-"
+      ],
+      "memoryRef": "U200",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "hardware/module.kicad_pcb",
+      "sourceSha256": "563b646fbd1f021c43a337798882e54ed024c39823280f8b93ddc59c9aa7cb33",
+      "severity": "error",
+      "maxLengthSkew": 0.605243,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/DDR3 Memory/ddr-ck+": 13.19997740497511,
+        "/DDR3 Memory/ddr-ck-": 14.602128880445191
+      },
+      "actualMinMm": 13.19997740497511,
+      "actualMaxMm": 14.602128880445191,
+      "actualSkewMm": 1.402151475470081,
+      "marginMm": -0.796908475470081,
+      "routerSkippedNets": [],
+      "status": "exceeded"
+    },
+    {
+      "name": "U200 address/command to CK (original matching)",
+      "nets": [
+        "/DDR3 Memory/ddr-a0",
+        "/DDR3 Memory/ddr-a1",
+        "/DDR3 Memory/ddr-a10",
+        "/DDR3 Memory/ddr-a11",
+        "/DDR3 Memory/ddr-a12",
+        "/DDR3 Memory/ddr-a13",
+        "/DDR3 Memory/ddr-a14",
+        "/DDR3 Memory/ddr-a2",
+        "/DDR3 Memory/ddr-a3",
+        "/DDR3 Memory/ddr-a4",
+        "/DDR3 Memory/ddr-a5",
+        "/DDR3 Memory/ddr-a6",
+        "/DDR3 Memory/ddr-a7",
+        "/DDR3 Memory/ddr-a8",
+        "/DDR3 Memory/ddr-a9",
+        "/DDR3 Memory/ddr-ba0",
+        "/DDR3 Memory/ddr-ba1",
+        "/DDR3 Memory/ddr-ba2",
+        "/DDR3 Memory/ddr-cas",
+        "/DDR3 Memory/ddr-cke",
+        "/DDR3 Memory/ddr-odt",
+        "/DDR3 Memory/ddr-ras",
+        "/DDR3 Memory/ddr-we",
+        "/DDR3 Memory/ddr-ck+",
+        "/DDR3 Memory/ddr-ck-"
+      ],
+      "memoryRef": "U200",
+      "basis": "original_matching",
+      "pathBasis": "full_signal",
+      "sourcePath": "hardware/module.kicad_pcb",
+      "sourceSha256": "563b646fbd1f021c43a337798882e54ed024c39823280f8b93ddc59c9aa7cb33",
+      "severity": "error",
+      "maxLengthSkew": 18.616186,
+      "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
+      "skewReference": "references",
+      "referenceNets": [
+        "/DDR3 Memory/ddr-ck+",
+        "/DDR3 Memory/ddr-ck-"
+      ],
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/DDR3 Memory/ddr-a0": 23.023267402091435,
+        "/DDR3 Memory/ddr-a1": 46.43941456284014,
+        "/DDR3 Memory/ddr-a10": 12.531785001591125,
+        "/DDR3 Memory/ddr-a11": 13.851755403194158,
+        "/DDR3 Memory/ddr-a12": 16.83981178009781,
+        "/DDR3 Memory/ddr-a13": 32.81319360369923,
+        "/DDR3 Memory/ddr-a14": 12.805876618407357,
+        "/DDR3 Memory/ddr-a2": 21.44035855674236,
+        "/DDR3 Memory/ddr-a3": 25.988929534987285,
+        "/DDR3 Memory/ddr-a4": 14.13003160096713,
+        "/DDR3 Memory/ddr-a5": 25.630755506108468,
+        "/DDR3 Memory/ddr-a6": 12.354045993825412,
+        "/DDR3 Memory/ddr-a7": 24.693091591021535,
+        "/DDR3 Memory/ddr-a8": 12.55820946407323,
+        "/DDR3 Memory/ddr-a9": 22.674714972614186,
+        "/DDR3 Memory/ddr-ba0": 21.850997808111654,
+        "/DDR3 Memory/ddr-ba1": 16.347217894846192,
+        "/DDR3 Memory/ddr-ba2": 20.139728970890847,
+        "/DDR3 Memory/ddr-cas": 21.974387424795673,
+        "/DDR3 Memory/ddr-cke": 11.083067790949684,
+        "/DDR3 Memory/ddr-odt": 31.512657830551,
+        "/DDR3 Memory/ddr-ras": 19.497016857022196,
+        "/DDR3 Memory/ddr-we": 33.203417190192724,
+        "/DDR3 Memory/ddr-ck+": 13.19997740497511,
+        "/DDR3 Memory/ddr-ck-": 14.602128880445191
+      },
+      "actualMinMm": 11.083067790949684,
+      "actualMaxMm": 46.43941456284014,
+      "actualSkewMm": 33.239437157865034,
+      "marginMm": -14.623251157865035,
+      "routerSkippedNets": [],
+      "status": "exceeded"
+    }
+  ],
+  "ddrConstraintNotes": [
+    "Saved KiCad tuning-pattern targets are interactive tool settings, not whole-net DRC constraints. Formal project rules and independently documented matching requirements are extracted separately.",
+    "The pinned reference files declare no numeric DDR length/skew target. No hardware maximum is inferred from an absent optional field; original-copper preservation is benchmarked separately.",
+    "Necessary DQ/DM-to-DQS, P/N and address/control-to-CK relationships without published numeric budgets use this board's original measured mismatch as benchmark preservation targets. No half-H3 budgets, cross-byte equalization or unverified DQS-to-CK rule is added. All original vendor/project requirements remain separate. Full paths sum both sides of series resistors."
+  ],
+  "ddrLaneAudit": {
+    "lanes": [
+      {
+        "group": "U200 byte0",
+        "signals": [
+          "/DDR3 Memory/ddr-d0",
+          "/DDR3 Memory/ddr-d1",
+          "/DDR3 Memory/ddr-d2",
+          "/DDR3 Memory/ddr-d3",
+          "/DDR3 Memory/ddr-d4",
+          "/DDR3 Memory/ddr-d5",
+          "/DDR3 Memory/ddr-d6",
+          "/DDR3 Memory/ddr-d7",
+          "/DDR3 Memory/ddr-dm0",
+          "/DDR3 Memory/ddr-dqs0+",
+          "/DDR3 Memory/ddr-dqs0-"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U200 byte0 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 2.287858,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U200 DQS0",
+        "signals": [
+          "/DDR3 Memory/ddr-dqs0+",
+          "/DDR3 Memory/ddr-dqs0-"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U200 byte0 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 2.287858,
+            "unit": "mm"
+          },
+          {
+            "name": "U200 DQS0 pair (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 0.226855,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U200 byte1",
+        "signals": [
+          "/DDR3 Memory/ddr-d8",
+          "/DDR3 Memory/ddr-d9",
+          "/DDR3 Memory/ddr-d10",
+          "/DDR3 Memory/ddr-d11",
+          "/DDR3 Memory/ddr-d12",
+          "/DDR3 Memory/ddr-d13",
+          "/DDR3 Memory/ddr-d14",
+          "/DDR3 Memory/ddr-d15",
+          "/DDR3 Memory/ddr-dm1",
+          "/DDR3 Memory/ddr-dqs1+",
+          "/DDR3 Memory/ddr-dqs1-"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U200 byte1 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 2.46337,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U200 DQS1",
+        "signals": [
+          "/DDR3 Memory/ddr-dqs1+",
+          "/DDR3 Memory/ddr-dqs1-"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U200 byte1 DQ/DM to DQS (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 2.46337,
+            "unit": "mm"
+          },
+          {
+            "name": "U200 DQS1 pair (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 0.644203,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U200 clock",
+        "signals": [
+          "/DDR3 Memory/ddr-ck+",
+          "/DDR3 Memory/ddr-ck-"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U200 clock pair (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 0.605243,
+            "unit": "mm"
+          },
+          {
+            "name": "U200 address/command to CK (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 18.616186,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U200 address/command",
+        "signals": [
+          "/DDR3 Memory/ddr-a0",
+          "/DDR3 Memory/ddr-a1",
+          "/DDR3 Memory/ddr-a10",
+          "/DDR3 Memory/ddr-a11",
+          "/DDR3 Memory/ddr-a12",
+          "/DDR3 Memory/ddr-a13",
+          "/DDR3 Memory/ddr-a14",
+          "/DDR3 Memory/ddr-a2",
+          "/DDR3 Memory/ddr-a3",
+          "/DDR3 Memory/ddr-a4",
+          "/DDR3 Memory/ddr-a5",
+          "/DDR3 Memory/ddr-a6",
+          "/DDR3 Memory/ddr-a7",
+          "/DDR3 Memory/ddr-a8",
+          "/DDR3 Memory/ddr-a9",
+          "/DDR3 Memory/ddr-ba0",
+          "/DDR3 Memory/ddr-ba1",
+          "/DDR3 Memory/ddr-ba2",
+          "/DDR3 Memory/ddr-cas",
+          "/DDR3 Memory/ddr-cke",
+          "/DDR3 Memory/ddr-odt",
+          "/DDR3 Memory/ddr-ras",
+          "/DDR3 Memory/ddr-we"
+        ],
+        "requirement": "Address/control to associated CK",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "U200 address/command to CK (original matching)",
+            "basis": "original_matching",
+            "severity": "error",
+            "maxSkew": 18.616186,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      }
+    ],
+    "relationships": [
+      {
+        "memory": "U200",
+        "relationship": "Between byte strobes",
+        "decision": "No additional cross-byte equalization target; bytes retain their independent matching goals."
+      },
+      {
+        "memory": "U200",
+        "relationship": "DQS to clock",
+        "decision": "No separate DQS-to-CK cap added: the reference does not publish one."
+      }
+    ],
+    "excludedSignals": [
+      {
+        "signal": "/DDR3 Memory/ddr-rst",
+        "decision": "Asynchronous RESET: no new lane-skew limit; retain only any explicit original-project rule",
+        "originalChecks": []
+      },
+      {
+        "signal": "/DDR3 Memory/rst",
+        "decision": "Asynchronous RESET: no new lane-skew limit; retain only any explicit original-project rule",
+        "originalChecks": []
+      }
+    ]
+  }
+}

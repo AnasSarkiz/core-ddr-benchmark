@@ -1,0 +1,59 @@
+{
+  "missing_traces": [],
+  "disconnected_ports": [],
+  "trace_overlap": [],
+  "pad_trace": [],
+  "via_trace": [],
+  "via_pad": [],
+  "via_spacing": [],
+  "contiguous": [],
+  "via_in_pad": [],
+  "hole_trace": [],
+  "width": [],
+  "ddr_constraints": [
+    {
+      "type": "ddr_constraint_error",
+      "message": "U200 byte0 DQ/DM to DQS (original matching): original matching target exceeded by 9.158367 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U200 byte1 DQ/DM to DQS (original matching): original matching target exceeded by 14.353014 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U200 DQS1 pair (original matching): original matching target exceeded by 10.320563 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U200 clock pair (original matching): original matching target exceeded by 0.796908 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U200 address/command to CK (original matching): original matching target exceeded by 14.623251 mm"
+    }
+  ],
+  "ddr_matching": [
+    {
+      "type": "ddr_matching_error",
+      "message": "U200 byte0: skew increased by 15.626260 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U200 byte1: skew increased by 18.562315 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U200 DQS1: skew increased by 10.320564 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U200 clock: skew increased by 0.796909 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U200 address/command: skew increased by 16.730388 mm from the original routed board"
+    }
+  ],
+  "ddr_package_matching": [],
+  "ddr_delay_matching": []
+}
