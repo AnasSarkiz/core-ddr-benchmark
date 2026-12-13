@@ -18,15 +18,15 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | Skew checks failed | 5 |
 | Core DDR | Skew checks incomplete | 0 |
 | Core DDR | Skew checks uncertain | 0 |
-| Core DDR | P50 time | 39.8s |
-| Core DDR | P60 time | 39.8s |
-| Core DDR | P70 time | 39.8s |
-| Core DDR | P80 time | 39.8s |
-| Core DDR | P90 time | 39.8s |
-| Core DDR | P95 time | 39.8s |
-| Core DDR | Memory P50 | 1111.2 MiB |
-| Core DDR | Memory P80 | 1111.2 MiB |
-| Core DDR | Memory P90 | 1111.2 MiB |
+| Core DDR | P50 time | 28.5s |
+| Core DDR | P60 time | 28.5s |
+| Core DDR | P70 time | 28.5s |
+| Core DDR | P80 time | 28.5s |
+| Core DDR | P90 time | 28.5s |
+| Core DDR | P95 time | 28.5s |
+| Core DDR | Memory P50 | 1107.3 MiB |
+| Core DDR | Memory P80 | 1107.3 MiB |
+| Core DDR | Memory P90 | 1107.3 MiB |
 | Core DDR | Average vias | 78.00 |
 | Core DDR | Average wire length (mm) | 986.83 |
 
@@ -98,9 +98,9 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 31.346s | 87.1% |
-| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 4.659s | 12.9% |
-| **Total** | **36.005s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 22.597s | 87.0% |
+| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 3.369s | 13.0% |
+| **Total** | **25.966s** | **100.0%** |
 
 </details>
 
@@ -115,8 +115,8 @@ Times are summed; unfinished phases are excluded.
 | a13 | Skew checks failed | 5 |
 | a13 | Skew checks incomplete | 0 |
 | a13 | Skew checks uncertain | 0 |
-| a13 | Wall time | 39.8s |
-| a13 | Peak RSS | 1111.2 MiB |
+| a13 | Wall time | 28.5s |
+| a13 | Peak RSS | 1107.3 MiB |
 | a13 | Vias | 78 |
 | a13 | Wire length (mm) | 986.83 |
 | a13 | DRC issues | 0 |
@@ -141,7 +141,7 @@ Times are summed; unfinished phases are excluded.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · AMD EPYC 7763 64-Core Processor · 300s render budget per circuit.
+Bun 1.4.3 · linux x64 · Intel(R) Xeon(R) 6975P-C · 300s render budget per circuit.
 Benchmark render fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 Assessment fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 
