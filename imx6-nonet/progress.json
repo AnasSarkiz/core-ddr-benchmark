@@ -1,0 +1,44 @@
+{
+  "renderCompleted": true,
+  "renderMs": 60975.608891,
+  "phases": [
+    {
+      "phase": "BUSES",
+      "stage": 0,
+      "solver": "BusLanesPipelineSolver",
+      "status": "failed",
+      "startedMs": 3081.892024,
+      "durationMs": 57568.207469,
+      "connections": 52,
+      "cacheStatus": "disabled"
+    }
+  ],
+  "errors": [
+    "Negotiated lane search exhausted without a complete route",
+    "Error: Negotiated lane search exhausted without a complete route"
+  ],
+  "solverEvents": [
+    {
+      "type": "solver:started",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#487 />",
+      "elapsedMs": 2402.212908
+    },
+    {
+      "type": "solver:ended",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#487 />",
+      "solved": true,
+      "failed": false,
+      "iterations": 25,
+      "error": null,
+      "elapsedMs": 2404.7909
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#487 />",
+      "elapsedMs": 3086.285739
+    }
+  ]
+}
