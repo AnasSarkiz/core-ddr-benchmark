@@ -9,10 +9,10 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | --- | --- | ---: |
 | Core DDR | Completion | 0.0% (0/1) |
 | Core DDR | DRC pass | 0.0% (0/1) |
-| Core DDR | Connected nets | 42/53 |
+| Core DDR | Connected nets | 0/53 |
 | Core DDR | DRC issues | n/a |
-| Core DDR | Failed | 1 |
-| Core DDR | Timeouts | 0 |
+| Core DDR | Failed | 0 |
+| Core DDR | Timeouts | 1 |
 | Core DDR | Crashes | 0 |
 | Core DDR | Skew checks passed | 0 |
 | Core DDR | Skew checks failed | 0 |
@@ -24,9 +24,9 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | P80 time | 300.0s |
 | Core DDR | P90 time | 300.0s |
 | Core DDR | P95 time | 300.0s |
-| Core DDR | Memory P50 | 1497.9 MiB |
-| Core DDR | Memory P80 | 1497.9 MiB |
-| Core DDR | Memory P90 | 1497.9 MiB |
+| Core DDR | Memory P50 | 1202.1 MiB |
+| Core DDR | Memory P80 | 1202.1 MiB |
+| Core DDR | Memory P90 | 1202.1 MiB |
 | Core DDR | Average vias | n/a |
 | Core DDR | Average wire length (mm) | n/a |
 
@@ -68,9 +68,9 @@ Values use the unit in Target. Orig = original-board matching target. Info = com
 
 | Circuit | Check | Target | Local | Status |
 | --- | --- | ---: | ---: | --- |
-| imx6 | Length DDR BANK 0 | [44.000, 44.500] mm | [23.142, 23.777] | Info: Fail |
-| imx6 | Length DDR BANK 1 | [36.500, 37.000] mm | [25.052, 25.687] | Info: Fail |
-| imx6 | Length DDR ACC | [45.000, 46.000] mm | [31.405, 32.332] | Info: Fail |
+| imx6 | Length DDR BANK 0 | [44.000, 44.500] mm | n/a | Info: Incomplete |
+| imx6 | Length DDR BANK 1 | [36.500, 37.000] mm | n/a | Info: Incomplete |
+| imx6 | Length DDR ACC | [45.000, 46.000] mm | n/a | Info: Incomplete |
 | imx6 | Diff Pair Skew | ≤0.100 mm | n/a | Info: Incomplete |
 | imx6 | U9 clock | ≤0.127 mm | n/a | Incomplete |
 | imx6 | U9 byte0 spread | ≤0.635 mm | n/a | Incomplete |
@@ -102,14 +102,7 @@ Full signal mappings, sources and routing targets are in results.json.
 
 **Core DDR**
 
-Recorded phases from 1/1 circuits (1 partial).
-Times are summed; unfinished phases are excluded.
-
-| Stage | Total time | % of stage time |
-| --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 8.928s | 56.3% |
-| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 6.922s | 43.7% |
-| **Total** | **15.849s** | **100.0%** |
+Stage timings unavailable for this report.
 
 </details>
 
@@ -118,18 +111,18 @@ Times are summed; unfinished phases are excluded.
 
 | Circuit | Metric | Local |
 | --- | --- | ---: |
-| imx6 | Outcome | Failed |
-| imx6 | Connected nets | 42/53 |
+| imx6 | Outcome | Timeout |
+| imx6 | Connected nets | 0/53 |
 | imx6 | Skew checks passed | 0 |
 | imx6 | Skew checks failed | 0 |
 | imx6 | Skew checks incomplete | 7 |
 | imx6 | Skew checks uncertain | 0 |
-| imx6 | Wall time | 18.9s |
-| imx6 | Peak RSS | 1497.9 MiB |
-| imx6 | Vias | 100 |
-| imx6 | Wire length (mm) | 1479.20 |
+| imx6 | Wall time | 300.1s |
+| imx6 | Peak RSS | 1202.1 MiB |
+| imx6 | Vias | 0 |
+| imx6 | Wire length (mm) | 0.00 |
 | imx6 | DRC issues | 0 |
-| imx6 | Unfinished phase | REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) |
+| imx6 | Unfinished phase | BUSES (BusLanesPipelineSolver) |
 
 </details>
 
@@ -150,7 +143,7 @@ Times are summed; unfinished phases are excluded.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · AMD EPYC 9V45 96-Core Processor · 300s render budget per circuit.
+Bun 1.4.3 · linux x64 · AMD EPYC 9V74 80-Core Processor · 300s render budget per circuit.
 Benchmark render fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 Assessment fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 
