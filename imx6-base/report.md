@@ -24,9 +24,9 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | P80 time | 300.0s |
 | Core DDR | P90 time | 300.0s |
 | Core DDR | P95 time | 300.0s |
-| Core DDR | Memory P50 | 1836.3 MiB |
-| Core DDR | Memory P80 | 1836.3 MiB |
-| Core DDR | Memory P90 | 1836.3 MiB |
+| Core DDR | Memory P50 | 1745.4 MiB |
+| Core DDR | Memory P80 | 1745.4 MiB |
+| Core DDR | Memory P90 | 1745.4 MiB |
 | Core DDR | Average vias | n/a |
 | Core DDR | Average wire length (mm) | n/a |
 
@@ -107,9 +107,9 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 41.053s | 77.8% |
-| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 11.736s | 22.2% |
-| **Total** | **52.789s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 36.512s | 78.3% |
+| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 10.100s | 21.7% |
+| **Total** | **46.612s** | **100.0%** |
 
 </details>
 
@@ -124,8 +124,8 @@ Times are summed; unfinished phases are excluded.
 | imx6 | Skew checks failed | 0 |
 | imx6 | Skew checks incomplete | 7 |
 | imx6 | Skew checks uncertain | 0 |
-| imx6 | Wall time | 58.5s |
-| imx6 | Peak RSS | 1836.3 MiB |
+| imx6 | Wall time | 51.3s |
+| imx6 | Peak RSS | 1745.4 MiB |
 | imx6 | Vias | 100 |
 | imx6 | Wire length (mm) | 1803.22 |
 | imx6 | DRC issues | 0 |
@@ -150,7 +150,7 @@ Times are summed; unfinished phases are excluded.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · AMD EPYC 7763 64-Core Processor · 300s render budget per circuit.
+Bun 1.4.3 · linux x64 · AMD EPYC 9V74 80-Core Processor · 300s render budget per circuit.
 Benchmark render fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 Assessment fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 
