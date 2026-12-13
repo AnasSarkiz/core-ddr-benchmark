@@ -18,15 +18,15 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | Skew checks failed | 1 |
 | Core DDR | Skew checks incomplete | 0 |
 | Core DDR | Skew checks uncertain | 0 |
-| Core DDR | P50 time | 179.6s |
-| Core DDR | P60 time | 179.6s |
-| Core DDR | P70 time | 179.6s |
-| Core DDR | P80 time | 179.6s |
-| Core DDR | P90 time | 179.6s |
-| Core DDR | P95 time | 179.6s |
-| Core DDR | Memory P50 | 1503.1 MiB |
-| Core DDR | Memory P80 | 1503.1 MiB |
-| Core DDR | Memory P90 | 1503.1 MiB |
+| Core DDR | P50 time | 210.4s |
+| Core DDR | P60 time | 210.4s |
+| Core DDR | P70 time | 210.4s |
+| Core DDR | P80 time | 210.4s |
+| Core DDR | P90 time | 210.4s |
+| Core DDR | P95 time | 210.4s |
+| Core DDR | Memory P50 | 1460.2 MiB |
+| Core DDR | Memory P80 | 1460.2 MiB |
+| Core DDR | Memory P90 | 1460.2 MiB |
 | Core DDR | Average vias | 101.00 |
 | Core DDR | Average wire length (mm) | 825.88 |
 
@@ -104,9 +104,9 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 154.378s | 87.7% |
-| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 21.676s | 12.3% |
-| **Total** | **176.054s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 182.196s | 88.1% |
+| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 24.509s | 11.9% |
+| **Total** | **206.705s** | **100.0%** |
 
 </details>
 
@@ -121,8 +121,8 @@ Times are summed; unfinished phases are excluded.
 | h616 | Skew checks failed | 1 |
 | h616 | Skew checks incomplete | 0 |
 | h616 | Skew checks uncertain | 0 |
-| h616 | Wall time | 179.6s |
-| h616 | Peak RSS | 1503.1 MiB |
+| h616 | Wall time | 210.4s |
+| h616 | Peak RSS | 1460.2 MiB |
 | h616 | Vias | 101 |
 | h616 | Wire length (mm) | 825.88 |
 | h616 | DRC issues | 0 |
@@ -147,7 +147,7 @@ Times are summed; unfinished phases are excluded.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · AMD EPYC 9V74 80-Core Processor · 300s render budget per circuit.
+Bun 1.4.3 · linux x64 · INTEL(R) XEON(R) PLATINUM 8573C · 300s render budget per circuit.
 Benchmark render fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 Assessment fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 
