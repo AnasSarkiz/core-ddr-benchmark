@@ -56,8 +56,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        circuit: [a13, orangecrab, h616, glider, imx6, icepi, butterstick]
-        variant: [nonet]
+        circuit: [h3, a64, stmp157, a13, orangecrab, h616, glider, imx6, icepi, butterstick]
+        variant: [base, reroute]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -87,7 +87,6 @@ jobs:
           cd bl
           git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
           if [ "${{ matrix.variant }}" != base ]; then git am -q ../harness-repo/harness/imx6-termination/1-repro.patch ../harness-repo/harness/imx6-termination/2-fix.patch; fi
-          if [ "${{ matrix.variant }}" = nonet ]; then git apply ../harness-repo/harness/imx6-termination/3-nonet.diff; fi
           git log --oneline -2
           bun install > /dev/null 2>&1 || bun install
           bun run build 2>&1 | tail -2
