@@ -24,9 +24,9 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | P80 time | 300.0s |
 | Core DDR | P90 time | 300.0s |
 | Core DDR | P95 time | 300.0s |
-| Core DDR | Memory P50 | 1077.1 MiB |
-| Core DDR | Memory P80 | 1077.1 MiB |
-| Core DDR | Memory P90 | 1077.1 MiB |
+| Core DDR | Memory P50 | 1011.0 MiB |
+| Core DDR | Memory P80 | 1011.0 MiB |
+| Core DDR | Memory P90 | 1011.0 MiB |
 | Core DDR | Average vias | n/a |
 | Core DDR | Average wire length (mm) | n/a |
 
@@ -111,8 +111,8 @@ Stage timings unavailable for this report.
 | h3 | Skew checks failed | 0 |
 | h3 | Skew checks incomplete | 9 |
 | h3 | Skew checks uncertain | 0 |
-| h3 | Wall time | 300.1s |
-| h3 | Peak RSS | 1077.1 MiB |
+| h3 | Wall time | 300.0s |
+| h3 | Peak RSS | 1011.0 MiB |
 | h3 | Vias | 0 |
 | h3 | Wire length (mm) | 0.00 |
 | h3 | DRC issues | 0 |
@@ -137,7 +137,7 @@ Stage timings unavailable for this report.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · AMD EPYC 9V74 80-Core Processor · 300s render budget per circuit.
+Bun 1.4.3 · linux x64 · INTEL(R) XEON(R) PLATINUM 8573C · 300s render budget per circuit.
 Benchmark render fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 Assessment fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
 
