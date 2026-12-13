@@ -1,0 +1,340 @@
+From d870c5426f56e452bb646a992c6a98bff9f9d331 Mon Sep 17 00:00:00 2001
+From: AnasSarkiz <anassoftwaredev@gmail.com>
+Date: Sun, 13 Dec 2026 22:44:32 +0000
+Subject: [PATCH] Keep a via site beside termination pads the lanes enclose
+
+Without via-in-pad, a pad of a lane's net on a part placed under or between
+the packages gets a through-via site whose land touches one of its edges, so
+the lanes of other nets cannot wall it in before the later request joins it.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ lib/escape-site-reservations.ts           | 211 ++++++++++++++++++----
+ tests/imx6-termination-pad-escape.test.ts |  24 ++-
+ 2 files changed, 188 insertions(+), 47 deletions(-)
+
+diff --git a/lib/escape-site-reservations.ts b/lib/escape-site-reservations.ts
+index 57d6773..e10b834 100644
+--- a/lib/escape-site-reservations.ts
++++ b/lib/escape-site-reservations.ts
+@@ -102,21 +102,22 @@ interface SrjConnectivityContext {
+ }
+ 
+ /**
+- * True when a through via drilled at the centre of `pad` stays inside the pad
+- * and keeps the via-to-pad clearance from every pad and keepout of another
+- * net, on any layer (a passive on the far side under a ball, for example).
++ * True when a through via at `center` keeps the via-to-pad clearance from
++ * every pad, keepout and reserved site of another net than `pad`'s, on any
++ * layer (a passive on the far side under a ball, for example).
+  */
+-function canPadHoldVia(
+-  { pad }: { pad: Obstacle },
++function isViaSiteClear(
++  {
++    pad,
++    center,
++    reservedSites,
++  }: { pad: Obstacle; center: BoardPoint; reservedSites: Obstacle[] },
+   { simpleRouteJson, connMap }: SrjConnectivityContext,
+ ): boolean {
+   const { viaDiameter, viaToPadClearance } = getViaInPadRules(simpleRouteJson)
+   const viaReach = viaDiameter / 2 + viaToPadClearance
+-  // The via land must not grow the pad.
+-  if (Math.min(pad.width, pad.height) < viaDiameter - VIA_IN_PAD_TOLERANCE_MM)
+-    return false
+   const padNetId = getObstacleNetId(pad, connMap)
+-  return !simpleRouteJson.obstacles.some((obstacle) => {
++  return ![...simpleRouteJson.obstacles, ...reservedSites].some((obstacle) => {
+     if (
+       obstacle === pad ||
+       (padNetId !== undefined &&
+@@ -124,17 +125,102 @@ function canPadHoldVia(
+     )
+       return false
+     const dx = Math.max(
+-      Math.abs(obstacle.center.x - pad.center.x) - obstacle.width / 2,
++      Math.abs(obstacle.center.x - center.x) - obstacle.width / 2,
+       0,
+     )
+     const dy = Math.max(
+-      Math.abs(obstacle.center.y - pad.center.y) - obstacle.height / 2,
++      Math.abs(obstacle.center.y - center.y) - obstacle.height / 2,
+       0,
+     )
+     return Math.hypot(dx, dy) < viaReach - VIA_IN_PAD_TOLERANCE_MM
+   })
+ }
+ 
++/**
++ * True when a through via drilled at the centre of `pad` stays inside the pad
++ * and keeps the via-to-pad clearance from every pad and keepout of another
++ * net, on any layer.
++ */
++function canPadHoldVia(
++  { pad }: { pad: Obstacle },
++  srjConnectivityContext: SrjConnectivityContext,
++): boolean {
++  const { viaDiameter } = getViaInPadRules(
++    srjConnectivityContext.simpleRouteJson,
++  )
++  // The via land must not grow the pad.
++  if (Math.min(pad.width, pad.height) < viaDiameter - VIA_IN_PAD_TOLERANCE_MM)
++    return false
++  return isViaSiteClear(
++    { pad, center: pad.center, reservedSites: [] },
++    srjConnectivityContext,
++  )
++}
++
++/**
++ * The via site beside a pad that may not hold a via: the land touches the
++ * middle of one pad edge, so no lane can pass between the pad and its via.
++ * Edges that face away from the part's other pads come first, as in a
++ * dogbone. Undefined when no edge has room on every layer.
++ */
++function getViaSiteBesidePad(
++  { pad, reservedSites }: { pad: Obstacle; reservedSites: Obstacle[] },
++  srjConnectivityContext: SrjConnectivityContext,
++): BoardPoint | undefined {
++  const { simpleRouteJson } = srjConnectivityContext
++  const { viaDiameter } = getViaInPadRules(simpleRouteJson)
++  const partPads = simpleRouteJson.obstacles.filter(
++    (obstacle) =>
++      obstacle !== pad &&
++      obstacle.componentId !== undefined &&
++      obstacle.componentId === pad.componentId,
++  )
++  const partCenter =
++    partPads.length === 0
++      ? pad.center
++      : {
++          x:
++            partPads.reduce((sum, partPad) => sum + partPad.center.x, 0) /
++            partPads.length,
++          y:
++            partPads.reduce((sum, partPad) => sum + partPad.center.y, 0) /
++            partPads.length,
++        }
++  const { bounds } = simpleRouteJson
++  return [
++    { x: 1, y: 0 },
++    { x: -1, y: 0 },
++    { x: 0, y: 1 },
++    { x: 0, y: -1 },
++  ]
++    .map((direction) => ({
++      direction,
++      center: {
++        x: pad.center.x + direction.x * (pad.width / 2 + viaDiameter / 2),
++        y: pad.center.y + direction.y * (pad.height / 2 + viaDiameter / 2),
++      },
++    }))
++    .sort(
++      (a, b) =>
++        b.direction.x * (pad.center.x - partCenter.x) +
++        b.direction.y * (pad.center.y - partCenter.y) -
++        (a.direction.x * (pad.center.x - partCenter.x) +
++          a.direction.y * (pad.center.y - partCenter.y)),
++    )
++    .map((side) => side.center)
++    .find(
++      (center) =>
++        center.x - viaDiameter / 2 >= bounds.minX &&
++        center.x + viaDiameter / 2 <= bounds.maxX &&
++        center.y - viaDiameter / 2 >= bounds.minY &&
++        center.y + viaDiameter / 2 <= bounds.maxY &&
++        isViaSiteClear(
++          { pad, center, reservedSites },
++          srjConnectivityContext,
++        ),
++    )
++}
++
+ /** The request's routing problem with the copper facts every package shares. */
+ interface EscapeReservationContext extends SrjConnectivityContext {
+   /** Points of copper that earlier requests already routed. */
+@@ -368,51 +454,90 @@ function matchEscapeSites({
+ /**
+  * Pads of parts placed under or between the packages (back-side decoupling, a
+  * termination) are enclosed by the same lanes. With via-in-pad, keep them
+- * drillable.
++ * drillable. Without it, a pad on a lane's net (a termination that a later
++ * request joins to the lane) keeps a via site beside it, clear of the
++ * `reservedSites` of other nets. Pads of other nets get no site there, since
++ * each site takes room on every layer that the lanes need.
+  */
+ function getEnclosedPassivePadReservations(
+   {
+     demands,
+     copperLayers,
+-  }: { demands: PackageEscapeDemand[]; copperLayers: string[] },
++    reservedSites,
++  }: {
++    demands: PackageEscapeDemand[]
++    copperLayers: string[]
++    reservedSites: Obstacle[]
++  },
+   escapeReservationContext: EscapeReservationContext,
+ ): Obstacle[] {
+-  const { simpleRouteJson, routedPoints, terminals } = escapeReservationContext
++  const { simpleRouteJson, routedPoints, terminals, connMap } =
++    escapeReservationContext
+   const { viaDiameter } = getViaInPadRules(simpleRouteJson)
+   const packagePads = demands.flatMap((demand) => demand.terminalPads)
+   const packageIds = new Set(demands.map((demand) => demand.componentId))
++  const laneNetIds = new Set(
++    terminals.flatMap((terminal) => {
++      const netId =
++        terminal.pcb_port_id === undefined
++          ? undefined
++          : connMap.getNetConnectedToId(terminal.pcb_port_id)
++      return netId === undefined ? [] : [netId]
++    }),
++  )
+   const minX = Math.min(...packagePads.map((pad) => pad.center.x))
+   const maxX = Math.max(...packagePads.map((pad) => pad.center.x))
+   const minY = Math.min(...packagePads.map((pad) => pad.center.y))
+   const maxY = Math.max(...packagePads.map((pad) => pad.center.y))
+-  return simpleRouteJson.obstacles
+-    .filter(
+-      (pad) =>
+-        pad.componentId &&
+-        !packageIds.has(pad.componentId) &&
+-        pad.layers.length === 1 &&
+-        Math.min(pad.width, pad.height) >=
+-          viaDiameter - VIA_IN_PAD_TOLERANCE_MM &&
+-        isConnectedPad(pad, escapeReservationContext) &&
+-        pad.center.x >= minX &&
+-        pad.center.x <= maxX &&
+-        pad.center.y >= minY &&
+-        pad.center.y <= maxY &&
+-        ![...routedPoints, ...terminals].some((point) =>
+-          isSamePosition(point, pad.center),
++  const enclosedPads = simpleRouteJson.obstacles.filter(
++    (pad) =>
++      pad.componentId &&
++      !packageIds.has(pad.componentId) &&
++      pad.layers.length === 1 &&
++      isConnectedPad(pad, escapeReservationContext) &&
++      pad.center.x >= minX &&
++      pad.center.x <= maxX &&
++      pad.center.y >= minY &&
++      pad.center.y <= maxY &&
++      ![...routedPoints, ...terminals].some((point) =>
++        isSamePosition(point, pad.center),
++      ),
++  )
++  if (simpleRouteJson.allowViaInPad)
++    return enclosedPads
++      .filter(
++        (pad) =>
++          Math.min(pad.width, pad.height) >=
++          viaDiameter - VIA_IN_PAD_TOLERANCE_MM,
++      )
++      .map((pad) =>
++        getViaSiteReservation(
++          {
++            pad,
++            center: { ...pad.center },
++            layers: copperLayers.filter((layer) => layer !== pad.layers[0]),
++            viaDiameter,
++          },
++          escapeReservationContext,
+         ),
++      )
++  const reservations: Obstacle[] = []
++  for (const pad of enclosedPads) {
++    const padNetId = getObstacleNetId(pad, connMap)
++    if (padNetId === undefined || !laneNetIds.has(padNetId)) continue
++    const site = getViaSiteBesidePad(
++      { pad, reservedSites: [...reservedSites, ...reservations] },
++      escapeReservationContext,
+     )
+-    .map((pad) =>
++    if (!site) continue
++    reservations.push(
+       getViaSiteReservation(
+-        {
+-          pad,
+-          center: { ...pad.center },
+-          layers: copperLayers.filter((layer) => layer !== pad.layers[0]),
+-          viaDiameter,
+-        },
++        { pad, center: site, layers: [...copperLayers], viaDiameter },
+         escapeReservationContext,
+       ),
+     )
++  }
++  return reservations
+ }
+ 
+ /**
+@@ -521,14 +646,22 @@ export function getEscapeSiteReservations(
+     componentPadsByNetId,
+   }
+   const demands = getPackageEscapeDemands(escapeReservationContext)
+-  if (!simpleRouteJson.allowViaInPad)
+-    return getViaSiteReservations(
++  if (!simpleRouteJson.allowViaInPad) {
++    const siteReservations = getViaSiteReservations(
+       { demands, copperLayers },
+       escapeReservationContext,
+     )
++    return [
++      ...siteReservations,
++      ...getEnclosedPassivePadReservations(
++        { demands, copperLayers, reservedSites: siteReservations },
++        escapeReservationContext,
++      ),
++    ]
++  }
+   return [
+     ...getEnclosedPassivePadReservations(
+-      { demands, copperLayers },
++      { demands, copperLayers, reservedSites: [] },
+       escapeReservationContext,
+     ),
+     ...getViaSiteReservations(
+diff --git a/tests/imx6-termination-pad-escape.test.ts b/tests/imx6-termination-pad-escape.test.ts
+index 4b143ec..a469562 100644
+--- a/tests/imx6-termination-pad-escape.test.ts
++++ b/tests/imx6-termination-pad-escape.test.ts
+@@ -18,18 +18,26 @@ const input = JSON.parse(
+   ).toString("utf8"),
+ ) as SimpleRouteJson
+ 
+-test("i.MX6 lanes reserve no via site beside the back-side termination pad", (): void => {
++test("i.MX6 lanes keep a via site beside the back-side termination pad", (): void => {
+   const terminationPad = input.obstacles.find(
+     (pad) => pad.connectedTo[0] === "pcb_smtpad_389",
+   )!
+   const reservations = getEscapeSiteReservations(input)
+ 
+-  // Nothing keeps a via site of the pad free, so the lanes of other nets wall
+-  // it in on every layer and Core's later request cannot reach it.
+-  expect(
+-    reservations.filter((reservation) =>
+-      reservation.connectedTo.includes("pcb_smtpad_389"),
+-    ),
+-  ).toEqual([])
++  // One through-via site of the pad's net, its land touching the pad edge
++  // that faces away from the resistor's other pad, so no lane of another net
++  // can pass between them.
++  const sites = reservations.filter((reservation) =>
++    reservation.connectedTo.includes("pcb_smtpad_389"),
++  )
++  expect(sites).toHaveLength(1)
++  const site = sites[0]!
+   expect(terminationPad.layers).toEqual(["bottom"])
++  expect(site.layers).toHaveLength(input.layerCount)
++  expect(site.width).toBe(input.minViaPadDiameter!)
++  expect(site.center.y).toBeCloseTo(terminationPad.center.y, 6)
++  expect(site.center.x - terminationPad.center.x).toBeCloseTo(
++    terminationPad.width / 2 + site.width / 2,
++    6,
++  )
+ })
+-- 
+2.43.0
+
