@@ -1,0 +1,59 @@
+# Temporary runner for the A64 bus-lanes carrier matching investigation.
+# Lives only on the ci/a64-carrier-matching branch of this fork; not part of any PR.
+name: A64 carrier matching - capture and validate
+
+on:
+  push:
+    branches: [ci/a64-carrier-matching]
+    paths: ['harness/a64-carrier/run.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [a64]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: main
+          path: core
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.3'
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Prepare
+        run: |
+          cd core && git log --oneline -1
+          sh ../harness-repo/harness/a64-carrier/dump.patch.sh
+          bun install --ignore-scripts > /dev/null 2>&1 || bun install > /dev/null 2>&1
+          grep '"version"' node_modules/@tscircuit/bus-lanes-solver/package.json
+      - name: Route
+        run: |
+          cd core
+          BUS_LANES_DUMP_DIR=$PWD/../out/dump bun run benchmark:ddr --circuit ${{ matrix.circuit }} --timeout 300 > route.log 2>&1 || true
+          tail -20 route.log
+      - name: Publish
+        if: always()
+        run: |
+          mkdir -p out && cd core
+          git log -1 --format=%H > ../out/core-sha.txt
+          cp route.log ../out/ || true
+          cp ddr-benchmark-results/report.md ../out/ || true
+          cp ddr-benchmark-results/${{ matrix.circuit }}/progress.json ../out/ 2>/dev/null || true
+          ls -la ddr-benchmark-results/${{ matrix.circuit }} > ../out/files.txt || true
+          gzip -9 ../out/dump/*.json || true
+          cd ../harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5; do
+            git checkout -q --orphan s-$i; git rm -rq --cached . ; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +
+            cp -r ../out/* . && git add -A && git commit -qm "a64 capture ${{ matrix.circuit }}" && git push -qf origin HEAD:diag/a64-carrier-matching-${{ matrix.circuit }} && break; sleep 9
+          done
