@@ -3,8 +3,8 @@
   "connectedNets": 50,
   "unconnectedNets": [],
   "pcbTraces": 52,
-  "vias": 98,
-  "wireLengthMm": 809.4217289144227,
+  "vias": 103,
+  "wireLengthMm": 793.7574766318787,
   "findings": {
     "missing_traces": 0,
     "disconnected_ports": 0,
@@ -23,7 +23,7 @@
     "ddr_delay_matching": 0
   },
   "geometryErrors": [],
-  "validationMs": 1494.201426,
+  "validationMs": 1011.7169339999999,
   "ddrSkew": {
     "U4 byte0": {
       "lengthsMm": {
