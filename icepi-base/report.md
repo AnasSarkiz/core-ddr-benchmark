@@ -3,7 +3,7 @@
 Each circuit ran locally in a fresh process.
 
 Dataset: `core-ddr` · Scenarios: 1
-Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b8734617783403873c69158496b)
+Commit: [`c0777c8`](https://github.com/tscircuit/core/commit/c0777c854a1ba7e6bd666945ad2937dd114b4308)
 
 | Solver | Metric | Local |
 | --- | --- | ---: |
@@ -18,17 +18,17 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | Skew checks failed | 0 |
 | Core DDR | Skew checks incomplete | 0 |
 | Core DDR | Skew checks uncertain | 0 |
-| Core DDR | P50 time | 84.4s |
-| Core DDR | P60 time | 84.4s |
-| Core DDR | P70 time | 84.4s |
-| Core DDR | P80 time | 84.4s |
-| Core DDR | P90 time | 84.4s |
-| Core DDR | P95 time | 84.4s |
-| Core DDR | Memory P50 | 1383.8 MiB |
-| Core DDR | Memory P80 | 1383.8 MiB |
-| Core DDR | Memory P90 | 1383.8 MiB |
+| Core DDR | P50 time | 60.0s |
+| Core DDR | P60 time | 60.0s |
+| Core DDR | P70 time | 60.0s |
+| Core DDR | P80 time | 60.0s |
+| Core DDR | P90 time | 60.0s |
+| Core DDR | P95 time | 60.0s |
+| Core DDR | Memory P50 | 1414.3 MiB |
+| Core DDR | Memory P80 | 1414.3 MiB |
+| Core DDR | Memory P90 | 1414.3 MiB |
 | Core DDR | Average vias | 90.00 |
-| Core DDR | Average wire length (mm) | 1051.30 |
+| Core DDR | Average wire length (mm) | 1051.15 |
 
 Completion = all requested nets routed. DRC pass = completed routing and clean physical checks. Length/skew misses are reported separately and do not discard a route.
 Failed and timed-out circuits count as 300s in timing percentiles. Lower time is better. Vias and wire length use 1 completed circuits.
@@ -40,7 +40,7 @@ Skew counts are individual required checks, not whole boards. Incomplete = missi
 | Metric | Local |
 | --- | ---: |
 | Measured groups | 6/6 |
-| Mean skew (mm) | 4.270 |
+| Mean skew (mm) | 4.267 |
 | Worst skew (mm) | 22.769 |
 
 Mean and worst use 6 complete groups. Missing results are n/a.
@@ -55,8 +55,8 @@ Preserved means no worse than the original board. Timing limits are checked sepa
 | icepi | U2 byte0 | 0.388 | 1.270 | Regressed |
 | icepi | U2 DQS0 | 0.018 | 0.078 | Regressed |
 | icepi | U2 byte1 | 3.584 | 1.270 | Preserved |
-| icepi | U2 DQS1 | 0.009 | 0.131 | Regressed |
-| icepi | U2 clock | 0.011 | 0.105 | Regressed |
+| icepi | U2 DQS1 | 0.009 | 0.122 | Regressed |
+| icepi | U2 clock | 0.011 | 0.096 | Regressed |
 | icepi | U2 address/command | 6.890 | 22.769 | Regressed |
 
 </details>
@@ -71,12 +71,12 @@ Values use the unit in Target. Orig = original-board matching target. Info = com
 | icepi | U2 byte0 DQ to DQS | ≤1.270 mm | 1.270 | Pass |
 | icepi | U2 DQS0 pair | ≤0.254 mm | 0.078 | Pass |
 | icepi | U2 byte1 DQ to DQS | ≤1.270 mm | 1.171 | Pass |
-| icepi | U2 DQS1 pair | ≤0.254 mm | 0.131 | Pass |
-| icepi | U2 clock pair | ≤0.254 mm | 0.105 | Pass |
-| icepi | U2 DQS to CK | ≤20.320 mm | 6.333 | Pass |
-| icepi | U2 address/command to CK | ≤15.240 mm | 14.836 | Pass |
+| icepi | U2 DQS1 pair | ≤0.254 mm | 0.122 | Pass |
+| icepi | U2 clock pair | ≤0.254 mm | 0.096 | Pass |
+| icepi | U2 DQS to CK | ≤20.320 mm | 6.406 | Pass |
+| icepi | U2 address/command to CK | ≤15.240 mm | 14.919 | Pass |
 | icepi | U2 byte0 DM to DQS | Orig ≤0.078 mm | 0.078 | Pass |
-| icepi | U2 byte1 DM to DQS | Orig ≤0.219 mm | 0.131 | Pass |
+| icepi | U2 byte1 DM to DQS | Orig ≤0.219 mm | 0.122 | Pass |
 
 </details>
 
@@ -101,9 +101,9 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 72.453s | 90.9% |
-| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 7.267s | 9.1% |
-| **Total** | **79.720s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 52.130s | 91.2% |
+| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 5.043s | 8.8% |
+| **Total** | **57.173s** | **100.0%** |
 
 </details>
 
@@ -118,10 +118,10 @@ Times are summed; unfinished phases are excluded.
 | icepi | Skew checks failed | 0 |
 | icepi | Skew checks incomplete | 0 |
 | icepi | Skew checks uncertain | 0 |
-| icepi | Wall time | 84.4s |
-| icepi | Peak RSS | 1383.8 MiB |
+| icepi | Wall time | 60.0s |
+| icepi | Peak RSS | 1414.3 MiB |
 | icepi | Vias | 90 |
-| icepi | Wire length (mm) | 1051.30 |
+| icepi | Wire length (mm) | 1051.15 |
 | icepi | DRC issues | 0 |
 | icepi | Unfinished phase | — |
 
@@ -132,8 +132,8 @@ Times are summed; unfinished phases are excluded.
 
 | Package | Local |
 | --- | --- |
-| @tscircuit/bus-lanes-solver | 0.0.81 |
-| @tscircuit/capacity-autorouter | 0.0.1176 |
+| @tscircuit/bus-lanes-solver | 0.0.84 |
+| @tscircuit/capacity-autorouter | 0.0.1179 |
 | @tscircuit/fanout-solver | 0.0.108 |
 | @tscircuit/checks | 0.0.285 |
 | @tscircuit/props | 0.0.754 |
@@ -144,9 +144,9 @@ Times are summed; unfinished phases are excluded.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · AMD EPYC 7763 64-Core Processor · 300s render budget per circuit.
-Benchmark render fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
-Assessment fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
+Bun 1.4.3 · linux x64 · Intel(R) Xeon(R) 6975P-C · 300s render budget per circuit.
+Benchmark render fingerprint: `sha256:1d4d3a2bdc3787471736a22a8b82bdcfb7128a89d0cd8f3bacc5ade83e0bfe75`.
+Assessment fingerprint: `sha256:1d4d3a2bdc3787471736a22a8b82bdcfb7128a89d0cd8f3bacc5ade83e0bfe75`.
 
 Fresh process per circuit. Validation is timed separately. Connectivity uses final saved copper.
 

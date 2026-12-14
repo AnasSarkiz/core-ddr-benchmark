@@ -4,7 +4,7 @@
   "unconnectedNets": [],
   "pcbTraces": 52,
   "vias": 90,
-  "wireLengthMm": 1051.2987869037293,
+  "wireLengthMm": 1051.1498345780778,
   "findings": {
     "missing_traces": 0,
     "disconnected_ports": 0,
@@ -23,24 +23,24 @@
     "ddr_delay_matching": 0
   },
   "geometryErrors": [],
-  "validationMs": 1795.443291,
+  "validationMs": 1273.44271,
   "ddrSkew": {
     "U2 byte0": {
       "lengthsMm": {
         "/DDR3/DQ0": 23.228328188880965,
-        "/DDR3/DQ1": 22.09733893121102,
+        "/DDR3/DQ1": 22.08776542941046,
         "/DDR3/DQ2": 23.228328188880965,
         "/DDR3/DQ3": 23.228328188880994,
         "/DDR3/DQ4": 23.22832818888095,
-        "/DDR3/DQ5": 22.097338931210928,
+        "/DDR3/DQ5": 22.087765429410368,
         "/DDR3/DQ6": 23.228328188880937,
         "/DDR3/DQ7": 23.228328188880994,
-        "/DDR3/DQM0": 23.289622931210992,
-        "/DDR3/DQS0+": 23.36733793121097,
-        "/DDR3/DQS0-": 23.28962293121098
+        "/DDR3/DQM0": 23.280049429410433,
+        "/DDR3/DQS0+": 23.35776442941041,
+        "/DDR3/DQS0-": 23.280049429410393
       },
-      "minLengthMm": 22.097338931210928,
-      "maxLengthMm": 23.36733793121097,
+      "minLengthMm": 22.087765429410368,
+      "maxLengthMm": 23.35776442941041,
       "skewMm": 1.2699990000000412,
       "maxSkewMm": 2.54,
       "limitBasis": "length_window",
@@ -52,18 +52,18 @@
     },
     "U2 DQS0": {
       "lengthsMm": {
-        "/DDR3/DQS0+": 23.36733793121097,
-        "/DDR3/DQS0-": 23.28962293121098
+        "/DDR3/DQS0+": 23.35776442941041,
+        "/DDR3/DQS0-": 23.280049429410393
       },
-      "minLengthMm": 23.28962293121098,
-      "maxLengthMm": 23.36733793121097,
-      "skewMm": 0.0777149999999871,
+      "minLengthMm": 23.280049429410393,
+      "maxLengthMm": 23.35776442941041,
+      "skewMm": 0.07771500000001552,
       "maxSkewMm": 0.155432,
       "limitBasis": "length_window",
       "limitSeverity": "error",
       "limitOrigin": "original_matching",
       "referenceSkewMm": 0.018319999999999226,
-      "referenceDeltaMm": 0.059394999999987874,
+      "referenceDeltaMm": 0.059395000000016296,
       "matchingStatus": "regressed"
     },
     "U2 byte1": {
@@ -78,7 +78,7 @@
         "/DDR3/DQ15": 20.303085386949984,
         "/DDR3/DQM1": 19.1319728498217,
         "/DDR3/DQS1+": 19.131972849821707,
-        "/DDR3/DQS1-": 19.26306238706556
+        "/DDR3/DQS1-": 19.253526320055983
       },
       "minLengthMm": 19.03308637696747,
       "maxLengthMm": 20.303085386949984,
@@ -94,33 +94,33 @@
     "U2 DQS1": {
       "lengthsMm": {
         "/DDR3/DQS1+": 19.131972849821707,
-        "/DDR3/DQS1-": 19.26306238706556
+        "/DDR3/DQS1-": 19.253526320055983
       },
       "minLengthMm": 19.131972849821707,
-      "maxLengthMm": 19.26306238706556,
-      "skewMm": 0.1310895372438523,
+      "maxLengthMm": 19.253526320055983,
+      "skewMm": 0.1215534702342751,
       "maxSkewMm": 0.254,
       "limitBasis": "explicit",
       "limitSeverity": "error",
       "limitOrigin": "reference",
       "referenceSkewMm": 0.009012999999999494,
-      "referenceDeltaMm": 0.12207653724385281,
+      "referenceDeltaMm": 0.1125404702342756,
       "matchingStatus": "regressed"
     },
     "U2 clock": {
       "lengthsMm": {
-        "/DDR3/CLK+": 17.13951370339718,
-        "/DDR3/CLK-": 17.034141120395155
+        "/DDR3/CLK+": 17.047540580137603,
+        "/DDR3/CLK-": 16.95172278154064
       },
-      "minLengthMm": 17.034141120395155,
-      "maxLengthMm": 17.13951370339718,
-      "skewMm": 0.10537258300202623,
+      "minLengthMm": 16.95172278154064,
+      "maxLengthMm": 17.047540580137603,
+      "skewMm": 0.09581779859696482,
       "maxSkewMm": 0.254,
       "limitBasis": "explicit",
       "limitSeverity": "error",
       "limitOrigin": "reference",
       "referenceSkewMm": 0.010809000000001845,
-      "referenceDeltaMm": 0.09456358300202439,
+      "referenceDeltaMm": 0.08500879859696298,
       "matchingStatus": "regressed"
     },
     "U2 address/command": {
@@ -148,7 +148,7 @@
         "/DDR3/ODT": 28.29725322406025,
         "/DDR3/~{CAS}": 31.87034846822904,
         "/DDR3/~{CS}": 9.101686142824239,
-        "/DDR3/~{RAS}": 18.972682527940368,
+        "/DDR3/~{RAS}": 19.055525240414987,
         "/DDR3/~{WE}": 19.936967517062815
       },
       "minLengthMm": 9.101686142824239,
@@ -192,18 +192,18 @@
       "assessmentOnly": true,
       "lengthsMm": {
         "/DDR3/DQ0": 23.228328188880965,
-        "/DDR3/DQ1": 22.09733893121102,
+        "/DDR3/DQ1": 22.08776542941046,
         "/DDR3/DQ2": 23.228328188880965,
         "/DDR3/DQ3": 23.228328188880994,
         "/DDR3/DQ4": 23.22832818888095,
-        "/DDR3/DQ5": 22.097338931210928,
+        "/DDR3/DQ5": 22.087765429410368,
         "/DDR3/DQ6": 23.228328188880937,
         "/DDR3/DQ7": 23.228328188880994,
-        "/DDR3/DQS0+": 23.36733793121097,
-        "/DDR3/DQS0-": 23.28962293121098
+        "/DDR3/DQS0+": 23.35776442941041,
+        "/DDR3/DQS0-": 23.280049429410393
       },
-      "actualMinMm": 22.097338931210928,
-      "actualMaxMm": 23.36733793121097,
+      "actualMinMm": 22.087765429410368,
+      "actualMaxMm": 23.35776442941041,
       "actualSkewMm": 1.2699990000000412,
       "marginMm": 9.999999588394815e-7,
       "routerSkippedNets": [],
@@ -222,13 +222,13 @@
       "severity": "error",
       "maxLengthSkew": 0.254,
       "lengthsMm": {
-        "/DDR3/DQS0+": 23.36733793121097,
-        "/DDR3/DQS0-": 23.28962293121098
+        "/DDR3/DQS0+": 23.35776442941041,
+        "/DDR3/DQS0-": 23.280049429410393
       },
-      "actualMinMm": 23.28962293121098,
-      "actualMaxMm": 23.36733793121097,
-      "actualSkewMm": 0.0777149999999871,
-      "marginMm": 0.1762850000000129,
+      "actualMinMm": 23.280049429410393,
+      "actualMaxMm": 23.35776442941041,
+      "actualSkewMm": 0.07771500000001552,
+      "marginMm": 0.17628499999998448,
       "routerSkippedNets": [],
       "status": "met"
     },
@@ -268,7 +268,7 @@
         "/DDR3/DQ14": 19.131972849821757,
         "/DDR3/DQ15": 20.303085386949984,
         "/DDR3/DQS1+": 19.131972849821707,
-        "/DDR3/DQS1-": 19.26306238706556
+        "/DDR3/DQS1-": 19.253526320055983
       },
       "actualMinMm": 19.03308637696747,
       "actualMaxMm": 20.303085386949984,
@@ -291,12 +291,12 @@
       "maxLengthSkew": 0.254,
       "lengthsMm": {
         "/DDR3/DQS1+": 19.131972849821707,
-        "/DDR3/DQS1-": 19.26306238706556
+        "/DDR3/DQS1-": 19.253526320055983
       },
       "actualMinMm": 19.131972849821707,
-      "actualMaxMm": 19.26306238706556,
-      "actualSkewMm": 0.1310895372438523,
-      "marginMm": 0.1229104627561477,
+      "actualMaxMm": 19.253526320055983,
+      "actualSkewMm": 0.1215534702342751,
+      "marginMm": 0.1324465297657249,
       "routerSkippedNets": [],
       "status": "met"
     },
@@ -313,13 +313,13 @@
       "severity": "error",
       "maxLengthSkew": 0.254,
       "lengthsMm": {
-        "/DDR3/CLK+": 17.13951370339718,
-        "/DDR3/CLK-": 17.034141120395155
+        "/DDR3/CLK+": 17.047540580137603,
+        "/DDR3/CLK-": 16.95172278154064
       },
-      "actualMinMm": 17.034141120395155,
-      "actualMaxMm": 17.13951370339718,
-      "actualSkewMm": 0.10537258300202623,
-      "marginMm": 0.14862741699797377,
+      "actualMinMm": 16.95172278154064,
+      "actualMaxMm": 17.047540580137603,
+      "actualSkewMm": 0.09581779859696482,
+      "marginMm": 0.15818220140303518,
       "routerSkippedNets": [
         "/DDR3/CLK+",
         "/DDR3/CLK-"
@@ -349,17 +349,17 @@
       ],
       "assessmentOnly": true,
       "lengthsMm": {
-        "/DDR3/DQS0+": 23.36733793121097,
-        "/DDR3/DQS0-": 23.28962293121098,
+        "/DDR3/DQS0+": 23.35776442941041,
+        "/DDR3/DQS0-": 23.280049429410393,
         "/DDR3/DQS1+": 19.131972849821707,
-        "/DDR3/DQS1-": 19.26306238706556,
-        "/DDR3/CLK+": 17.13951370339718,
-        "/DDR3/CLK-": 17.034141120395155
+        "/DDR3/DQS1-": 19.253526320055983,
+        "/DDR3/CLK+": 17.047540580137603,
+        "/DDR3/CLK-": 16.95172278154064
       },
-      "actualMinMm": 17.034141120395155,
-      "actualMaxMm": 23.36733793121097,
-      "actualSkewMm": 6.333196810815814,
-      "marginMm": 13.986803189184187,
+      "actualMinMm": 16.95172278154064,
+      "actualMaxMm": 23.35776442941041,
+      "actualSkewMm": 6.40604164786977,
+      "marginMm": 13.91395835213023,
       "routerSkippedNets": [
         "/DDR3/CLK+",
         "/DDR3/CLK-"
@@ -433,15 +433,15 @@
         "/DDR3/ODT": 28.29725322406025,
         "/DDR3/~{CAS}": 31.87034846822904,
         "/DDR3/~{CS}": 9.101686142824239,
-        "/DDR3/~{RAS}": 18.972682527940368,
+        "/DDR3/~{RAS}": 19.055525240414987,
         "/DDR3/~{WE}": 19.936967517062815,
-        "/DDR3/CLK+": 17.13951370339718,
-        "/DDR3/CLK-": 17.034141120395155
+        "/DDR3/CLK+": 17.047540580137603,
+        "/DDR3/CLK-": 16.95172278154064
       },
       "actualMinMm": 9.101686142824239,
       "actualMaxMm": 31.87034846822904,
-      "actualSkewMm": 14.836207347833884,
-      "marginMm": 0.40379265216611593,
+      "actualSkewMm": 14.9186256866884,
+      "marginMm": 0.3213743133115994,
       "routerSkippedNets": [
         "/DDR3/CLK+",
         "/DDR3/CLK-"
@@ -470,12 +470,12 @@
       ],
       "assessmentOnly": true,
       "lengthsMm": {
-        "/DDR3/DQM0": 23.289622931210992,
-        "/DDR3/DQS0+": 23.36733793121097,
-        "/DDR3/DQS0-": 23.28962293121098
+        "/DDR3/DQM0": 23.280049429410433,
+        "/DDR3/DQS0+": 23.35776442941041,
+        "/DDR3/DQS0-": 23.280049429410393
       },
-      "actualMinMm": 23.28962293121098,
-      "actualMaxMm": 23.36733793121097,
+      "actualMinMm": 23.280049429410393,
+      "actualMaxMm": 23.35776442941041,
       "actualSkewMm": 0.07771499999997644,
       "marginMm": 0.000001000000023551606,
       "routerSkippedNets": [],
@@ -505,12 +505,12 @@
       "lengthsMm": {
         "/DDR3/DQM1": 19.1319728498217,
         "/DDR3/DQS1+": 19.131972849821707,
-        "/DDR3/DQS1-": 19.26306238706556
+        "/DDR3/DQS1-": 19.253526320055983
       },
       "actualMinMm": 19.1319728498217,
-      "actualMaxMm": 19.26306238706556,
-      "actualSkewMm": 0.1310895372438594,
-      "marginMm": 0.08741246275614059,
+      "actualMaxMm": 19.253526320055983,
+      "actualSkewMm": 0.1215534702342822,
+      "marginMm": 0.0969485297657178,
       "routerSkippedNets": [],
       "status": "met"
     }
