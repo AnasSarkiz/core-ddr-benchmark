@@ -3,8 +3,8 @@
   "connectedNets": 53,
   "unconnectedNets": [],
   "pcbTraces": 57,
-  "vias": 101,
-  "wireLengthMm": 825.8771675270517,
+  "vias": 104,
+  "wireLengthMm": 832.3483828262979,
   "findings": {
     "missing_traces": 0,
     "disconnected_ports": 0,
@@ -17,13 +17,13 @@
     "via_in_pad": 0,
     "hole_trace": 0,
     "width": 0,
-    "ddr_constraints": 1,
-    "ddr_matching": 1,
+    "ddr_constraints": 0,
+    "ddr_matching": 0,
     "ddr_package_matching": 0,
     "ddr_delay_matching": 0
   },
   "geometryErrors": [],
-  "validationMs": 1254.625555,
+  "validationMs": 1231.26609,
   "ddrSkew": {
     "U2 byte0": {
       "lengthsMm": {
@@ -109,19 +109,19 @@
     },
     "U2 clock": {
       "lengthsMm": {
-        "/DRAM/SCKP": 10.691599705615902,
+        "/DRAM/SCKP": 11.058774477794497,
         "/DRAM/SCKN": 11.134973477794881
       },
-      "minLengthMm": 10.691599705615902,
+      "minLengthMm": 11.058774477794497,
       "maxLengthMm": 11.134973477794881,
-      "skewMm": 0.44337377217897966,
+      "skewMm": 0.07619900000038449,
       "maxSkewMm": 0.096629,
       "limitBasis": "explicit",
       "limitSeverity": "error",
       "limitOrigin": "original_matching",
       "referenceSkewMm": 0.09662700000000157,
-      "referenceDeltaMm": 0.3467467721789781,
-      "matchingStatus": "regressed"
+      "referenceDeltaMm": -0.020427999999617086,
+      "matchingStatus": "preserved"
     },
     "U2 address/command": {
       "lengthsMm": {
@@ -639,18 +639,18 @@
       "maxLengthSkew": 0.096629,
       "derivation": "Benchmark preservation target measured from this exact original board's complete signal paths; not a manufacturer maximum. Includes 0.000001 mm measurement rounding allowance.",
       "lengthsMm": {
-        "/DRAM/SCKP": 10.691599705615902,
+        "/DRAM/SCKP": 11.058774477794497,
         "/DRAM/SCKN": 11.134973477794881
       },
-      "actualMinMm": 10.691599705615902,
+      "actualMinMm": 11.058774477794497,
       "actualMaxMm": 11.134973477794881,
-      "actualSkewMm": 0.44337377217897966,
-      "marginMm": -0.34674477217897964,
+      "actualSkewMm": 0.07619900000038449,
+      "marginMm": 0.02042999999961552,
       "routerSkippedNets": [
         "/DRAM/SCKP",
         "/DRAM/SCKN"
       ],
-      "status": "exceeded"
+      "status": "met"
     },
     {
       "name": "U2 address/command to CK (original matching)",
@@ -729,13 +729,13 @@
         "/DRAM/SODT1": 20.657906847872248,
         "/DRAM/SRAS": 16.51132437896496,
         "/DRAM/SWE": 10.614793641885777,
-        "/DRAM/SCKP": 10.691599705615902,
+        "/DRAM/SCKP": 11.058774477794497,
         "/DRAM/SCKN": 11.134973477794881
       },
       "actualMinMm": 4.7999704140716934,
       "actualMaxMm": 23.92028877072064,
-      "actualSkewMm": 13.228689065104737,
-      "marginMm": 2.678652934895263,
+      "actualSkewMm": 12.861514292926142,
+      "marginMm": 3.045827707073858,
       "routerSkippedNets": [
         "/DRAM/SCKP",
         "/DRAM/SCKN"
