@@ -1,17 +1,18 @@
-From 0c699aa9565ba31a513941ac4a5f1dbd654f4e51 Mon Sep 17 00:00:00 2001
+From ab9cb7984e3a6fa26736f8923b4751ca0e3cf2ce Mon Sep 17 00:00:00 2001
 From: AnasSarkiz <anassoftwaredev@gmail.com>
 Date: Sun, 13 Dec 2026 23:40:15 +0000
 Subject: [PATCH] Reroute the lanes once when they seal a termination pad
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- lib/bus-lanes-pipeline-solver.ts |  48 +++++
- lib/termination-pads.ts          | 298 +++++++++++++++++++++++++++++++
- 2 files changed, 346 insertions(+)
+ lib/bus-lanes-pipeline-solver.ts          |  48 +++
+ lib/termination-pads.ts                   | 394 ++++++++++++++++++++++
+ tests/imx6-termination-pad-escape.test.ts |  71 ++--
+ 3 files changed, 473 insertions(+), 40 deletions(-)
  create mode 100644 lib/termination-pads.ts
 
 diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
-index cdf0b0a..1d89c0b 100644
+index cdf0b0a..9ba34b1 100644
 --- a/lib/bus-lanes-pipeline-solver.ts
 +++ b/lib/bus-lanes-pipeline-solver.ts
 @@ -79,6 +79,7 @@ import { getNextRoutingRequest } from "./get-next-routing-request"
@@ -54,9 +55,9 @@ index cdf0b0a..1d89c0b 100644
  
 +  /** Reroutes this request once when its lanes seal a pad of their own nets
 +   * that no connection ends at, such as a termination resistor under the
-+   * package: a later request routes to that pad. The reroute keeps one via
-+   * site beside each sealed pad out of the lanes, and stands only if it routes
-+   * and seals fewer of these pads. */
++   * package: a later request routes to that pad. The reroute keeps the path
++   * on each sealed pad's layer to its lane's via out of the lanes, and stands
++   * only if it routes and seals fewer of these pads. */
 +  private *protectTerminationPads(): Generator<void, void> {
 +    const sealed = getSealedTerminationPads({
 +      input: this.input,
@@ -68,7 +69,7 @@ index cdf0b0a..1d89c0b 100644
 +        ...this.input,
 +        obstacles: [
 +          ...this.input.obstacles,
-+          ...sealed.flatMap((pad) => pad.viaSiteKeepouts),
++          ...sealed.flatMap((pad) => pad.laneViaPathKeepouts),
 +        ],
 +      },
 +      PROTECTED_ROUTE_SEARCH_FACTOR * this.iterations,
@@ -104,10 +105,10 @@ index cdf0b0a..1d89c0b 100644
        this.nativeSingleCarrier = undefined
 diff --git a/lib/termination-pads.ts b/lib/termination-pads.ts
 new file mode 100644
-index 0000000..9f25878
+index 0000000..db43835
 --- /dev/null
 +++ b/lib/termination-pads.ts
-@@ -0,0 +1,298 @@
+@@ -0,0 +1,394 @@
 +import { getCopperLayerNames } from "@tscircuit/fanout-solver"
 +import { MAX_SITE_SURFACE_LENGTH } from "./expanded-signal-sites"
 +import type {
@@ -117,19 +118,27 @@ index 0000000..9f25878
 +  SimpleRouteJson,
 +  Trace,
 +} from "./types"
-+import {
-+  type Copper,
-+  clearanceToCopper,
-+  fixedCopper,
-+} from "./vector-scene"
++import { type Copper, clearanceToCopper, fixedCopper } from "./vector-scene"
 +
 +type PortPad = Obstacle & { circuitJsonMetadata?: { pcb_port_id?: PcbPortId } }
 +
 +/** How far, in mm along either axis from a termination pad's centre, its own
 + * layer is searched for copper of its own net. Such a pad sits beside the
-+ * package it terminates, so copper of its net farther away is another part of
-+ * the board rather than its own escape. */
-+const MAX_TERMINATION_NET_SEARCH_LENGTH = 10
++ * package it terminates, so copper of its net farther away belongs to another
++ * part of the board rather than to its own escape. */
++const MAX_TERMINATION_NET_SEARCH_LENGTH_MM = 10
++
++/** Grid moves of a search on one layer: the four sides and the four corners. */
++const GRID_MOVES = [
++  [1, 0],
++  [-1, 0],
++  [0, 1],
++  [0, -1],
++  [1, 1],
++  [1, -1],
++  [-1, 1],
++  [-1, -1],
++] as const
 +
 +/** A pad on the net of one of the request's connections that no connection
 + * ends at, such as a termination resistor beside the lane. A later request
@@ -137,32 +146,35 @@ index 0000000..9f25878
 +type TerminationPad = { pad: Obstacle; pcb_port_id: PcbPortId }
 +
 +/** A termination pad that the routed lanes seal, with keepouts covering the
-+ * via site beside it that the request's own copper left open. */
++ * path on its layer, left open by the request's own copper, to the via of its
++ * lane that the later request routes to. */
 +export type SealedTerminationPad = {
 +  pcb_port_id: PcbPortId
-+  viaSiteKeepouts: Obstacle[]
++  laneViaPathKeepouts: Obstacle[]
 +}
 +
-+/** Design rules of one escape search, in mm. */
++/** Design rules of one search around a pad. */
 +type EscapeRules = {
-+  /** Distance between grid points. */
-+  step: number
-+  traceRadius: number
-+  viaRadius: number
-+  clearance: number
++  /** Distance between grid points, in mm. */
++  stepMm: number
++  traceRadiusMm: number
++  viaRadiusMm: number
++  clearanceMm: number
 +  copperLayers: string[]
 +  bounds: SimpleRouteJson["bounds"]
 +}
 +
-+/** What a termination pad escapes to on its own layer. */
-+type LocalEscape =
-+  | {
-+      kind: "via_site"
-+      via: Point
-+      /** The straight escape to the via, when the search asked for one. */
-+      escape: Copper | null
-+    }
-+  | { kind: "own_net" }
++/** Copper around one pad, split by what an escape from it must do. */
++type EscapeScene = {
++  pad: Obstacle
++  padCopper: Copper
++  /** Copper of other nets on every layer: a via must clear it. */
++  otherNets: Copper[]
++  /** Copper of other nets on the pad's layer: an escape must clear it. */
++  otherNetsOnPadLayer: Copper[]
++  /** Routes of the pad's net on its layer: reaching one joins the net. */
++  ownNetRoutesOnPadLayer: Copper[]
++}
 +
 +/** Termination pads of the request's lane nets. Pads on every copper layer
 + * are left out: a plated hole is its own via. */
@@ -193,166 +205,251 @@ index 0000000..9f25878
 +  })
 +}
 +
-+/**
-+ * Searches the pad's own layer, on a grid centred on the pad, for a way out.
-+ * A pad that reaches copper of its own net on its layer, within
-+ * MAX_TERMINATION_NET_SEARCH_LENGTH of its centre along either axis, needs no
-+ * via. Otherwise it needs a via site within MAX_SITE_SURFACE_LENGTH, the reach
-+ * of the solver's own via sites from a pad: a point where a through via
-+ * clears every other net on every layer, its land beside the pad rather than
-+ * on it. With `straightToVia`, only such a via site counts, reached by a
-+ * straight escape from the pad centre, so that the escape can be kept out of
-+ * other routes.
-+ */
-+function findLocalEscape(
-+  params: {
-+    pad: Obstacle
-+    copper: Copper[]
-+    straightToVia: boolean
-+  },
++/** The copper within MAX_TERMINATION_NET_SEARCH_LENGTH_MM of the pad along
++ * either axis that an escape from it can meet. */
++function getEscapeScene(
++  params: { pad: Obstacle; copper: Copper[] },
 +  rules: EscapeRules,
-+): LocalEscape | null {
-+  const { pad, copper, straightToVia } = params
-+  const { step, traceRadius, viaRadius, clearance, copperLayers, bounds } =
-+    rules
++): EscapeScene {
++  const { pad, copper } = params
 +  const layer = pad.layers[0]!
-+  const net = new Set(pad.connectedTo)
-+  const searchLength = straightToVia
-+    ? MAX_SITE_SURFACE_LENGTH
-+    : MAX_TERMINATION_NET_SEARCH_LENGTH
-+  const reach = Math.SQRT2 * searchLength + viaRadius + clearance + step
++  const reachMm =
++    Math.SQRT2 * MAX_TERMINATION_NET_SEARCH_LENGTH_MM +
++    rules.viaRadiusMm +
++    rules.clearanceMm +
++    rules.stepMm
 +  const nearby = copper.filter(
-+    (c) => clearanceToCopper(pad.center, pad.center, c) < reach,
++    (part) => clearanceToCopper(pad.center, pad.center, part) < reachMm,
 +  )
-+  const padCopper = fixedCopper({
-+    layerCount: copperLayers.length,
-+    minTraceWidth: 2 * traceRadius,
-+    bounds,
-+    connections: [],
-+    obstacles: [pad],
-+  })[0]!
 +  const otherNets = nearby.filter(
-+    (c) => !c.owners.some((owner) => net.has(owner)),
++    (part) => !part.owners.some((owner) => pad.connectedTo.includes(owner)),
 +  )
-+  const otherOnLayer = otherNets.filter((c) => c.layer === layer)
-+  const ownNetTraces = nearby.filter(
-+    (c) =>
-+      c.layer === layer && !c.rect && c.owners.some((owner) => net.has(owner)),
-+  )
-+  const cells = Math.ceil(searchLength / step)
-+  const siteCells = Math.ceil(MAX_SITE_SURFACE_LENGTH / step)
-+  const pointOf = (i: number, j: number): Point => ({
-+    x: pad.center.x + i * step,
-+    y: pad.center.y + j * step,
-+  })
-+  const onPad = (p: Point) => clearanceToCopper(p, p, padCopper) <= 0
-+  const passable = (p: Point) =>
-+    onPad(p) ||
-+    otherOnLayer.every(
-+      (c) => clearanceToCopper(p, p, c) >= traceRadius + clearance,
-+    )
-+  const viaFits = (p: Point) =>
-+    p.x - viaRadius >= bounds.minX &&
-+    p.x + viaRadius <= bounds.maxX &&
-+    p.y - viaRadius >= bounds.minY &&
-+    p.y + viaRadius <= bounds.maxY &&
-+    clearanceToCopper(p, p, padCopper) >= viaRadius &&
-+    otherNets.every(
-+      (c) =>
-+        !copperLayers.includes(c.layer) ||
-+        clearanceToCopper(p, p, c) >= viaRadius + clearance,
-+    )
-+  const straightEscape = (p: Point): Copper | null => {
-+    const escape = {
-+      a: pad.center,
-+      b: p,
-+      radius: traceRadius,
-+      layer,
-+      owners: pad.connectedTo,
-+    }
-+    return otherOnLayer.every(
-+      (c) =>
-+        clearanceToCopper(escape.a, escape.b, c) - traceRadius >= clearance,
-+    )
-+      ? escape
-+      : null
++  return {
++    pad,
++    padCopper: fixedCopper({
++      layerCount: rules.copperLayers.length,
++      minTraceWidth: 2 * rules.traceRadiusMm,
++      bounds: rules.bounds,
++      connections: [],
++      obstacles: [pad],
++    })[0]!,
++    otherNets,
++    otherNetsOnPadLayer: otherNets.filter((part) => part.layer === layer),
++    ownNetRoutesOnPadLayer: nearby.filter(
++      (part) =>
++        part.layer === layer &&
++        !part.rect &&
++        part.owners.some((owner) => pad.connectedTo.includes(owner)),
++    ),
 +  }
-+  const key = (i: number, j: number) =>
-+    (i + cells) * (2 * cells + 1) + j + cells
-+  const seen = new Set<number>([key(0, 0)])
-+  const queue: [number, number][] = [[0, 0]]
-+  for (let head = 0; head < queue.length; head++) {
-+    const [i, j] = queue[head]!
-+    const point = pointOf(i, j)
-+    if (
-+      !straightToVia &&
-+      ownNetTraces.some(
-+        (c) => clearanceToCopper(point, point, c) <= traceRadius,
-+      )
++}
++
++/** Whether a trace of the pad's net can pass through `point`. */
++function canTracePass(
++  params: { scene: EscapeScene; point: Point },
++  rules: EscapeRules,
++): boolean {
++  const { scene, point } = params
++  return (
++    clearanceToCopper(point, point, scene.padCopper) <= 0 ||
++    scene.otherNetsOnPadLayer.every(
++      (part) =>
++        clearanceToCopper(point, point, part) >=
++        rules.traceRadiusMm + rules.clearanceMm,
 +    )
-+      return { kind: "own_net" }
-+    if (
-+      Math.abs(i) <= siteCells &&
-+      Math.abs(j) <= siteCells &&
-+      viaFits(point)
-+    ) {
-+      if (!straightToVia) return { kind: "via_site", via: point, escape: null }
-+      const escape = straightEscape(point)
-+      if (escape) return { kind: "via_site", via: point, escape }
++  )
++}
++
++/** Whether a through via centred on `point` fits: inside the board, its land
++ * beside the pad rather than on it, and clear of every other net. */
++function canHoldVia(
++  params: { scene: EscapeScene; point: Point },
++  rules: EscapeRules,
++): boolean {
++  const { scene, point } = params
++  const { viaRadiusMm, bounds } = rules
++  return (
++    point.x - viaRadiusMm >= bounds.minX &&
++    point.x + viaRadiusMm <= bounds.maxX &&
++    point.y - viaRadiusMm >= bounds.minY &&
++    point.y + viaRadiusMm <= bounds.maxY &&
++    clearanceToCopper(point, point, scene.padCopper) >= viaRadiusMm &&
++    scene.otherNets.every(
++      (part) =>
++        !rules.copperLayers.includes(part.layer) ||
++        clearanceToCopper(point, point, part) >=
++          viaRadiusMm + rules.clearanceMm,
++    )
++  )
++}
++
++/**
++ * Searches the pad's own layer, on a grid centred on the pad, for a path from
++ * the pad, returning the grid points along the shortest path to the first
++ * point that `isGoal` accepts, or null when no such point is reached within
++ * MAX_TERMINATION_NET_SEARCH_LENGTH_MM of the pad centre along either axis.
++ */
++function searchPadLayer(
++  params: { scene: EscapeScene; isGoal: (point: Point) => boolean },
++  rules: EscapeRules,
++): Point[] | null {
++  const { scene, isGoal } = params
++  const { pad } = scene
++  const cells = Math.ceil(MAX_TERMINATION_NET_SEARCH_LENGTH_MM / rules.stepMm)
++  const rowLength = 2 * cells + 1
++  // Grid cells as offsets from the pad centre, numbered row by row; each
++  // reached cell keeps the cell it was reached from.
++  const startCell = cells * rowLength + cells
++  const reachedFrom = new Map<number, number>([[startCell, -1]])
++  const queue: number[] = [startCell]
++  for (let head = 0; head < queue.length; head++) {
++    const cell = queue[head]!
++    const i = Math.floor(cell / rowLength) - cells
++    const j = (cell % rowLength) - cells
++    const point = {
++      x: pad.center.x + i * rules.stepMm,
++      y: pad.center.y + j * rules.stepMm,
 +    }
-+    for (const [di, dj] of [
-+      [1, 0],
-+      [-1, 0],
-+      [0, 1],
-+      [0, -1],
-+    ] as const) {
++    if (isGoal(point)) {
++      const path: Point[] = []
++      for (let at = cell; at !== -1; at = reachedFrom.get(at)!)
++        path.unshift({
++          x: pad.center.x + (Math.floor(at / rowLength) - cells) * rules.stepMm,
++          y: pad.center.y + ((at % rowLength) - cells) * rules.stepMm,
++        })
++      return path
++    }
++    for (const [di, dj] of GRID_MOVES) {
 +      const ni = i + di
 +      const nj = j + dj
 +      if (Math.abs(ni) > cells || Math.abs(nj) > cells) continue
-+      const k = key(ni, nj)
-+      if (seen.has(k)) continue
-+      seen.add(k)
-+      if (passable(pointOf(ni, nj))) queue.push([ni, nj])
++      const next = (ni + cells) * rowLength + nj + cells
++      if (reachedFrom.has(next)) continue
++      const nextPoint = {
++        x: pad.center.x + ni * rules.stepMm,
++        y: pad.center.y + nj * rules.stepMm,
++      }
++      if (!canTracePass({ scene, point: nextPoint }, rules)) continue
++      reachedFrom.set(next, cell)
++      queue.push(next)
 +    }
 +  }
 +  return null
 +}
 +
-+/** Keepouts over one via site: its straight escape on the pad's layer and its
-+ * through via. They carry no net, so no lane takes them for a pad of its own. */
-+function getSiteKeepouts(
-+  params: { escape: Copper; via: Point },
++/** Whether the pad escapes on its own layer: to a route of its own net, or to
++ * a via site within MAX_SITE_SURFACE_LENGTH, the reach of the solver's own
++ * via sites from a pad. */
++function hasLocalEscape(
++  params: { pad: Obstacle; copper: Copper[] },
++  rules: EscapeRules,
++): boolean {
++  const scene = getEscapeScene(params, rules)
++  const { center } = params.pad
++  return (
++    searchPadLayer(
++      {
++        scene,
++        isGoal: (point) =>
++          scene.ownNetRoutesOnPadLayer.some(
++            (part) =>
++              clearanceToCopper(point, point, part) <= rules.traceRadiusMm,
++          ) ||
++          (Math.abs(point.x - center.x) <= MAX_SITE_SURFACE_LENGTH &&
++            Math.abs(point.y - center.y) <= MAX_SITE_SURFACE_LENGTH &&
++            canHoldVia({ scene, point }, rules)),
++      },
++      rules,
++    ) !== null
++  )
++}
++
++/** The via of the pad's own lanes nearest the pad that reaches its layer: a
++ * later request routes the pad to it. */
++function getLaneVia(
++  params: { pad: Obstacle; traces: Trace[] },
++  rules: EscapeRules,
++): Point | null {
++  const { pad, traces } = params
++  const layer = pad.layers[0]!
++  let nearest: Point | null = null
++  let nearestDistanceMm = Number.POSITIVE_INFINITY
++  for (const trace of traces) {
++    if (
++      !pad.connectedTo.some(
++        (id) => id === trace.connection_name || id === trace.source_trace_id,
++      )
++    )
++      continue
++    for (const point of trace.route) {
++      if (point.route_type !== "via") continue
++      const layers = point.layers ?? rules.copperLayers
++      if (!layers.includes(layer)) continue
++      const distanceMm = Math.hypot(
++        point.x - pad.center.x,
++        point.y - pad.center.y,
++      )
++      if (distanceMm >= nearestDistanceMm) continue
++      nearest = { x: point.x, y: point.y }
++      nearestDistanceMm = distanceMm
++    }
++  }
++  return nearest
++}
++
++/** Keepouts along a path on the pad's layer, one per straight run, a trace
++ * wide. Points on the pad, and points near enough to the lane via that a
++ * keepout there would crowd it, are left out. They carry no net, so no lane
++ * takes them for a pad of its own. */
++function getPathKeepouts(
++  params: { scene: EscapeScene; path: Point[]; laneVia: Point },
 +  rules: EscapeRules,
 +): Obstacle[] {
-+  const { escape, via } = params
-+  return [
-+    {
++  const { scene, path, laneVia } = params
++  const layer = scene.pad.layers[0]!
++  const keptPath = path.filter(
++    (point) =>
++      clearanceToCopper(point, point, scene.padCopper) > 0 &&
++      Math.hypot(point.x - laneVia.x, point.y - laneVia.y) >
++        rules.viaRadiusMm + rules.clearanceMm + rules.traceRadiusMm,
++  )
++  const keepouts: Obstacle[] = []
++  let runStart = 0
++  for (let at = 1; at <= keptPath.length; at++) {
++    const start = keptPath[runStart]!
++    const end = keptPath[at - 1]!
++    const next = keptPath[at]
++    const runDirection = Math.atan2(end.y - start.y, end.x - start.x)
++    const nextDirection = next
++      ? Math.atan2(next.y - end.y, next.x - end.x)
++      : runDirection
++    const continuesRun =
++      next !== undefined &&
++      Math.hypot(next.x - end.x, next.y - end.y) <=
++        Math.SQRT2 * rules.stepMm + 1e-9 &&
++      (at - 1 === runStart || Math.abs(nextDirection - runDirection) < 1e-6)
++    if (continuesRun) continue
++    keepouts.push({
 +      type: "rect",
-+      center: {
-+        x: (escape.a.x + escape.b.x) / 2,
-+        y: (escape.a.y + escape.b.y) / 2,
-+      },
-+      width: Math.abs(escape.b.x - escape.a.x) + 2 * escape.radius,
-+      height: Math.abs(escape.b.y - escape.a.y) + 2 * escape.radius,
-+      layers: [escape.layer],
++      center: { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 },
++      width:
++        Math.hypot(end.x - start.x, end.y - start.y) + 2 * rules.traceRadiusMm,
++      height: 2 * rules.traceRadiusMm,
++      ccwRotationDegrees: (runDirection * 180) / Math.PI,
++      layers: [layer],
 +      connectedTo: [],
-+    },
-+    {
-+      type: "rect",
-+      center: via,
-+      width: 2 * rules.viaRadius,
-+      height: 2 * rules.viaRadius,
-+      layers: rules.copperLayers,
-+      connectedTo: [],
-+    },
-+  ]
++    })
++    runStart = at
++  }
++  return keepouts
 +}
 +
 +/**
-+ * Termination pads that `traces` seal: the request's own copper left each a
-+ * way out on its layer within the reach of the solver's own via sites, and
-+ * `traces` close every one. A later request routes to these pads, so it could
-+ * not reach them. Board coordinates in mm, +X right, +Y up.
++ * Termination pads that `traces` seal. With `traces` a pad reaches neither a
++ * route of its own net on its layer nor a via site within the reach of the
++ * solver's own via sites, while the request's own copper left it a path on
++ * its layer to the via of its lane that a later request routes it to. Board
++ * coordinates in mm, +X right, +Y up.
 + */
 +export function getSealedTerminationPads(params: {
 +  input: SimpleRouteJson
@@ -362,50 +459,151 @@ index 0000000..9f25878
 +  const pads = getTerminationPads(input)
 +  if (!pads.length) return []
 +  const rules: EscapeRules = {
-+    step: input.minTraceWidth / 2,
-+    traceRadius: input.minTraceWidth / 2,
-+    viaRadius: (input.minViaPadDiameter ?? 0.3) / 2,
-+    clearance:
++    stepMm: input.minTraceWidth / 2,
++    traceRadiusMm: input.minTraceWidth / 2,
++    viaRadiusMm: (input.minViaPadDiameter ?? 0.3) / 2,
++    clearanceMm:
 +      input.minTraceToPadEdgeClearance ?? input.defaultObstacleMargin ?? 0.075,
 +    copperLayers: getCopperLayerNames(input.layerCount),
 +    bounds: input.bounds,
 +  }
 +  const supplied = fixedCopper(input)
-+  // Routes as fixed copper, so their vias keep their diameter.
++  // Routes as fixed copper, so that their vias keep their diameter.
 +  const routed = fixedCopper({ ...input, obstacles: [], traces })
++  const siteReachMm =
++    Math.SQRT2 * MAX_SITE_SURFACE_LENGTH + rules.viaRadiusMm + rules.clearanceMm
 +  const sealed: SealedTerminationPad[] = []
 +  for (const { pad, pcb_port_id } of pads) {
 +    // Routes beyond the reach of its via sites leave those sites open.
 +    if (
 +      !routed.some(
-+        (c) =>
-+          clearanceToCopper(pad.center, pad.center, c) <
-+          Math.SQRT2 * MAX_SITE_SURFACE_LENGTH +
-+            rules.viaRadius +
-+            rules.clearance,
++        (part) => clearanceToCopper(pad.center, pad.center, part) < siteReachMm,
 +      )
 +    )
 +      continue
-+    const before = findLocalEscape(
-+      { pad, copper: supplied, straightToVia: true },
++    if (hasLocalEscape({ pad, copper: [...supplied, ...routed] }, rules))
++      continue
++    const laneVia = getLaneVia({ pad, traces }, rules)
++    if (!laneVia) continue
++    const scene = getEscapeScene({ pad, copper: supplied }, rules)
++    const path = searchPadLayer(
++      {
++        scene,
++        isGoal: (point) =>
++          Math.hypot(point.x - laneVia.x, point.y - laneVia.y) <=
++          rules.viaRadiusMm,
++      },
 +      rules,
 +    )
-+    if (before?.kind !== "via_site" || !before.escape) continue
-+    const after = findLocalEscape(
-+      { pad, copper: [...supplied, ...routed], straightToVia: false },
-+      rules,
-+    )
-+    if (after) continue
++    if (!path) continue
 +    sealed.push({
 +      pcb_port_id,
-+      viaSiteKeepouts: getSiteKeepouts(
-+        { escape: before.escape, via: before.via },
-+        rules,
-+      ),
++      laneViaPathKeepouts: getPathKeepouts({ scene, path, laneVia }, rules),
 +    })
 +  }
 +  return sealed
 +}
+diff --git a/tests/imx6-termination-pad-escape.test.ts b/tests/imx6-termination-pad-escape.test.ts
+index 450c85a..0dc6270 100644
+--- a/tests/imx6-termination-pad-escape.test.ts
++++ b/tests/imx6-termination-pad-escape.test.ts
+@@ -1,7 +1,8 @@
+ import { expect, test } from "bun:test"
+ import { readFileSync } from "node:fs"
+ import { gunzipSync } from "node:zlib"
+-import type { Obstacle, Point, SimpleRouteJson, Trace } from "../lib/types"
++import { getSealedTerminationPads } from "../lib/termination-pads"
++import type { Obstacle, SimpleRouteJson, Trace } from "../lib/types"
+ import {
+   type Copper,
+   clearanceToCopper,
+@@ -31,39 +32,38 @@ function getOtherNetCopper(params: { copper: Copper[]; pad: Obstacle }) {
+   )
+ }
+ 
+-/** Through vias whose land touches an edge of the pad, every 0.05 mm along it. */
+-function getSitesBesidePad(params: { pad: Obstacle; viaRadiusMm: number }) {
+-  const { pad, viaRadiusMm } = params
+-  const sites: Point[] = []
+-  const halfWidthMm = pad.width / 2 + viaRadiusMm
+-  const halfHeightMm = pad.height / 2 + viaRadiusMm
+-  for (let offsetMm = -0.5; offsetMm <= 0.5; offsetMm += 0.05)
+-    sites.push(
+-      { x: pad.center.x + halfWidthMm, y: pad.center.y + offsetMm },
+-      { x: pad.center.x - halfWidthMm, y: pad.center.y + offsetMm },
+-      { x: pad.center.x + offsetMm, y: pad.center.y + halfHeightMm },
+-      { x: pad.center.x + offsetMm, y: pad.center.y - halfHeightMm },
+-    )
+-  return sites
+-}
+-
+-function isSiteClear(params: {
+-  site: Point
+-  copper: Copper[]
+-  minDistanceMm: number
++/** Whether any of `parts` comes within `clearanceMm` of a keepout. */
++function touchesKeepouts(params: {
++  parts: Copper[]
++  keepouts: Copper[]
++  clearanceMm: number
+ }) {
+-  const { site, copper, minDistanceMm } = params
+-  return copper.every(
+-    (part) => clearanceToCopper(site, site, part) >= minDistanceMm,
++  const { parts, keepouts, clearanceMm } = params
++  return parts.some((part) =>
++    keepouts.some(
++      (keepout) =>
++        keepout.layer === part.layer &&
++        clearanceToCopper(part.a, part.b, keepout) - part.radius < clearanceMm,
++    ),
+   )
+ }
+ 
+-test("i.MX6 lanes leave the back-side termination pad no via site", (): void => {
++test("termination pad check keeps the path from the pad main's lanes seal to its lane via", (): void => {
+   const pad = input.obstacles.find(
+     (obstacle) => obstacle.connectedTo[0] === "pcb_smtpad_389",
+   )!
+-  const minDistanceMm =
+-    input.minViaPadDiameter! / 2 + input.minTraceToPadEdgeClearance!
++  const clearanceMm = input.minTraceToPadEdgeClearance!
++
++  const sealed = getSealedTerminationPads({ input, traces: mainLanes })
++
++  // Only this pad is sealed. Its kept path runs on its layer, clear of other
++  // nets' pads, and main's lanes take it.
++  expect(sealed.map((termination) => termination.pcb_port_id)).toEqual([
++    "pcb_port_389",
++  ])
++  const keepoutObstacles = sealed[0]!.laneViaPathKeepouts
++  expect(keepoutObstacles.every((k) => k.layers.join() === "bottom")).toBe(true)
++  const keepouts = fixedCopper({ ...input, obstacles: keepoutObstacles })
+   const pads = getOtherNetCopper({
+     copper: fixedCopper({ ...input, traces: [] }),
+     pad,
+@@ -72,17 +72,8 @@ test("i.MX6 lanes leave the back-side termination pad no via site", (): void =>
+     copper: fixedCopper({ ...input, obstacles: [], traces: mainLanes }),
+     pad,
+   })
+-  const openBeforeRouting = getSitesBesidePad({
+-    pad,
+-    viaRadiusMm: input.minViaPadDiameter! / 2,
+-  }).filter((site) => isSiteClear({ site, copper: pads, minDistanceMm }))
+-
+-  // Other nets' pads leave the pad via sites, and main's lanes take them all.
+-  expect(openBeforeRouting.length).toBeGreaterThan(0)
+-  expect(
+-    openBeforeRouting.filter((site) =>
+-      isSiteClear({ site, copper: lanes, minDistanceMm }),
+-    ),
+-  ).toEqual([])
+-  expect(pad.layers).toEqual(["bottom"])
++  expect(touchesKeepouts({ parts: pads, keepouts, clearanceMm })).toBe(false)
++  expect(touchesKeepouts({ parts: lanes, keepouts, clearanceMm })).toBe(true)
++  // Without lanes nothing seals it.
++  expect(getSealedTerminationPads({ input, traces: [] })).toEqual([])
+ })
 -- 
 2.43.0
 
