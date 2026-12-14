@@ -1,14 +1,14 @@
 {
   "renderCompleted": true,
-  "renderMs": 48118.689022,
+  "renderMs": 126422.514588,
   "phases": [
     {
       "phase": "BUSES",
       "stage": 0,
       "solver": "BusLanesPipelineSolver",
       "status": "completed",
-      "startedMs": 1964.564496,
-      "durationMs": 34190.865005,
+      "startedMs": 2563.7495320000003,
+      "durationMs": 108764.209203,
       "connections": 52,
       "cacheStatus": "disabled"
     },
@@ -16,23 +16,20 @@
       "phase": "REMAINING",
       "stage": 1,
       "solver": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
-      "status": "failed",
-      "startedMs": 36220.278438,
-      "durationMs": 9607.276517999999,
+      "status": "completed",
+      "startedMs": 111432.85663000001,
+      "durationMs": 9229.967829999994,
       "connections": 11,
       "cacheStatus": "disabled"
     }
   ],
-  "errors": [
-    "Static reachability precheck failed: 1 route(s) have no legal path under the current reservation and start-region rules source_net_9_mst0 (bus_lane_source_trace_79:via:2:bottom->pcb_port_389) (capacity-autorouter@0.0.1176)",
-    "AutorouterError: Static reachability precheck failed: 1 route(s) have no legal path under the current reservation and start-region rules source_net_9_mst0 (bus_lane_source_trace_79:via:2:bottom->pcb_port_389) (capacity-autorouter@0.0.1176)"
-  ],
+  "errors": [],
   "solverEvents": [
     {
       "type": "solver:started",
       "solverName": "LayoutPipelineSolver",
       "componentName": "<board#487 />",
-      "elapsedMs": 1505.957126
+      "elapsedMs": 1973.8591589999999
     },
     {
       "type": "solver:ended",
@@ -42,19 +39,19 @@
       "failed": false,
       "iterations": 25,
       "error": null,
-      "elapsedMs": 1507.786196
+      "elapsedMs": 1976.252751
     },
     {
       "type": "solver:started",
       "solverName": "BusLanesPipelineSolver",
       "componentName": "<board#487 />",
-      "elapsedMs": 1968.296012
+      "elapsedMs": 2568.3049410000003
     },
     {
       "type": "solver:started",
       "solverName": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
       "componentName": "<board#487 />",
-      "elapsedMs": 36265.744887
+      "elapsedMs": 111528.005514
     }
   ]
 }

@@ -3,35 +3,35 @@
 Each circuit ran locally in a fresh process.
 
 Dataset: `core-ddr` · Scenarios: 1
-Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b8734617783403873c69158496b)
+Commit: [`c0777c8`](https://github.com/tscircuit/core/commit/c0777c854a1ba7e6bd666945ad2937dd114b4308)
 
 | Solver | Metric | Local |
 | --- | --- | ---: |
-| Core DDR | Completion | 0.0% (0/1) |
-| Core DDR | DRC pass | 0.0% (0/1) |
-| Core DDR | Connected nets | 42/53 |
-| Core DDR | DRC issues | n/a |
-| Core DDR | Failed | 1 |
+| Core DDR | Completion | 100.0% (1/1) |
+| Core DDR | DRC pass | 100.0% (1/1) |
+| Core DDR | Connected nets | 53/53 |
+| Core DDR | DRC issues | 0 |
+| Core DDR | Failed | 0 |
 | Core DDR | Timeouts | 0 |
 | Core DDR | Crashes | 0 |
-| Core DDR | Skew checks passed | 0 |
+| Core DDR | Skew checks passed | 7 |
 | Core DDR | Skew checks failed | 0 |
-| Core DDR | Skew checks incomplete | 7 |
+| Core DDR | Skew checks incomplete | 0 |
 | Core DDR | Skew checks uncertain | 0 |
-| Core DDR | P50 time | 300.0s |
-| Core DDR | P60 time | 300.0s |
-| Core DDR | P70 time | 300.0s |
-| Core DDR | P80 time | 300.0s |
-| Core DDR | P90 time | 300.0s |
-| Core DDR | P95 time | 300.0s |
-| Core DDR | Memory P50 | 1576.8 MiB |
-| Core DDR | Memory P80 | 1576.8 MiB |
-| Core DDR | Memory P90 | 1576.8 MiB |
-| Core DDR | Average vias | n/a |
-| Core DDR | Average wire length (mm) | n/a |
+| Core DDR | P50 time | 126.7s |
+| Core DDR | P60 time | 126.7s |
+| Core DDR | P70 time | 126.7s |
+| Core DDR | P80 time | 126.7s |
+| Core DDR | P90 time | 126.7s |
+| Core DDR | P95 time | 126.7s |
+| Core DDR | Memory P50 | 2678.0 MiB |
+| Core DDR | Memory P80 | 2678.0 MiB |
+| Core DDR | Memory P90 | 2678.0 MiB |
+| Core DDR | Average vias | 121.00 |
+| Core DDR | Average wire length (mm) | 2113.32 |
 
 Completion = all requested nets routed. DRC pass = completed routing and clean physical checks. Length/skew misses are reported separately and do not discard a route.
-Failed and timed-out circuits count as 300s in timing percentiles. Lower time is better. Vias and wire length use 0 completed circuits.
+Failed and timed-out circuits count as 300s in timing percentiles. Lower time is better. Vias and wire length use 1 completed circuits.
 
 ### Length matching
 
@@ -39,11 +39,11 @@ Skew counts are individual required checks, not whole boards. Incomplete = missi
 
 | Metric | Local |
 | --- | ---: |
-| Measured groups | 0/6 |
-| Mean skew (mm) | n/a |
-| Worst skew (mm) | n/a |
+| Measured groups | 6/6 |
+| Mean skew (mm) | 1.082 |
+| Worst skew (mm) | 4.843 |
 
-Mean and worst use 0 complete groups. Missing results are n/a.
+Mean and worst use 6 complete groups. Missing results are n/a.
 
 <details>
 <summary>Matching against the original board</summary>
@@ -52,12 +52,12 @@ Preserved means no worse than the original board. Timing limits are checked sepa
 
 | Circuit | Lane | Original (mm) | Local (mm) | Matching |
 | --- | --- | ---: | ---: | --- |
-| imx6 | U9 byte0 | 4.388 | n/a | Incomplete |
-| imx6 | U9 DQS0 | 0.117 | n/a | Incomplete |
-| imx6 | U9 byte1 | 4.769 | n/a | Incomplete |
-| imx6 | U9 DQS1 | 2.180 | n/a | Incomplete |
-| imx6 | U9 clock | 3.145 | n/a | Incomplete |
-| imx6 | U9 address/command | 6.480 | n/a | Incomplete |
+| imx6 | U9 byte0 | 4.388 | 0.635 | Preserved |
+| imx6 | U9 DQS0 | 0.117 | 0.234 | Regressed |
+| imx6 | U9 byte1 | 4.769 | 0.635 | Preserved |
+| imx6 | U9 DQS1 | 2.180 | 0.026 | Preserved |
+| imx6 | U9 clock | 3.145 | 0.117 | Preserved |
+| imx6 | U9 address/command | 6.480 | 4.843 | Preserved |
 
 </details>
 
@@ -68,21 +68,21 @@ Values use the unit in Target. Orig = original-board matching target. Info = com
 
 | Circuit | Check | Target | Local | Status |
 | --- | --- | ---: | ---: | --- |
-| imx6 | Length DDR BANK 0 | [44.000, 44.500] mm | [31.054, 31.689] | Info: Fail |
-| imx6 | Length DDR BANK 1 | [36.500, 37.000] mm | [30.845, 31.480] | Info: Fail |
-| imx6 | Length DDR ACC | [45.000, 46.000] mm | [35.799, 43.263] | Info: Fail |
-| imx6 | Diff Pair Skew | ≤0.100 mm | n/a | Info: Incomplete |
-| imx6 | U9 clock | ≤0.127 mm | n/a | Incomplete |
-| imx6 | U9 byte0 spread | ≤0.635 mm | n/a | Incomplete |
-| imx6 | U9 DQS0 pair | ≤0.254 mm | n/a | Incomplete |
-| imx6 | U9 byte0 no longer than CK | ≤0.000 mm | n/a | Incomplete |
-| imx6 | U9 byte1 spread | ≤0.635 mm | n/a | Incomplete |
-| imx6 | U9 DQS1 pair | ≤0.254 mm | n/a | Incomplete |
-| imx6 | U9 byte1 no longer than CK | ≤0.000 mm | n/a | Incomplete |
-| imx6 | U9 address/command spread | ≤0.635 mm | n/a | Incomplete |
-| imx6 | U9 address/command to shortest CK | [-5.080, 0.000] mm | n/a | Incomplete |
-| imx6 | U9 control spread | ≤1.270 mm | n/a | Incomplete |
-| imx6 | U9 control to shortest CK | [-5.080, 0.000] mm | n/a | Incomplete |
+| imx6 | Length DDR BANK 0 | [44.000, 44.500] mm | [32.520, 33.155] | Info: Fail |
+| imx6 | Length DDR BANK 1 | [36.500, 37.000] mm | [35.400, 36.035] | Info: Fail |
+| imx6 | Length DDR ACC | [45.000, 46.000] mm | [26.749, 46.868] | Info: Fail |
+| imx6 | Diff Pair Skew | ≤0.100 mm | 0.234 | Info: Fail |
+| imx6 | U9 clock | ≤0.127 mm | 0.117 | Pass |
+| imx6 | U9 byte0 spread | ≤0.635 mm | 0.635 | Pass |
+| imx6 | U9 DQS0 pair | ≤0.254 mm | 0.234 | Pass |
+| imx6 | U9 byte0 no longer than CK | ≤0.000 mm | [5.771, 6.406] | Fail |
+| imx6 | U9 byte1 spread | ≤0.635 mm | 0.635 | Pass |
+| imx6 | U9 DQS1 pair | ≤0.254 mm | 0.026 | Pass |
+| imx6 | U9 byte1 no longer than CK | ≤0.000 mm | [8.651, 9.286] | Fail |
+| imx6 | U9 address/command spread | ≤0.635 mm | 0.635 | Pass |
+| imx6 | U9 address/command to shortest CK | [-5.080, 0.000] mm | [15.276, 15.911] | Fail |
+| imx6 | U9 control spread | ≤1.270 mm | 1.270 | Pass |
+| imx6 | U9 control to shortest CK | [-5.080, 0.000] mm | [18.849, 20.119] | Fail |
 
 </details>
 
@@ -102,14 +102,14 @@ Full signal mappings, sources and routing targets are in results.json.
 
 **Core DDR**
 
-Recorded phases from 1/1 circuits (1 partial).
+Recorded phases from 1/1 circuits (0 partial).
 Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 34.191s | 78.1% |
-| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 9.607s | 21.9% |
-| **Total** | **43.798s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 108.764s | 92.2% |
+| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 9.230s | 7.8% |
+| **Total** | **117.994s** | **100.0%** |
 
 </details>
 
@@ -118,18 +118,18 @@ Times are summed; unfinished phases are excluded.
 
 | Circuit | Metric | Local |
 | --- | --- | ---: |
-| imx6 | Outcome | Failed |
-| imx6 | Connected nets | 42/53 |
-| imx6 | Skew checks passed | 0 |
+| imx6 | Outcome | DRC passed |
+| imx6 | Connected nets | 53/53 |
+| imx6 | Skew checks passed | 7 |
 | imx6 | Skew checks failed | 0 |
-| imx6 | Skew checks incomplete | 7 |
+| imx6 | Skew checks incomplete | 0 |
 | imx6 | Skew checks uncertain | 0 |
-| imx6 | Wall time | 48.2s |
-| imx6 | Peak RSS | 1576.8 MiB |
-| imx6 | Vias | 100 |
-| imx6 | Wire length (mm) | 1803.22 |
+| imx6 | Wall time | 126.7s |
+| imx6 | Peak RSS | 2678.0 MiB |
+| imx6 | Vias | 121 |
+| imx6 | Wire length (mm) | 2113.32 |
 | imx6 | DRC issues | 0 |
-| imx6 | Unfinished phase | REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) |
+| imx6 | Unfinished phase | — |
 
 </details>
 
@@ -138,8 +138,8 @@ Times are summed; unfinished phases are excluded.
 
 | Package | Local |
 | --- | --- |
-| @tscircuit/bus-lanes-solver | 0.0.81 |
-| @tscircuit/capacity-autorouter | 0.0.1176 |
+| @tscircuit/bus-lanes-solver | 0.0.84 |
+| @tscircuit/capacity-autorouter | 0.0.1179 |
 | @tscircuit/fanout-solver | 0.0.108 |
 | @tscircuit/checks | 0.0.285 |
 | @tscircuit/props | 0.0.754 |
@@ -151,8 +151,8 @@ Times are summed; unfinished phases are excluded.
 <summary>Runtime, provenance and scope</summary>
 
 Bun 1.4.3 · linux x64 · AMD EPYC 9V74 80-Core Processor · 300s render budget per circuit.
-Benchmark render fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
-Assessment fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
+Benchmark render fingerprint: `sha256:1d4d3a2bdc3787471736a22a8b82bdcfb7128a89d0cd8f3bacc5ade83e0bfe75`.
+Assessment fingerprint: `sha256:1d4d3a2bdc3787471736a22a8b82bdcfb7128a89d0cd8f3bacc5ade83e0bfe75`.
 
 Fresh process per circuit. Validation is timed separately. Connectivity uses final saved copper.
 
