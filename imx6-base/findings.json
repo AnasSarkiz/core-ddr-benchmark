@@ -1,0 +1,39 @@
+{
+  "missing_traces": [],
+  "disconnected_ports": [],
+  "trace_overlap": [],
+  "pad_trace": [],
+  "via_trace": [],
+  "via_pad": [],
+  "via_spacing": [],
+  "contiguous": [],
+  "via_in_pad": [],
+  "hole_trace": [],
+  "width": [],
+  "ddr_constraints": [
+    {
+      "type": "ddr_constraint_error",
+      "message": "U9 byte0 no longer than CK (NXP): reference target exceeded by 6.406021 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U9 byte1 no longer than CK (NXP): reference target exceeded by 9.286021 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U9 address/command to shortest CK (NXP): reference target exceeded by 15.911118 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U9 control to shortest CK (NXP): reference target exceeded by 20.119117 mm"
+    }
+  ],
+  "ddr_matching": [
+    {
+      "type": "ddr_matching_error",
+      "message": "U9 DQS0: skew increased by 0.117043 mm from the original routed board"
+    }
+  ],
+  "ddr_package_matching": [],
+  "ddr_delay_matching": []
+}
