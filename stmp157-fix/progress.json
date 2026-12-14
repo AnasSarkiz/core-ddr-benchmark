@@ -1,0 +1,44 @@
+{
+  "renderCompleted": true,
+  "renderMs": 269684.307841,
+  "phases": [
+    {
+      "phase": "BUSES",
+      "stage": 0,
+      "solver": "BusLanesPipelineSolver",
+      "status": "failed",
+      "startedMs": 2476.3481620000002,
+      "durationMs": 266739.941013,
+      "connections": 73,
+      "cacheStatus": "disabled"
+    }
+  ],
+  "errors": [
+    "Error: No collision-free local dogbone assignment; stage=native_fallback_assignment; attempt=0; fixedTraces=0; unavailableLocalVia=[\"source_net_4\",\"source_net_7\",\"source_net_10\",\"source_net_17\"]; nativeFallbacks=[{\"connectionName\":\"source_net_4\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"},{\"connectionName\":\"source_net_7\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"},{\"connectionName\":\"source_net_10\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"},{\"connectionName\":\"source_net_17\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"}]; cohortTrials=93",
+    "Error: Error: No collision-free local dogbone assignment; stage=native_fallback_assignment; attempt=0; fixedTraces=0; unavailableLocalVia=[\"source_net_4\",\"source_net_7\",\"source_net_10\",\"source_net_17\"]; nativeFallbacks=[{\"connectionName\":\"source_net_4\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"},{\"connectionName\":\"source_net_7\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"},{\"connectionName\":\"source_net_10\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"},{\"connectionName\":\"source_net_17\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"}]; cohortTrials=93"
+  ],
+  "solverEvents": [
+    {
+      "type": "solver:started",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#831 />",
+      "elapsedMs": 1779.215218
+    },
+    {
+      "type": "solver:ended",
+      "solverName": "LayoutPipelineSolver",
+      "componentName": "<board#831 />",
+      "solved": true,
+      "failed": false,
+      "iterations": 25,
+      "error": null,
+      "elapsedMs": 1781.134422
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#831 />",
+      "elapsedMs": 2481.050079
+    }
+  ]
+}
