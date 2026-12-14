@@ -1,7 +1,7 @@
-From ab9cb7984e3a6fa26736f8923b4751ca0e3cf2ce Mon Sep 17 00:00:00 2001
+From 4299380f52e01259807ad0e4b63c80d826e14ce2 Mon Sep 17 00:00:00 2001
 From: AnasSarkiz <anassoftwaredev@gmail.com>
 Date: Sun, 13 Dec 2026 23:40:15 +0000
-Subject: [PATCH] Reroute the lanes once when they seal a termination pad
+Subject: [PATCH 1/4] Reroute the lanes once when they seal a termination pad
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
@@ -12,10 +12,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  create mode 100644 lib/termination-pads.ts
 
 diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
-index cdf0b0a..9ba34b1 100644
+index fc1b514..4180f6b 100644
 --- a/lib/bus-lanes-pipeline-solver.ts
 +++ b/lib/bus-lanes-pipeline-solver.ts
-@@ -79,6 +79,7 @@ import { getNextRoutingRequest } from "./get-next-routing-request"
+@@ -80,6 +80,7 @@ import { getNextRoutingRequest } from "./get-next-routing-request"
  import { getEscapeSiteReservations } from "./escape-site-reservations"
  import { getRoutingRequestKey } from "./get-routing-request-key"
  import { getSealedPendingPads } from "./pending-via-sites"
@@ -23,7 +23,7 @@ index cdf0b0a..9ba34b1 100644
  import { BaseSolver } from "@tscircuit/solver-utils"
  import {
    getCopperLayerNames,
-@@ -202,6 +203,7 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -209,6 +210,7 @@ export class BusLanesPipelineSolver extends BaseSolver {
    /** `input.plannedRoute`, when it was planned for exactly this request. */
    private plannedTraces?: Trace[]
    private nextRequestPlanning?: Generator<void, void>
@@ -31,7 +31,7 @@ index cdf0b0a..9ba34b1 100644
    private envelopeOptimization?: Generator<void, void>
    /** Runs only after a complete accepted route exists. A budget interrupt or
     * exception restores that private snapshot, never mutable work-in-progress. */
-@@ -477,11 +479,17 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -484,11 +486,17 @@ export class BusLanesPipelineSolver extends BaseSolver {
        this.phase = "plan_next_request"
        return
      }
@@ -49,7 +49,7 @@ index cdf0b0a..9ba34b1 100644
      this.solved = true
      this.failed = false
      this.error = null
-@@ -515,6 +523,41 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -522,6 +530,41 @@ export class BusLanesPipelineSolver extends BaseSolver {
      return solver.solved ? solver : null
    }
  
@@ -91,7 +91,7 @@ index cdf0b0a..9ba34b1 100644
    /** Routes the next bus on the board this request leaves and keeps that
     * route for its request. While the two buses seal a pad a later request
     * starts from, one via site of that pad is kept out of both: the next bus
-@@ -1616,6 +1659,11 @@ export class BusLanesPipelineSolver extends BaseSolver {
+@@ -1604,6 +1647,11 @@ export class BusLanesPipelineSolver extends BaseSolver {
        if (this.nextRequestPlanning.next().done) this.finishSolved()
        return
      }
@@ -604,6 +604,222 @@ index 450c85a..0dc6270 100644
 +  // Without lanes nothing seals it.
 +  expect(getSealedTerminationPads({ input, traces: [] })).toEqual([])
  })
+-- 
+2.43.0
+
+
+From 1a18c807f242cf4c638bca9fefbd6adf04f5f83c Mon Sep 17 00:00:00 2001
+From: AnasSarkiz <anassoftwaredev@gmail.com>
+Date: Mon, 14 Dec 2026 13:51:28 +0000
+Subject: [PATCH 2/4] Check termination pads in the accepting step so
+ unaffected routes keep their step count
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ lib/bus-lanes-pipeline-solver.ts | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
+index 4180f6b..9ba0dc2 100644
+--- a/lib/bus-lanes-pipeline-solver.ts
++++ b/lib/bus-lanes-pipeline-solver.ts
+@@ -80,7 +80,10 @@ import { getNextRoutingRequest } from "./get-next-routing-request"
+ import { getEscapeSiteReservations } from "./escape-site-reservations"
+ import { getRoutingRequestKey } from "./get-routing-request-key"
+ import { getSealedPendingPads } from "./pending-via-sites"
+-import { getSealedTerminationPads } from "./termination-pads"
++import {
++  getSealedTerminationPads,
++  type SealedTerminationPad,
++} from "./termination-pads"
+ import { BaseSolver } from "@tscircuit/solver-utils"
+ import {
+   getCopperLayerNames,
+@@ -486,8 +489,11 @@ export class BusLanesPipelineSolver extends BaseSolver {
+       this.phase = "plan_next_request"
+       return
+     }
+-    if (!early) {
+-      this.terminationPadProtection = this.protectTerminationPads()
++    const sealed = early
++      ? []
++      : getSealedTerminationPads({ input: this.input, traces: this.traces })
++    if (sealed.length) {
++      this.terminationPadProtection = this.protectTerminationPads(sealed)
+       this.phase = "protect_termination_pads"
+       return
+     }
+@@ -535,12 +541,9 @@ export class BusLanesPipelineSolver extends BaseSolver {
+    * package: a later request routes to that pad. The reroute keeps the path
+    * on each sealed pad's layer to its lane's via out of the lanes, and stands
+    * only if it routes and seals fewer of these pads. */
+-  private *protectTerminationPads(): Generator<void, void> {
+-    const sealed = getSealedTerminationPads({
+-      input: this.input,
+-      traces: this.traces,
+-    })
+-    if (!sealed.length) return
++  private *protectTerminationPads(
++    sealed: SealedTerminationPad[],
++  ): Generator<void, void> {
+     const reroute = yield* this.routeChild(
+       {
+         ...this.input,
+-- 
+2.43.0
+
+
+From 28ce37d9e5e081148f65a76f87c0b1532a12b09a Mon Sep 17 00:00:00 2001
+From: AnasSarkiz <anassoftwaredev@gmail.com>
+Date: Mon, 14 Dec 2026 14:58:50 +0000
+Subject: [PATCH 3/4] Run termination pad protection only in the top-level
+ solver
+
+Child solvers (the protection reroute and the next-request plans) now get
+protectTerminationPads: false, like reserveEscapeSites, so the reroute
+happens at most once per request.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ lib/bus-lanes-pipeline-solver.ts | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
+index 9ba0dc2..0feac89 100644
+--- a/lib/bus-lanes-pipeline-solver.ts
++++ b/lib/bus-lanes-pipeline-solver.ts
+@@ -131,6 +131,10 @@ export interface BusLanesPipelineOptions extends SolverOptions {
+    * every request of a via-in-pad board; other staged requests need an
+    * explicit decision. Child requests never reserve again. */
+   reserveEscapeSites?: boolean | "auto"
++  /** Reroute once when the accepted lanes seal a termination pad (see
++   * `getSealedTerminationPads`). On unless false. Child requests never
++   * protect again, so the reroute happens at most once per request. */
++  protectTerminationPads?: boolean
+   /** A later stage routes more buses. Automatic reservations require all bus
+    * terminals together, before any bus copper has been committed. */
+   hasLaterBusRequest?: boolean
+@@ -489,9 +493,10 @@ export class BusLanesPipelineSolver extends BaseSolver {
+       this.phase = "plan_next_request"
+       return
+     }
+-    const sealed = early
+-      ? []
+-      : getSealedTerminationPads({ input: this.input, traces: this.traces })
++    const sealed =
++      early || this.options.protectTerminationPads === false
++        ? []
++        : getSealedTerminationPads({ input: this.input, traces: this.traces })
+     if (sealed.length) {
+       this.terminationPadProtection = this.protectTerminationPads(sealed)
+       this.phase = "protect_termination_pads"
+@@ -522,6 +527,7 @@ export class BusLanesPipelineSolver extends BaseSolver {
+       {
+         ...this.options,
+         reserveEscapeSites: false,
++        protectTerminationPads: false,
+         maxRoutingTimeMs: Number.isFinite(this.routingDeadline)
+           ? Math.max(1, this.routingDeadline - performance.now())
+           : undefined,
+-- 
+2.43.0
+
+
+From 90a9763e3f0d7fd563836fae9b26071b417eede8 Mon Sep 17 00:00:00 2001
+From: AnasSarkiz <anassoftwaredev@gmail.com>
+Date: Mon, 14 Dec 2026 15:02:17 +0000
+Subject: [PATCH 4/4] Count every termination pad the lanes seal when comparing
+ a reroute
+
+A pad counts as sealed when the routes take away the escape it has without
+them, whether or not it has a lane via and a path to it. Only pads with that
+path get keepouts and start a reroute, so a reroute that seals a pad without
+one is no longer accepted as better.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ lib/bus-lanes-pipeline-solver.ts |  2 +-
+ lib/termination-pads.ts          | 35 ++++++++++++++++++--------------
+ 2 files changed, 21 insertions(+), 16 deletions(-)
+
+diff --git a/lib/bus-lanes-pipeline-solver.ts b/lib/bus-lanes-pipeline-solver.ts
+index 0feac89..419c065 100644
+--- a/lib/bus-lanes-pipeline-solver.ts
++++ b/lib/bus-lanes-pipeline-solver.ts
+@@ -497,7 +497,7 @@ export class BusLanesPipelineSolver extends BaseSolver {
+       early || this.options.protectTerminationPads === false
+         ? []
+         : getSealedTerminationPads({ input: this.input, traces: this.traces })
+-    if (sealed.length) {
++    if (sealed.some((pad) => pad.laneViaPathKeepouts.length)) {
+       this.terminationPadProtection = this.protectTerminationPads(sealed)
+       this.phase = "protect_termination_pads"
+       return
+diff --git a/lib/termination-pads.ts b/lib/termination-pads.ts
+index db43835..6a49b44 100644
+--- a/lib/termination-pads.ts
++++ b/lib/termination-pads.ts
+@@ -39,6 +39,7 @@ type TerminationPad = { pad: Obstacle; pcb_port_id: PcbPortId }
+  * lane that the later request routes to. */
+ export type SealedTerminationPad = {
+   pcb_port_id: PcbPortId
++  /** Empty when the pad has no lane via or no path to it on its layer. */
+   laneViaPathKeepouts: Obstacle[]
+ }
+ 
+@@ -334,10 +335,11 @@ function getPathKeepouts(
+ }
+ 
+ /**
+- * Termination pads that `traces` seal. With `traces` a pad reaches neither a
++ * Termination pads that `traces` seal: with `traces` a pad reaches neither a
+  * route of its own net on its layer nor a via site within the reach of the
+- * solver's own via sites, while the request's own copper left it a path on
+- * its layer to the via of its lane that a later request routes it to. Board
++ * solver's own via sites, while without them it reaches one. Each pad that
++ * the request's own copper leaves a path on its layer to the via of its lane,
++ * where a later request routes it, gets keepouts along that path. Board
+  * coordinates in mm, +X right, +Y up.
+  */
+ export function getSealedTerminationPads(params: {
+@@ -372,22 +374,25 @@ export function getSealedTerminationPads(params: {
+       continue
+     if (hasLocalEscape({ pad, copper: [...supplied, ...routed] }, rules))
+       continue
++    // Without these routes the pad has no escape either: they did not seal it.
++    if (!hasLocalEscape({ pad, copper: supplied }, rules)) continue
+     const laneVia = getLaneVia({ pad, traces }, rules)
+-    if (!laneVia) continue
+     const scene = getEscapeScene({ pad, copper: supplied }, rules)
+-    const path = searchPadLayer(
+-      {
+-        scene,
+-        isGoal: (point) =>
+-          Math.hypot(point.x - laneVia.x, point.y - laneVia.y) <=
+-          rules.viaRadiusMm,
+-      },
+-      rules,
+-    )
+-    if (!path) continue
++    const path =
++      laneVia &&
++      searchPadLayer(
++        {
++          scene,
++          isGoal: (point) =>
++            Math.hypot(point.x - laneVia.x, point.y - laneVia.y) <=
++            rules.viaRadiusMm,
++        },
++        rules,
++      )
+     sealed.push({
+       pcb_port_id,
+-      laneViaPathKeepouts: getPathKeepouts({ scene, path, laneVia }, rules),
++      laneViaPathKeepouts:
++        laneVia && path ? getPathKeepouts({ scene, path, laneVia }, rules) : [],
+     })
+   }
+   return sealed
 -- 
 2.43.0
 
