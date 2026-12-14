@@ -1,0 +1,53 @@
+name: Compaction pair coupling - regenerate the i.MX6 test snapshot on CI's bun and dependencies
+
+on:
+  push:
+    branches: [ci/compaction-pair-coupling]
+    paths: ['harness/compaction-pair-coupling/snap.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [compaction-pair-coupling-repro, compaction-pair-coupling]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/bus-lanes-solver
+          ref: ${{ matrix.ref }}
+          path: bl
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - name: Test as committed, then regenerate
+        run: |
+          cd bl
+          bun --version
+          bun install > /dev/null 2>&1 || bun install
+          git log --oneline -1
+          echo "== as committed"
+          bun test tests/imx6-compaction-separated-pair.test.ts 2>&1 | grep -E "\(pass\)|\(fail\)|Snapshot" | head
+          rm -f tests/__snapshots__/imx6-compaction-separated-pair.snap.svg
+          BUN_UPDATE_SNAPSHOTS=1 bun test tests/imx6-compaction-separated-pair.test.ts 2>&1 | tail -3
+          echo "== regenerated"
+          bun test tests/imx6-compaction-separated-pair.test.ts 2>&1 | grep -E "\(pass\)|\(fail\)|Snapshot" | head
+          sha256sum tests/__snapshots__/imx6-compaction-separated-pair.snap.svg
+          grep -o "Compaction keeps[^<]*" tests/__snapshots__/imx6-compaction-separated-pair.snap.svg | head -1
+      - name: Publish
+        run: |
+          d=out/snapshot-${{ matrix.ref }}; mkdir -p $d
+          cp bl/tests/__snapshots__/imx6-compaction-separated-pair.snap.svg $d/
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5 6; do
+            if git fetch -q origin diag/compaction-pair-coupling 2>/dev/null; then git checkout -q -B d FETCH_HEAD; else git checkout -q --orphan d; git rm -rq --cached . ; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +; fi
+            rm -rf snapshot-${{ matrix.ref }} && cp -r ../$d snapshot-${{ matrix.ref }}
+            git add -A && git commit -qm "snapshot ${{ matrix.ref }} (run ${{ github.run_id }})" && git push -q origin HEAD:diag/compaction-pair-coupling && break; sleep $((RANDOM % 10 + 5))
+          done
