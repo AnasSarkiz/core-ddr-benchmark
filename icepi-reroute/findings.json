@@ -22,11 +22,11 @@
     },
     {
       "type": "ddr_matching_error",
-      "message": "U2 DQS1: skew increased by 0.122077 mm from the original routed board"
+      "message": "U2 DQS1: skew increased by 0.112540 mm from the original routed board"
     },
     {
       "type": "ddr_matching_error",
-      "message": "U2 clock: skew increased by 0.094564 mm from the original routed board"
+      "message": "U2 clock: skew increased by 0.085009 mm from the original routed board"
     },
     {
       "type": "ddr_matching_error",
