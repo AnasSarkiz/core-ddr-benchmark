@@ -3,7 +3,7 @@
 Each circuit ran locally in a fresh process.
 
 Dataset: `core-ddr` · Scenarios: 1
-Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b8734617783403873c69158496b)
+Commit: [`c0777c8`](https://github.com/tscircuit/core/commit/c0777c854a1ba7e6bd666945ad2937dd114b4308)
 
 | Solver | Metric | Local |
 | --- | --- | ---: |
@@ -24,9 +24,9 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | P80 time | 300.0s |
 | Core DDR | P90 time | 300.0s |
 | Core DDR | P95 time | 300.0s |
-| Core DDR | Memory P50 | 1148.7 MiB |
-| Core DDR | Memory P80 | 1148.7 MiB |
-| Core DDR | Memory P90 | 1148.7 MiB |
+| Core DDR | Memory P50 | 1117.0 MiB |
+| Core DDR | Memory P80 | 1117.0 MiB |
+| Core DDR | Memory P90 | 1117.0 MiB |
 | Core DDR | Average vias | n/a |
 | Core DDR | Average wire length (mm) | n/a |
 
@@ -112,8 +112,8 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 11.068s | 100.0% |
-| **Total** | **11.068s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 15.434s | 100.0% |
+| **Total** | **15.434s** | **100.0%** |
 
 </details>
 
@@ -128,8 +128,8 @@ Times are summed; unfinished phases are excluded.
 | a64 | Skew checks failed | 0 |
 | a64 | Skew checks incomplete | 14 |
 | a64 | Skew checks uncertain | 0 |
-| a64 | Wall time | 13.6s |
-| a64 | Peak RSS | 1148.7 MiB |
+| a64 | Wall time | 19.2s |
+| a64 | Peak RSS | 1117.0 MiB |
 | a64 | Vias | 0 |
 | a64 | Wire length (mm) | 0.00 |
 | a64 | DRC issues | 0 |
@@ -142,8 +142,8 @@ Times are summed; unfinished phases are excluded.
 
 | Package | Local |
 | --- | --- |
-| @tscircuit/bus-lanes-solver | 0.0.81 |
-| @tscircuit/capacity-autorouter | 0.0.1176 |
+| @tscircuit/bus-lanes-solver | 0.0.84 |
+| @tscircuit/capacity-autorouter | 0.0.1179 |
 | @tscircuit/fanout-solver | 0.0.108 |
 | @tscircuit/checks | 0.0.285 |
 | @tscircuit/props | 0.0.754 |
@@ -154,9 +154,9 @@ Times are summed; unfinished phases are excluded.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · Intel(R) Xeon(R) 6975P-C · 300s render budget per circuit.
-Benchmark render fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
-Assessment fingerprint: `sha256:b9b18e5107ad4a96f5ce35c481ec70842eddbcc419c946bfd013089789801831`.
+Bun 1.4.3 · linux x64 · AMD EPYC 7763 64-Core Processor · 300s render budget per circuit.
+Benchmark render fingerprint: `sha256:1d4d3a2bdc3787471736a22a8b82bdcfb7128a89d0cd8f3bacc5ade83e0bfe75`.
+Assessment fingerprint: `sha256:1d4d3a2bdc3787471736a22a8b82bdcfb7128a89d0cd8f3bacc5ade83e0bfe75`.
 
 Fresh process per circuit. Validation is timed separately. Connectivity uses final saved copper.
 
