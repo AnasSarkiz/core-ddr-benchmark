@@ -1,0 +1,134 @@
+name: Compaction keeps pair coupling - bus-lanes tests and ten boards through Core
+
+on:
+  push:
+    branches: [ci/compaction-pair-coupling]
+    paths: ['harness/compaction-pair-coupling/run.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  bl-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [repro, fix]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Config
+        id: cfg
+        run: |
+          . harness-repo/harness/compaction-pair-coupling/config.sh
+          echo "bus=$BUS_REF" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/bus-lanes-solver
+          ref: ${{ steps.cfg.outputs.bus }}
+          path: bl
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.4.3' }
+      - name: Apply the patches
+        run: |
+          cd bl
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          git am -q ../harness-repo/harness/compaction-pair-coupling/1-repro.patch
+          if [ "${{ matrix.variant }}" = fix ]; then git am -q ../harness-repo/harness/compaction-pair-coupling/2-fix.patch; fi
+          git log --oneline -3
+          bun install > /dev/null 2>&1 || bun install
+      - name: Checks
+        run: |
+          cd bl
+          echo "== typecheck"; bunx tsc --noEmit && echo TYPECHECK-OK
+          echo "== format"; bun run format:check > /dev/null 2>&1 && echo FORMAT-OK || { bunx biome format --write . > /dev/null 2>&1; git diff | sed 's/^/FMTDIFF /'; }
+          echo "== tests"
+          for t in tests/imx6-compaction-separated-pair.test.ts tests/exterior-pair-spacing-regressed.test.ts; do
+            timeout 600 bun test $t 2>&1 | grep -E "\(pass\)|\(fail\)|error:|Expected|Received| ms\]" | head -20
+          done
+
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [h3, a64, stmp157, a13, orangecrab, h616, glider, imx6, icepi, butterstick]
+        variant: [base, fix]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Config
+        id: cfg
+        run: |
+          . harness-repo/harness/compaction-pair-coupling/config.sh
+          echo "core=$CORE_REF" >> $GITHUB_OUTPUT
+          echo "bus=$BUS_REF" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: ${{ steps.cfg.outputs.core }}
+          path: core
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/bus-lanes-solver
+          ref: ${{ steps.cfg.outputs.bus }}
+          path: bl
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.4.3' }
+      - name: Build bus-lanes and place it in Core
+        run: |
+          cd core && (bun install > /dev/null 2>&1 || bun install) && cd ..
+          cd bl
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          if [ "${{ matrix.variant }}" != base ]; then git am -q ../harness-repo/harness/compaction-pair-coupling/1-repro.patch ../harness-repo/harness/compaction-pair-coupling/2-fix.patch; fi
+          git log --oneline -2
+          bun install > /dev/null 2>&1 || bun install
+          bun run build 2>&1 | tail -2
+          cp dist/index.js ../core/node_modules/@tscircuit/bus-lanes-solver/dist/index.js
+      - name: Route
+        run: |
+          cd core
+          bun run benchmark:ddr --circuit ${{ matrix.circuit }} --timeout 300 > route.log 2>&1 || true
+          tail -5 route.log
+          grep -E "Connected nets|DRC issues|Skew checks|P50 time|Average vias" ddr-benchmark-results/report.md | sed 's/^/REPORT /'
+          bun -e 'const p=JSON.parse(await Bun.file("ddr-benchmark-results/${{ matrix.circuit }}/progress.json").text()); console.log("PHASES", p.phases.map(x=>`${x.phase}:${x.status}:${((x.durationMs??0)/1000).toFixed(1)}s`).join(" "), "| ERR", JSON.stringify(p.errors??[]).slice(0,600))' || true
+          bun -e '
+            const c=JSON.parse(await Bun.file("ddr-benchmark-results/${{ matrix.circuit }}/circuit.json").text());
+            const traces=c.filter(e=>e.type==="pcb_trace"); const vias=c.filter(e=>e.type==="pcb_via");
+            const pts=traces.flatMap(t=>t.route.map(p=>`${(p.x??0).toFixed(3)},${(p.y??0).toFixed(3)},${p.layer??p.from_layer??""}`)).sort();
+            const h=new Bun.CryptoHasher("sha256"); h.update(pts.join("|")); h.update(vias.map(v=>`${v.x.toFixed(3)},${v.y.toFixed(3)}`).sort().join("|"));
+            console.log("FINGERPRINT", traces.length, "traces", vias.length, "vias", h.digest("hex").slice(0,16));
+          ' || true
+      - name: Render the board
+        if: always()
+        run: |
+          cd core
+          cat > render.ts <<'TS'
+          import { convertCircuitJsonToPcbSvg } from "circuit-to-svg"
+          const [file, out] = process.argv.slice(2)
+          const circuit = JSON.parse(await Bun.file(file!).text())
+          await Bun.write(out!, convertCircuitJsonToPcbSvg(circuit))
+          TS
+          bun render.ts ddr-benchmark-results/${{ matrix.circuit }}/circuit.json pcb.svg || echo RENDER-FAILED
+      - name: Publish
+        if: always()
+        run: |
+          d=out/${{ matrix.circuit }}-${{ matrix.variant }}; mkdir -p $d
+          cp core/ddr-benchmark-results/report.md $d/ || true
+          cp core/pcb.svg $d/ || true
+          for f in core/ddr-benchmark-results/${{ matrix.circuit }}/phase-*.srj.json; do [ -f "$f" ] && gzip -c "$f" > $d/$(basename $f).gz; done
+          for f in progress.json assessment.json findings.json; do [ -f core/ddr-benchmark-results/${{ matrix.circuit }}/$f ] && cp core/ddr-benchmark-results/${{ matrix.circuit }}/$f $d/; done
+          gzip -c core/ddr-benchmark-results/${{ matrix.circuit }}/circuit.json > $d/circuit.json.gz || true
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5 6 7 8; do
+            if git fetch -q origin diag/compaction-pair-coupling 2>/dev/null; then git checkout -q -B d FETCH_HEAD; else git checkout -q --orphan d; git rm -rq --cached . ; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +; fi
+            rm -rf ${{ matrix.circuit }}-${{ matrix.variant }} && cp -r ../$d ${{ matrix.circuit }}-${{ matrix.variant }}
+            git add -A && git commit -qm "${{ matrix.circuit }} ${{ matrix.variant }} (run ${{ github.run_id }})" && git push -q origin HEAD:diag/compaction-pair-coupling && break; sleep $((RANDOM % 15 + 5))
+          done
