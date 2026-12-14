@@ -24,9 +24,9 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | P80 time | 300.0s |
 | Core DDR | P90 time | 300.0s |
 | Core DDR | P95 time | 300.0s |
-| Core DDR | Memory P50 | 1136.0 MiB |
-| Core DDR | Memory P80 | 1136.0 MiB |
-| Core DDR | Memory P90 | 1136.0 MiB |
+| Core DDR | Memory P50 | 1110.2 MiB |
+| Core DDR | Memory P80 | 1110.2 MiB |
+| Core DDR | Memory P90 | 1110.2 MiB |
 | Core DDR | Average vias | n/a |
 | Core DDR | Average wire length (mm) | n/a |
 
@@ -112,8 +112,8 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 14.914s | 100.0% |
-| **Total** | **14.914s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 15.521s | 100.0% |
+| **Total** | **15.521s** | **100.0%** |
 
 </details>
 
@@ -128,8 +128,8 @@ Times are summed; unfinished phases are excluded.
 | a64 | Skew checks failed | 0 |
 | a64 | Skew checks incomplete | 14 |
 | a64 | Skew checks uncertain | 0 |
-| a64 | Wall time | 18.2s |
-| a64 | Peak RSS | 1136.0 MiB |
+| a64 | Wall time | 19.0s |
+| a64 | Peak RSS | 1110.2 MiB |
 | a64 | Vias | 0 |
 | a64 | Wire length (mm) | 0.00 |
 | a64 | DRC issues | 0 |
