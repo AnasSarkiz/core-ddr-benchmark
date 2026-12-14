@@ -10,18 +10,8 @@
   "via_in_pad": [],
   "hole_trace": [],
   "width": [],
-  "ddr_constraints": [
-    {
-      "type": "ddr_constraint_error",
-      "message": "U2 clock pair (original matching): original matching target exceeded by 0.346745 mm"
-    }
-  ],
-  "ddr_matching": [
-    {
-      "type": "ddr_matching_error",
-      "message": "U2 clock: skew increased by 0.346747 mm from the original routed board"
-    }
-  ],
+  "ddr_constraints": [],
+  "ddr_matching": [],
   "ddr_package_matching": [],
   "ddr_delay_matching": []
 }
