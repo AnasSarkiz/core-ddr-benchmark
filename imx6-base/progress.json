@@ -1,14 +1,14 @@
 {
   "renderCompleted": true,
-  "renderMs": 51110.973607,
+  "renderMs": 48118.689022,
   "phases": [
     {
       "phase": "BUSES",
       "stage": 0,
       "solver": "BusLanesPipelineSolver",
       "status": "completed",
-      "startedMs": 2184.648803,
-      "durationMs": 36511.606461999996,
+      "startedMs": 1964.564496,
+      "durationMs": 34190.865005,
       "connections": 52,
       "cacheStatus": "disabled"
     },
@@ -17,8 +17,8 @@
       "stage": 1,
       "solver": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
       "status": "failed",
-      "startedMs": 38762.830363,
-      "durationMs": 10100.038669999994,
+      "startedMs": 36220.278438,
+      "durationMs": 9607.276517999999,
       "connections": 11,
       "cacheStatus": "disabled"
     }
@@ -32,7 +32,7 @@
       "type": "solver:started",
       "solverName": "LayoutPipelineSolver",
       "componentName": "<board#487 />",
-      "elapsedMs": 1723.5664940000001
+      "elapsedMs": 1505.957126
     },
     {
       "type": "solver:ended",
@@ -42,19 +42,19 @@
       "failed": false,
       "iterations": 25,
       "error": null,
-      "elapsedMs": 1725.4817859999998
+      "elapsedMs": 1507.786196
     },
     {
       "type": "solver:started",
       "solverName": "BusLanesPipelineSolver",
       "componentName": "<board#487 />",
-      "elapsedMs": 2187.90748
+      "elapsedMs": 1968.296012
     },
     {
       "type": "solver:started",
       "solverName": "AutoroutingPipelineSolver9_PreloadedTraceGraph",
       "componentName": "<board#487 />",
-      "elapsedMs": 38809.10872
+      "elapsedMs": 36265.744887
     }
   ]
 }
