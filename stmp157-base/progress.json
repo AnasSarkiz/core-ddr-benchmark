@@ -1,25 +1,28 @@
 {
-  "renderCompleted": false,
-  "renderMs": null,
+  "renderCompleted": true,
+  "renderMs": 273223.292694,
   "phases": [
     {
       "phase": "BUSES",
       "stage": 0,
       "solver": "BusLanesPipelineSolver",
-      "status": "running",
-      "startedMs": 3261.728519,
-      "durationMs": null,
+      "status": "failed",
+      "startedMs": 2359.707762,
+      "durationMs": 270426.077219,
       "connections": 73,
       "cacheStatus": "disabled"
     }
   ],
-  "errors": [],
+  "errors": [
+    "Error: No collision-free local dogbone assignment; stage=native_fallback_assignment; attempt=0; fixedTraces=0; unavailableLocalVia=[\"source_net_4\",\"source_net_7\",\"source_net_10\",\"source_net_17\"]; nativeFallbacks=[{\"connectionName\":\"source_net_4\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"},{\"connectionName\":\"source_net_7\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"},{\"connectionName\":\"source_net_10\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"},{\"connectionName\":\"source_net_17\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"}]; cohortTrials=93",
+    "Error: Error: No collision-free local dogbone assignment; stage=native_fallback_assignment; attempt=0; fixedTraces=0; unavailableLocalVia=[\"source_net_4\",\"source_net_7\",\"source_net_10\",\"source_net_17\"]; nativeFallbacks=[{\"connectionName\":\"source_net_4\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"},{\"connectionName\":\"source_net_7\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"},{\"connectionName\":\"source_net_10\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"},{\"connectionName\":\"source_net_17\",\"fromLayer\":\"top\",\"toLayer\":\"bottom\"}]; cohortTrials=93"
+  ],
   "solverEvents": [
     {
       "type": "solver:started",
       "solverName": "LayoutPipelineSolver",
       "componentName": "<board#831 />",
-      "elapsedMs": 2308.267896
+      "elapsedMs": 1663.761474
     },
     {
       "type": "solver:ended",
@@ -29,7 +32,13 @@
       "failed": false,
       "iterations": 25,
       "error": null,
-      "elapsedMs": 2312.029418
+      "elapsedMs": 1665.982372
+    },
+    {
+      "type": "solver:started",
+      "solverName": "BusLanesPipelineSolver",
+      "componentName": "<board#831 />",
+      "elapsedMs": 2363.6038160000003
     }
   ]
 }
