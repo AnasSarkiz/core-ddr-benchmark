@@ -18,15 +18,15 @@ Commit: [`78e9586`](https://github.com/tscircuit/core/commit/78e95866a6209b87346
 | Core DDR | Skew checks failed | 5 |
 | Core DDR | Skew checks incomplete | 0 |
 | Core DDR | Skew checks uncertain | 0 |
-| Core DDR | P50 time | 30.6s |
-| Core DDR | P60 time | 30.6s |
-| Core DDR | P70 time | 30.6s |
-| Core DDR | P80 time | 30.6s |
-| Core DDR | P90 time | 30.6s |
-| Core DDR | P95 time | 30.6s |
-| Core DDR | Memory P50 | 1121.3 MiB |
-| Core DDR | Memory P80 | 1121.3 MiB |
-| Core DDR | Memory P90 | 1121.3 MiB |
+| Core DDR | P50 time | 30.8s |
+| Core DDR | P60 time | 30.8s |
+| Core DDR | P70 time | 30.8s |
+| Core DDR | P80 time | 30.8s |
+| Core DDR | P90 time | 30.8s |
+| Core DDR | P95 time | 30.8s |
+| Core DDR | Memory P50 | 1160.4 MiB |
+| Core DDR | Memory P80 | 1160.4 MiB |
+| Core DDR | Memory P90 | 1160.4 MiB |
 | Core DDR | Average vias | 78.00 |
 | Core DDR | Average wire length (mm) | 986.83 |
 
@@ -98,9 +98,9 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 23.938s | 86.5% |
-| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 3.722s | 13.5% |
-| **Total** | **27.660s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 24.288s | 86.9% |
+| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 3.671s | 13.1% |
+| **Total** | **27.959s** | **100.0%** |
 
 </details>
 
@@ -115,8 +115,8 @@ Times are summed; unfinished phases are excluded.
 | a13 | Skew checks failed | 5 |
 | a13 | Skew checks incomplete | 0 |
 | a13 | Skew checks uncertain | 0 |
-| a13 | Wall time | 30.6s |
-| a13 | Peak RSS | 1121.3 MiB |
+| a13 | Wall time | 30.8s |
+| a13 | Peak RSS | 1160.4 MiB |
 | a13 | Vias | 78 |
 | a13 | Wire length (mm) | 986.83 |
 | a13 | DRC issues | 0 |
