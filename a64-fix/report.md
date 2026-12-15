@@ -3,7 +3,7 @@
 Each circuit ran locally in a fresh process.
 
 Dataset: `core-ddr` · Scenarios: 1
-Commit: [`49bc95d`](https://github.com/tscircuit/core/commit/49bc95d406a86478a88d45ba76bf9c5b80a3f9fd)
+Commit: [`09434f3`](https://github.com/tscircuit/core/commit/09434f3990f79c3ff2e1b2de6e599fe28dddcfe5)
 
 | Solver | Metric | Local |
 | --- | --- | ---: |
@@ -24,9 +24,9 @@ Commit: [`49bc95d`](https://github.com/tscircuit/core/commit/49bc95d406a86478a88
 | Core DDR | P80 time | 300.0s |
 | Core DDR | P90 time | 300.0s |
 | Core DDR | P95 time | 300.0s |
-| Core DDR | Memory P50 | 1152.5 MiB |
-| Core DDR | Memory P80 | 1152.5 MiB |
-| Core DDR | Memory P90 | 1152.5 MiB |
+| Core DDR | Memory P50 | 1222.0 MiB |
+| Core DDR | Memory P80 | 1222.0 MiB |
+| Core DDR | Memory P90 | 1222.0 MiB |
 | Core DDR | Average vias | n/a |
 | Core DDR | Average wire length (mm) | n/a |
 
@@ -112,8 +112,8 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 15.566s | 100.0% |
-| **Total** | **15.566s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 12.612s | 100.0% |
+| **Total** | **12.612s** | **100.0%** |
 
 </details>
 
@@ -128,8 +128,8 @@ Times are summed; unfinished phases are excluded.
 | a64 | Skew checks failed | 0 |
 | a64 | Skew checks incomplete | 14 |
 | a64 | Skew checks uncertain | 0 |
-| a64 | Wall time | 19.2s |
-| a64 | Peak RSS | 1152.5 MiB |
+| a64 | Wall time | 15.5s |
+| a64 | Peak RSS | 1222.0 MiB |
 | a64 | Vias | 0 |
 | a64 | Wire length (mm) | 0.00 |
 | a64 | DRC issues | 0 |
@@ -143,7 +143,7 @@ Times are summed; unfinished phases are excluded.
 | Package | Local |
 | --- | --- |
 | @tscircuit/bus-lanes-solver | 0.0.86 |
-| @tscircuit/capacity-autorouter | 0.0.1179 |
+| @tscircuit/capacity-autorouter | 0.0.1182 |
 | @tscircuit/fanout-solver | 0.0.108 |
 | @tscircuit/checks | 0.0.285 |
 | @tscircuit/props | 0.0.754 |
