@@ -3,7 +3,7 @@
 Each circuit ran locally in a fresh process.
 
 Dataset: `core-ddr` · Scenarios: 1
-Commit: [`49bc95d`](https://github.com/tscircuit/core/commit/49bc95d406a86478a88d45ba76bf9c5b80a3f9fd)
+Commit: [`09434f3`](https://github.com/tscircuit/core/commit/09434f3990f79c3ff2e1b2de6e599fe28dddcfe5)
 
 | Solver | Metric | Local |
 | --- | --- | ---: |
@@ -18,15 +18,15 @@ Commit: [`49bc95d`](https://github.com/tscircuit/core/commit/49bc95d406a86478a88
 | Core DDR | Skew checks failed | 2 |
 | Core DDR | Skew checks incomplete | 0 |
 | Core DDR | Skew checks uncertain | 0 |
-| Core DDR | P50 time | 140.6s |
-| Core DDR | P60 time | 140.6s |
-| Core DDR | P70 time | 140.6s |
-| Core DDR | P80 time | 140.6s |
-| Core DDR | P90 time | 140.6s |
-| Core DDR | P95 time | 140.6s |
-| Core DDR | Memory P50 | 1557.5 MiB |
-| Core DDR | Memory P80 | 1557.5 MiB |
-| Core DDR | Memory P90 | 1557.5 MiB |
+| Core DDR | P50 time | 179.3s |
+| Core DDR | P60 time | 179.3s |
+| Core DDR | P70 time | 179.3s |
+| Core DDR | P80 time | 179.3s |
+| Core DDR | P90 time | 179.3s |
+| Core DDR | P95 time | 179.3s |
+| Core DDR | Memory P50 | 1556.8 MiB |
+| Core DDR | Memory P80 | 1556.8 MiB |
+| Core DDR | Memory P90 | 1556.8 MiB |
 | Core DDR | Average vias | 90.00 |
 | Core DDR | Average wire length (mm) | 1040.89 |
 
@@ -98,9 +98,9 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 131.757s | 95.9% |
-| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 5.643s | 4.1% |
-| **Total** | **137.401s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 168.198s | 96.0% |
+| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 7.049s | 4.0% |
+| **Total** | **175.248s** | **100.0%** |
 
 </details>
 
@@ -115,8 +115,8 @@ Times are summed; unfinished phases are excluded.
 | a13 | Skew checks failed | 2 |
 | a13 | Skew checks incomplete | 0 |
 | a13 | Skew checks uncertain | 0 |
-| a13 | Wall time | 140.6s |
-| a13 | Peak RSS | 1557.5 MiB |
+| a13 | Wall time | 179.3s |
+| a13 | Peak RSS | 1556.8 MiB |
 | a13 | Vias | 90 |
 | a13 | Wire length (mm) | 1040.89 |
 | a13 | DRC issues | 0 |
@@ -130,7 +130,7 @@ Times are summed; unfinished phases are excluded.
 | Package | Local |
 | --- | --- |
 | @tscircuit/bus-lanes-solver | 0.0.86 |
-| @tscircuit/capacity-autorouter | 0.0.1179 |
+| @tscircuit/capacity-autorouter | 0.0.1182 |
 | @tscircuit/fanout-solver | 0.0.108 |
 | @tscircuit/checks | 0.0.285 |
 | @tscircuit/props | 0.0.754 |
@@ -141,7 +141,7 @@ Times are summed; unfinished phases are excluded.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · AMD EPYC 9V74 80-Core Processor · 300s render budget per circuit.
+Bun 1.4.3 · linux x64 · AMD EPYC 7763 64-Core Processor · 300s render budget per circuit.
 Benchmark render fingerprint: `sha256:9dd2eded8b99293fdaf3b56b69b4512259ea5489e4b7db6f0a43cfdae9ff1d2d`.
 Assessment fingerprint: `sha256:9dd2eded8b99293fdaf3b56b69b4512259ea5489e4b7db6f0a43cfdae9ff1d2d`.
 
