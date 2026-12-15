@@ -1,0 +1,81 @@
+name: AM3352 core test with bus-lanes 0.0.86, 0.0.88 and the site-probe fix
+
+on:
+  push:
+    branches: [ci/am3352-escape-orders]
+    paths: ['harness/am3352-escape-orders/run.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  am3352:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [v086, v088, fix]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Config
+        id: cfg
+        run: |
+          . harness-repo/harness/am3352-escape-orders/config.sh
+          echo "core=$CORE_REF" >> $GITHUB_OUTPUT
+          case "${{ matrix.variant }}" in v086) echo "bus=$V086_REF";; v088) echo "bus=$V088_REF";; fix) echo "bus=$FIX_REF";; esac >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/core, ref: "${{ steps.cfg.outputs.core }}", path: core, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/bus-lanes-solver, ref: "${{ steps.cfg.outputs.bus }}", path: bl, persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.4.3' }
+      - name: Build bus-lanes with an input dump and place it in Core
+        run: |
+          cd core && (bun install > /dev/null 2>&1 || bun install) && cd ..
+          cd bl
+          git log --oneline -2
+          awk 'BEGIN{d=0} {print} /constructor\(input: SimpleRouteJson, options: BusLanesPipelineOptions/ {c=1} c==1 && /^    super\(\)$/ && d==0 {print "    if (process.env.DUMP_BL) require(\"node:fs\").appendFileSync(process.env.DUMP_BL, JSON.stringify({ input, options }) + \"\\n\")"; d=1}' lib/bus-lanes-pipeline-solver.ts > /tmp/p.ts && mv /tmp/p.ts lib/bus-lanes-pipeline-solver.ts
+          grep -n "DUMP_BL" lib/bus-lanes-pipeline-solver.ts
+          bun install > /dev/null 2>&1 || bun install
+          bun run build 2>&1 | tail -2
+          cp dist/index.js ../core/node_modules/@tscircuit/bus-lanes-solver/dist/index.js
+      - name: Run the AM3352 test
+        run: |
+          cd core
+          cat > measure.test.tsx <<'TS'
+          import { test } from "bun:test"
+          import { getTestFixture } from "tests/fixtures/get-test-fixture"
+          import { measureRoutingQuality } from "tests/fixtures/am3352-ram-bus-lanes/measure-routing-quality"
+          import Board from "tests/fixtures/am3352-ram-bus-lanes"
+          test("measure", async () => {
+            const { circuit } = getTestFixture()
+            circuit.add(<Board />)
+            const t0 = performance.now()
+            await circuit.renderUntilSettled()
+            const json = circuit.getCircuitJson()
+            await Bun.write("am3352.circuit.json", JSON.stringify(json))
+            const traces = json.filter((e: any) => e.type === "pcb_trace")
+            const s = measureRoutingQuality(traces as any)
+            const sum = (k: string) => s.reduce((n: number, x: any) => n + x[k], 0)
+            console.log("METRICS", JSON.stringify({ ms: Math.round(performance.now() - t0), traces: traces.length, errors: json.filter((e: any) => e.type.endsWith("_error")).length, planarLength: sum("planarLength"), ordinaryTurns: sum("ordinaryTurns"), shortJogs: sum("shortJogs"), acuteCorners: sum("acuteCorners"), maxDetour: Math.max(...s.map((x: any) => x.detourRatio)) }))
+            console.log("PERTRACE", JSON.stringify(s.map((x: any) => [x.sourceTraceId, Math.round(x.planarLength * 1000) / 1000])))
+          }, 600000)
+          TS
+          DUMP_BL=$PWD/bl-inputs.jsonl bun test --timeout 600000 measure.test.tsx 2>&1 | grep -E "METRICS|PERTRACE|pass|fail|error" | head -20
+          DUMP_BL= bun test --timeout 600000 tests/features/autorouter-bus-lanes-am3352.test.tsx 2>&1 | grep -E "\(pass\)|\(fail\)|Expected|Received" | head -10
+          wc -l bl-inputs.jsonl
+      - name: Publish
+        if: always()
+        run: |
+          d=out/${{ matrix.variant }}; mkdir -p $d
+          [ -f core/bl-inputs.jsonl ] && gzip -c core/bl-inputs.jsonl > $d/bl-inputs.jsonl.gz
+          [ -f core/am3352.circuit.json ] && gzip -c core/am3352.circuit.json > $d/am3352.circuit.json.gz
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5 6 7 8; do
+            if git fetch -q origin diag/am3352-escape-orders 2>/dev/null; then git checkout -q -B d FETCH_HEAD; else git checkout -q --orphan d; git rm -rq --cached . ; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +; fi
+            rm -rf ${{ matrix.variant }} && cp -r ../$d ${{ matrix.variant }}
+            git add -A && git commit -qm "${{ matrix.variant }} (run ${{ github.run_id }})" && git push -q origin HEAD:diag/am3352-escape-orders && break; sleep $((RANDOM % 15 + 5))
+          done
