@@ -3,7 +3,7 @@
 Each circuit ran locally in a fresh process.
 
 Dataset: `core-ddr` · Scenarios: 1
-Commit: [`49bc95d`](https://github.com/tscircuit/core/commit/49bc95d406a86478a88d45ba76bf9c5b80a3f9fd)
+Commit: [`09434f3`](https://github.com/tscircuit/core/commit/09434f3990f79c3ff2e1b2de6e599fe28dddcfe5)
 
 | Solver | Metric | Local |
 | --- | --- | ---: |
@@ -18,15 +18,15 @@ Commit: [`49bc95d`](https://github.com/tscircuit/core/commit/49bc95d406a86478a88
 | Core DDR | Skew checks failed | 2 |
 | Core DDR | Skew checks incomplete | 0 |
 | Core DDR | Skew checks uncertain | 0 |
-| Core DDR | P50 time | 181.9s |
-| Core DDR | P60 time | 181.9s |
-| Core DDR | P70 time | 181.9s |
-| Core DDR | P80 time | 181.9s |
-| Core DDR | P90 time | 181.9s |
-| Core DDR | P95 time | 181.9s |
-| Core DDR | Memory P50 | 1523.3 MiB |
-| Core DDR | Memory P80 | 1523.3 MiB |
-| Core DDR | Memory P90 | 1523.3 MiB |
+| Core DDR | P50 time | 185.5s |
+| Core DDR | P60 time | 185.5s |
+| Core DDR | P70 time | 185.5s |
+| Core DDR | P80 time | 185.5s |
+| Core DDR | P90 time | 185.5s |
+| Core DDR | P95 time | 185.5s |
+| Core DDR | Memory P50 | 1567.8 MiB |
+| Core DDR | Memory P80 | 1567.8 MiB |
+| Core DDR | Memory P90 | 1567.8 MiB |
 | Core DDR | Average vias | 90.00 |
 | Core DDR | Average wire length (mm) | 1040.89 |
 
@@ -98,9 +98,9 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 170.864s | 96.0% |
-| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 7.032s | 4.0% |
-| **Total** | **177.896s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 174.670s | 96.1% |
+| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 7.092s | 3.9% |
+| **Total** | **181.762s** | **100.0%** |
 
 </details>
 
@@ -115,8 +115,8 @@ Times are summed; unfinished phases are excluded.
 | a13 | Skew checks failed | 2 |
 | a13 | Skew checks incomplete | 0 |
 | a13 | Skew checks uncertain | 0 |
-| a13 | Wall time | 181.9s |
-| a13 | Peak RSS | 1523.3 MiB |
+| a13 | Wall time | 185.5s |
+| a13 | Peak RSS | 1567.8 MiB |
 | a13 | Vias | 90 |
 | a13 | Wire length (mm) | 1040.89 |
 | a13 | DRC issues | 0 |
@@ -130,7 +130,7 @@ Times are summed; unfinished phases are excluded.
 | Package | Local |
 | --- | --- |
 | @tscircuit/bus-lanes-solver | 0.0.86 |
-| @tscircuit/capacity-autorouter | 0.0.1179 |
+| @tscircuit/capacity-autorouter | 0.0.1182 |
 | @tscircuit/fanout-solver | 0.0.108 |
 | @tscircuit/checks | 0.0.285 |
 | @tscircuit/props | 0.0.754 |
