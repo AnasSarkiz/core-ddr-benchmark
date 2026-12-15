@@ -7,7 +7,7 @@
       "stage": 0,
       "solver": "BusLanesPipelineSolver",
       "status": "running",
-      "startedMs": 2182.484025,
+      "startedMs": 2802.629889,
       "durationMs": null,
       "connections": 73,
       "cacheStatus": "disabled"
@@ -19,7 +19,7 @@
       "type": "solver:started",
       "solverName": "LayoutPipelineSolver",
       "componentName": "<board#831 />",
-      "elapsedMs": 1597.332065
+      "elapsedMs": 1971.996984
     },
     {
       "type": "solver:ended",
@@ -29,7 +29,7 @@
       "failed": false,
       "iterations": 25,
       "error": null,
-      "elapsedMs": 1599.120787
+      "elapsedMs": 1974.539584
     }
   ]
 }
