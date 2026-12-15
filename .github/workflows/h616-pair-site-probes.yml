@@ -1,9 +1,9 @@
-name: H616 pair escape orders - bus-lanes tests and ten boards through Core
+name: H616 pair site probes - bus-lanes tests and ten boards through Core
 
 on:
   push:
-    branches: [ci/h616-pair-escape-orders]
-    paths: ['harness/h616-pair-escape-orders/run.trigger']
+    branches: [ci/h616-pair-site-probes]
+    paths: ['harness/h616-pair-site-probes/run.trigger']
 
 permissions:
   contents: write
@@ -22,7 +22,7 @@ jobs:
       - name: Config
         id: cfg
         run: |
-          . harness-repo/harness/h616-pair-escape-orders/config.sh
+          . harness-repo/harness/h616-pair-site-probes/config.sh
           if [ "${{ matrix.variant }}" = fix ]; then echo "bus=$FIX_REF" >> $GITHUB_OUTPUT; else echo "bus=$REPRO_REF" >> $GITHUB_OUTPUT; fi
       - uses: actions/checkout@v4
         with:
@@ -43,7 +43,7 @@ jobs:
           echo "== typecheck"; bunx tsc --noEmit && echo TYPECHECK-OK
           echo "== format"; bun run format:check > /dev/null 2>&1 && echo FORMAT-OK || { bunx biome format --write . > /dev/null 2>&1; git diff | sed 's/^/FMTDIFF /'; }
           echo "== tests"
-          for t in tests/repros/h616-pair-escape-orders.test.ts tests/repros/h616-user-buses.test.ts tests/repros/orangecrab-coupled-matching.test.ts tests/repros/rounded-pair-clearance.test.ts; do
+          for t in tests/repros/h616-pair-site-probes.test.ts tests/repros/h616-user-buses.test.ts tests/repros/orangecrab-coupled-matching.test.ts tests/repros/rounded-pair-clearance.test.ts; do
             timeout 600 bun test --timeout 300000 $t 2>&1 | grep -E "\(pass\)|\(fail\)|error:|Expected|Received| ms\]" | head -20
           done
 
@@ -61,7 +61,7 @@ jobs:
       - name: Config
         id: cfg
         run: |
-          . harness-repo/harness/h616-pair-escape-orders/config.sh
+          . harness-repo/harness/h616-pair-site-probes/config.sh
           echo "core=$CORE_REF" >> $GITHUB_OUTPUT
           if [ "${{ matrix.variant }}" = fix ]; then echo "bus=$FIX_REF" >> $GITHUB_OUTPUT; else echo "bus=$BASE_REF" >> $GITHUB_OUTPUT; fi
       - uses: actions/checkout@v4
@@ -123,7 +123,7 @@ jobs:
           cd harness-repo
           git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
           for i in 1 2 3 4 5 6 7 8; do
-            if git fetch -q origin diag/h616-pair-escape-orders 2>/dev/null; then git checkout -q -B d FETCH_HEAD; else git checkout -q --orphan d; git rm -rq --cached . ; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +; fi
+            if git fetch -q origin diag/h616-pair-site-probes 2>/dev/null; then git checkout -q -B d FETCH_HEAD; else git checkout -q --orphan d; git rm -rq --cached . ; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +; fi
             rm -rf ${{ matrix.circuit }}-${{ matrix.variant }} && cp -r ../$d ${{ matrix.circuit }}-${{ matrix.variant }}
-            git add -A && git commit -qm "${{ matrix.circuit }} ${{ matrix.variant }} (run ${{ github.run_id }})" && git push -q origin HEAD:diag/h616-pair-escape-orders && break; sleep $((RANDOM % 15 + 5))
+            git add -A && git commit -qm "${{ matrix.circuit }} ${{ matrix.variant }} (run ${{ github.run_id }})" && git push -q origin HEAD:diag/h616-pair-site-probes && break; sleep $((RANDOM % 15 + 5))
           done
