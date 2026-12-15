@@ -1,0 +1,160 @@
+{
+  "missing_traces": [],
+  "disconnected_ports": [
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [R93.pin2] is not connected to net [DDR_020] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_576"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_4"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_60"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [R67.pin2] is not connected to net [DDR_021] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_580"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_6"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_63"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [R94.pin2] is not connected to net [DDR_022] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_578"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_5"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_66"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [R71.pin2] is not connected to net [DDR_023] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_574"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_3"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_69"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U11.BALL_T2] is not connected to net [DDR_050] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_91"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_0"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_138"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U12.BALL_T2] is not connected to net [DDR_050] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_568"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_2"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_139"
+    },
+    {
+      "type": "pcb_port_not_connected_error",
+      "message": "Port [U4.BALL_E17] is not connected to net [DDR_050] by a PCB trace.",
+      "error_type": "pcb_port_not_connected_error",
+      "pcb_port_ids": [
+        "pcb_port_190"
+      ],
+      "pcb_component_ids": [
+        "pcb_component_1"
+      ],
+      "pcb_port_not_connected_error_id": "pcb_port_not_connected_error_trace_source_trace_140"
+    }
+  ],
+  "trace_overlap": [],
+  "pad_trace": [],
+  "via_trace": [],
+  "via_pad": [],
+  "via_spacing": [],
+  "contiguous": [],
+  "via_in_pad": [],
+  "hole_trace": [],
+  "width": [],
+  "ddr_constraints": [
+    {
+      "type": "ddr_constraint_error",
+      "message": "U11 byte0 DQ/DM to DQS (§9.2): reference target exceeded by 18.282080 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U11 byte1 DQ/DM to DQS (§9.2): reference target exceeded by 26.839726 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U12 byte0 DQ/DM to DQS (§9.2): reference target exceeded by 33.311122 mm"
+    },
+    {
+      "type": "ddr_constraint_error",
+      "message": "U12 byte1 DQ/DM to DQS (§9.2): reference target exceeded by 49.752274 mm"
+    }
+  ],
+  "ddr_matching": [
+    {
+      "type": "ddr_matching_error",
+      "message": "U11 byte0: skew increased by 21.334792 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U11 DQS0: skew increased by 0.211821 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U11 byte1: skew increased by 30.927408 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U11 DQS1: skew increased by 0.069442 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U11 address/command: skew increased by 6.533655 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U12 byte0: skew increased by 42.020938 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U12 DQS0: skew increased by 0.057787 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U12 byte1: skew increased by 55.916182 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U12 DQS1: skew increased by 0.193819 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U12 address/command: skew increased by 19.235371 mm from the original routed board"
+    }
+  ],
+  "ddr_package_matching": [],
+  "ddr_delay_matching": []
+}
