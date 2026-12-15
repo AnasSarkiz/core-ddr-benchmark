@@ -1,0 +1,158 @@
+## Benchmark Results
+
+Each circuit ran locally in a fresh process.
+
+Dataset: `core-ddr` · Scenarios: 1
+Commit: [`49bc95d`](https://github.com/tscircuit/core/commit/49bc95d406a86478a88d45ba76bf9c5b80a3f9fd)
+
+| Solver | Metric | Local |
+| --- | --- | ---: |
+| Core DDR | Completion | 100.0% (1/1) |
+| Core DDR | DRC pass | 100.0% (1/1) |
+| Core DDR | Connected nets | 53/53 |
+| Core DDR | DRC issues | 0 |
+| Core DDR | Failed | 0 |
+| Core DDR | Timeouts | 0 |
+| Core DDR | Crashes | 0 |
+| Core DDR | Skew checks passed | 9 |
+| Core DDR | Skew checks failed | 0 |
+| Core DDR | Skew checks incomplete | 0 |
+| Core DDR | Skew checks uncertain | 0 |
+| Core DDR | P50 time | 145.2s |
+| Core DDR | P60 time | 145.2s |
+| Core DDR | P70 time | 145.2s |
+| Core DDR | P80 time | 145.2s |
+| Core DDR | P90 time | 145.2s |
+| Core DDR | P95 time | 145.2s |
+| Core DDR | Memory P50 | 1489.9 MiB |
+| Core DDR | Memory P80 | 1489.9 MiB |
+| Core DDR | Memory P90 | 1489.9 MiB |
+| Core DDR | Average vias | 101.00 |
+| Core DDR | Average wire length (mm) | 810.92 |
+
+Completion = all requested nets routed. DRC pass = completed routing and clean physical checks. Length/skew misses are reported separately and do not discard a route.
+Failed and timed-out circuits count as 300s in timing percentiles. Lower time is better. Vias and wire length use 1 completed circuits.
+
+### Length matching
+
+Skew counts are individual required checks, not whole boards. Incomplete = missing routes; uncertain = unresolved timing. Lower skew is better.
+
+| Metric | Local |
+| --- | ---: |
+| Measured groups | 6/6 |
+| Mean skew (mm) | 4.788 |
+| Worst skew (mm) | 18.853 |
+
+Mean and worst use 6 complete groups. Missing results are n/a.
+
+<details>
+<summary>Matching against the original board</summary>
+
+Preserved means no worse than the original board. Timing limits are checked separately. ST P/N pairs are informational.
+
+| Circuit | Lane | Original (mm) | Local (mm) | Matching |
+| --- | --- | ---: | ---: | --- |
+| h616 | U2 byte0 | 7.547 | 5.080 | Preserved |
+| h616 | U2 DQS0 | 0.360 | 0.100 | Preserved |
+| h616 | U2 byte1 | 6.419 | 4.517 | Preserved |
+| h616 | U2 DQS1 | 2.616 | 0.100 | Preserved |
+| h616 | U2 clock | 0.097 | 0.076 | Preserved |
+| h616 | U2 address/command | 19.718 | 18.853 | Preserved |
+
+</details>
+
+<details>
+<summary>Length and skew checks</summary>
+
+Values use the unit in Target. Orig = original-board matching target. Info = comparison only. Timing estimates can be uncertain.
+
+| Circuit | Check | Target | Local | Status |
+| --- | --- | ---: | ---: | --- |
+| h616 | ADDR_LEN (from mean) | ≤6.350 mm | 5.408 | Pass |
+| h616 | L_BYTE_LANE_LEN (from mean) | ≤2.540 mm | 1.965 | Pass |
+| h616 | H_BYTE_LANE_LEN (from mean) | ≤2.540 mm | 1.922 | Pass |
+| h616 | INTER_CLASS_1 (from mean) | ≤4.445 mm | 6.889 | Info: Fail |
+| h616 | INTER_CLASS_2 (from mean) | ≤4.445 mm | 7.046 | Info: Fail |
+| h616 | INTER_CLASS_3 (from mean) | ≤3.175 mm | 2.060 | Info: Pass |
+| h616 | U2 byte0 DQ/DM to DQS | Orig ≤7.547 mm | 5.080 | Pass |
+| h616 | U2 DQS0 pair | Orig ≤0.360 mm | 0.100 | Pass |
+| h616 | U2 byte1 DQ/DM to DQS | Orig ≤5.382 mm | 4.000 | Pass |
+| h616 | U2 DQS1 pair | Orig ≤2.616 mm | 0.100 | Pass |
+| h616 | U2 clock pair | Orig ≤0.097 mm | 0.076 | Pass |
+| h616 | U2 address/command to CK | Orig ≤15.907 mm | 12.594 | Pass |
+
+</details>
+
+<details>
+<summary>Lane audit</summary>
+
+Full signal mappings, sources and routing targets are in results.json.
+
+| Circuit | Groups | Cross-lane decisions | Reset/static paths | Uncovered signals |
+| --- | ---: | ---: | ---: | ---: |
+| h616 | 6 | 2 | 1 | 0 |
+
+</details>
+
+<details>
+<summary>Local pipeline stage timings</summary>
+
+**Core DDR**
+
+Recorded phases from 1/1 circuits (0 partial).
+Times are summed; unfinished phases are excluded.
+
+| Stage | Total time | % of stage time |
+| --- | ---: | ---: |
+| BUSES (BusLanesPipelineSolver) | 114.678s | 80.9% |
+| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 27.032s | 19.1% |
+| **Total** | **141.710s** | **100.0%** |
+
+</details>
+
+<details>
+<summary>Per-circuit results (1)</summary>
+
+| Circuit | Metric | Local |
+| --- | --- | ---: |
+| h616 | Outcome | DRC passed |
+| h616 | Connected nets | 53/53 |
+| h616 | Skew checks passed | 9 |
+| h616 | Skew checks failed | 0 |
+| h616 | Skew checks incomplete | 0 |
+| h616 | Skew checks uncertain | 0 |
+| h616 | Wall time | 145.2s |
+| h616 | Peak RSS | 1489.9 MiB |
+| h616 | Vias | 101 |
+| h616 | Wire length (mm) | 810.92 |
+| h616 | DRC issues | 0 |
+| h616 | Unfinished phase | — |
+
+</details>
+
+<details>
+<summary>Dependency versions</summary>
+
+| Package | Local |
+| --- | --- |
+| @tscircuit/bus-lanes-solver | 0.0.86 |
+| @tscircuit/capacity-autorouter | 0.0.1179 |
+| @tscircuit/fanout-solver | 0.0.108 |
+| @tscircuit/checks | 0.0.285 |
+| @tscircuit/props | 0.0.754 |
+| circuit-json | 0.0.572 |
+
+</details>
+
+<details>
+<summary>Runtime, provenance and scope</summary>
+
+Bun 1.4.3 · linux x64 · AMD EPYC 9V74 80-Core Processor · 300s render budget per circuit.
+Benchmark render fingerprint: `sha256:9dd2eded8b99293fdaf3b56b69b4512259ea5489e4b7db6f0a43cfdae9ff1d2d`.
+Assessment fingerprint: `sha256:9dd2eded8b99293fdaf3b56b69b4512259ea5489e4b7db6f0a43cfdae9ff1d2d`.
+
+Fresh process per circuit. Validation is timed separately. Connectivity uses final saved copper.
+
+Fixtures keep original placements and routing rules. Detailed sources, audit decisions and model assumptions are retained in results.json.
+
+</details>
