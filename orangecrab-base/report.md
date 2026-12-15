@@ -3,7 +3,7 @@
 Each circuit ran locally in a fresh process.
 
 Dataset: `core-ddr` · Scenarios: 1
-Commit: [`49bc95d`](https://github.com/tscircuit/core/commit/49bc95d406a86478a88d45ba76bf9c5b80a3f9fd)
+Commit: [`09434f3`](https://github.com/tscircuit/core/commit/09434f3990f79c3ff2e1b2de6e599fe28dddcfe5)
 
 | Solver | Metric | Local |
 | --- | --- | ---: |
@@ -18,15 +18,15 @@ Commit: [`49bc95d`](https://github.com/tscircuit/core/commit/49bc95d406a86478a88
 | Core DDR | Skew checks failed | 0 |
 | Core DDR | Skew checks incomplete | 0 |
 | Core DDR | Skew checks uncertain | 0 |
-| Core DDR | P50 time | 27.2s |
-| Core DDR | P60 time | 27.2s |
-| Core DDR | P70 time | 27.2s |
-| Core DDR | P80 time | 27.2s |
-| Core DDR | P90 time | 27.2s |
-| Core DDR | P95 time | 27.2s |
-| Core DDR | Memory P50 | 1155.5 MiB |
-| Core DDR | Memory P80 | 1155.5 MiB |
-| Core DDR | Memory P90 | 1155.5 MiB |
+| Core DDR | P50 time | 22.9s |
+| Core DDR | P60 time | 22.9s |
+| Core DDR | P70 time | 22.9s |
+| Core DDR | P80 time | 22.9s |
+| Core DDR | P90 time | 22.9s |
+| Core DDR | P95 time | 22.9s |
+| Core DDR | Memory P50 | 1129.7 MiB |
+| Core DDR | Memory P80 | 1129.7 MiB |
+| Core DDR | Memory P90 | 1129.7 MiB |
 | Core DDR | Average vias | 103.00 |
 | Core DDR | Average wire length (mm) | 793.76 |
 
@@ -102,9 +102,9 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 20.472s | 85.8% |
-| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 3.395s | 14.2% |
-| **Total** | **23.866s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 17.094s | 84.9% |
+| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 3.033s | 15.1% |
+| **Total** | **20.127s** | **100.0%** |
 
 </details>
 
@@ -119,8 +119,8 @@ Times are summed; unfinished phases are excluded.
 | orangecrab | Skew checks failed | 0 |
 | orangecrab | Skew checks incomplete | 0 |
 | orangecrab | Skew checks uncertain | 0 |
-| orangecrab | Wall time | 27.2s |
-| orangecrab | Peak RSS | 1155.5 MiB |
+| orangecrab | Wall time | 22.9s |
+| orangecrab | Peak RSS | 1129.7 MiB |
 | orangecrab | Vias | 103 |
 | orangecrab | Wire length (mm) | 793.76 |
 | orangecrab | DRC issues | 0 |
@@ -134,7 +134,7 @@ Times are summed; unfinished phases are excluded.
 | Package | Local |
 | --- | --- |
 | @tscircuit/bus-lanes-solver | 0.0.86 |
-| @tscircuit/capacity-autorouter | 0.0.1179 |
+| @tscircuit/capacity-autorouter | 0.0.1182 |
 | @tscircuit/fanout-solver | 0.0.108 |
 | @tscircuit/checks | 0.0.285 |
 | @tscircuit/props | 0.0.754 |
@@ -145,7 +145,7 @@ Times are summed; unfinished phases are excluded.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · INTEL(R) XEON(R) PLATINUM 8573C · 300s render budget per circuit.
+Bun 1.4.3 · linux x64 · Intel(R) Xeon(R) 6975P-C · 300s render budget per circuit.
 Benchmark render fingerprint: `sha256:9dd2eded8b99293fdaf3b56b69b4512259ea5489e4b7db6f0a43cfdae9ff1d2d`.
 Assessment fingerprint: `sha256:9dd2eded8b99293fdaf3b56b69b4512259ea5489e4b7db6f0a43cfdae9ff1d2d`.
 
