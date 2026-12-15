@@ -1,0 +1,47 @@
+name: Core bus-lanes 0.0.86 bump - regenerate the AM3352 snapshots on CI
+
+on:
+  push:
+    branches: [ci/compaction-pair-coupling]
+    paths: ['harness/compaction-pair-coupling/core-snap.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: bump-bus-lanes-solver-0.0.86
+          path: core
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.2 }
+      - name: Regenerate, then test as regenerated
+        run: |
+          cd core
+          git log --oneline -1
+          bun install > /dev/null 2>&1 || bun install
+          grep -o '"version": "[^"]*"' node_modules/@tscircuit/bus-lanes-solver/package.json
+          mkdir -p ../out/before ../out/after
+          cp tests/features/__snapshots__/autorouter-bus-lanes-am3352-*-pcb.snap.svg ../out/before/
+          BUN_UPDATE_SNAPSHOTS=1 bun test tests/features/autorouter-bus-lanes-am3352.test.tsx --timeout 300000 2>&1 | grep -E "\(pass\)|\(fail\)|Snapshot|error" | head
+          echo "== regenerated"
+          bun test tests/features/autorouter-bus-lanes-am3352.test.tsx --timeout 300000 2>&1 | grep -E "\(pass\)|\(fail\)|Snapshot|error" | head
+          cp tests/features/__snapshots__/autorouter-bus-lanes-am3352-*-pcb.snap.svg ../out/after/
+          cd ..; sha256sum out/before/* out/after/*
+      - name: Publish
+        run: |
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin diag/compaction-pair-coupling && git checkout -q -B d FETCH_HEAD
+            rm -rf core-6229 && cp -r ../out core-6229
+            git add -A && git commit -qm "core #6229 AM3352 snapshots (run ${{ github.run_id }})" && git push -q origin HEAD:diag/compaction-pair-coupling && break; sleep $((RANDOM % 10 + 5))
+          done
