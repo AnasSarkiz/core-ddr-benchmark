@@ -3,7 +3,7 @@
 Each circuit ran locally in a fresh process.
 
 Dataset: `core-ddr` · Scenarios: 1
-Commit: [`49bc95d`](https://github.com/tscircuit/core/commit/49bc95d406a86478a88d45ba76bf9c5b80a3f9fd)
+Commit: [`09434f3`](https://github.com/tscircuit/core/commit/09434f3990f79c3ff2e1b2de6e599fe28dddcfe5)
 
 | Solver | Metric | Local |
 | --- | --- | ---: |
@@ -18,17 +18,17 @@ Commit: [`49bc95d`](https://github.com/tscircuit/core/commit/49bc95d406a86478a88
 | Core DDR | Skew checks failed | 0 |
 | Core DDR | Skew checks incomplete | 0 |
 | Core DDR | Skew checks uncertain | 0 |
-| Core DDR | P50 time | 240.5s |
-| Core DDR | P60 time | 240.5s |
-| Core DDR | P70 time | 240.5s |
-| Core DDR | P80 time | 240.5s |
-| Core DDR | P90 time | 240.5s |
-| Core DDR | P95 time | 240.5s |
-| Core DDR | Memory P50 | 1439.2 MiB |
-| Core DDR | Memory P80 | 1439.2 MiB |
-| Core DDR | Memory P90 | 1439.2 MiB |
-| Core DDR | Average vias | 101.00 |
-| Core DDR | Average wire length (mm) | 810.92 |
+| Core DDR | P50 time | 209.6s |
+| Core DDR | P60 time | 209.6s |
+| Core DDR | P70 time | 209.6s |
+| Core DDR | P80 time | 209.6s |
+| Core DDR | P90 time | 209.6s |
+| Core DDR | P95 time | 209.6s |
+| Core DDR | Memory P50 | 1181.1 MiB |
+| Core DDR | Memory P80 | 1181.1 MiB |
+| Core DDR | Memory P90 | 1181.1 MiB |
+| Core DDR | Average vias | 98.00 |
+| Core DDR | Average wire length (mm) | 797.08 |
 
 Completion = all requested nets routed. DRC pass = completed routing and clean physical checks. Length/skew misses are reported separately and do not discard a route.
 Failed and timed-out circuits count as 300s in timing percentiles. Lower time is better. Vias and wire length use 1 completed circuits.
@@ -104,9 +104,9 @@ Times are summed; unfinished phases are excluded.
 
 | Stage | Total time | % of stage time |
 | --- | ---: | ---: |
-| BUSES (BusLanesPipelineSolver) | 203.065s | 85.9% |
-| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 33.220s | 14.1% |
-| **Total** | **236.286s** | **100.0%** |
+| BUSES (BusLanesPipelineSolver) | 201.528s | 98.3% |
+| REMAINING (AutoroutingPipelineSolver9_PreloadedTraceGraph) | 3.417s | 1.7% |
+| **Total** | **204.944s** | **100.0%** |
 
 </details>
 
@@ -121,10 +121,10 @@ Times are summed; unfinished phases are excluded.
 | h616 | Skew checks failed | 0 |
 | h616 | Skew checks incomplete | 0 |
 | h616 | Skew checks uncertain | 0 |
-| h616 | Wall time | 240.5s |
-| h616 | Peak RSS | 1439.2 MiB |
-| h616 | Vias | 101 |
-| h616 | Wire length (mm) | 810.92 |
+| h616 | Wall time | 209.6s |
+| h616 | Peak RSS | 1181.1 MiB |
+| h616 | Vias | 98 |
+| h616 | Wire length (mm) | 797.08 |
 | h616 | DRC issues | 0 |
 | h616 | Unfinished phase | — |
 
@@ -136,7 +136,7 @@ Times are summed; unfinished phases are excluded.
 | Package | Local |
 | --- | --- |
 | @tscircuit/bus-lanes-solver | 0.0.86 |
-| @tscircuit/capacity-autorouter | 0.0.1179 |
+| @tscircuit/capacity-autorouter | 0.0.1182 |
 | @tscircuit/fanout-solver | 0.0.108 |
 | @tscircuit/checks | 0.0.285 |
 | @tscircuit/props | 0.0.754 |
