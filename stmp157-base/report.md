@@ -3,7 +3,7 @@
 Each circuit ran locally in a fresh process.
 
 Dataset: `core-ddr` · Scenarios: 1
-Commit: [`49bc95d`](https://github.com/tscircuit/core/commit/49bc95d406a86478a88d45ba76bf9c5b80a3f9fd)
+Commit: [`09434f3`](https://github.com/tscircuit/core/commit/09434f3990f79c3ff2e1b2de6e599fe28dddcfe5)
 
 | Solver | Metric | Local |
 | --- | --- | ---: |
@@ -24,9 +24,9 @@ Commit: [`49bc95d`](https://github.com/tscircuit/core/commit/49bc95d406a86478a88
 | Core DDR | P80 time | 300.0s |
 | Core DDR | P90 time | 300.0s |
 | Core DDR | P95 time | 300.0s |
-| Core DDR | Memory P50 | 1463.8 MiB |
-| Core DDR | Memory P80 | 1463.8 MiB |
-| Core DDR | Memory P90 | 1463.8 MiB |
+| Core DDR | Memory P50 | 1287.1 MiB |
+| Core DDR | Memory P80 | 1287.1 MiB |
+| Core DDR | Memory P90 | 1287.1 MiB |
 | Core DDR | Average vias | n/a |
 | Core DDR | Average wire length (mm) | n/a |
 
@@ -122,8 +122,8 @@ Stage timings unavailable for this report.
 | stmp157 | Skew checks failed | 0 |
 | stmp157 | Skew checks incomplete | 12 |
 | stmp157 | Skew checks uncertain | 0 |
-| stmp157 | Wall time | 300.1s |
-| stmp157 | Peak RSS | 1463.8 MiB |
+| stmp157 | Wall time | 300.0s |
+| stmp157 | Peak RSS | 1287.1 MiB |
 | stmp157 | Vias | 0 |
 | stmp157 | Wire length (mm) | 0.00 |
 | stmp157 | DRC issues | 0 |
@@ -137,7 +137,7 @@ Stage timings unavailable for this report.
 | Package | Local |
 | --- | --- |
 | @tscircuit/bus-lanes-solver | 0.0.86 |
-| @tscircuit/capacity-autorouter | 0.0.1179 |
+| @tscircuit/capacity-autorouter | 0.0.1182 |
 | @tscircuit/fanout-solver | 0.0.108 |
 | @tscircuit/checks | 0.0.285 |
 | @tscircuit/props | 0.0.754 |
@@ -148,7 +148,7 @@ Stage timings unavailable for this report.
 <details>
 <summary>Runtime, provenance and scope</summary>
 
-Bun 1.4.3 · linux x64 · AMD EPYC 9V45 96-Core Processor · 300s render budget per circuit.
+Bun 1.4.3 · linux x64 · Intel(R) Xeon(R) 6975P-C · 300s render budget per circuit.
 Benchmark render fingerprint: `sha256:9dd2eded8b99293fdaf3b56b69b4512259ea5489e4b7db6f0a43cfdae9ff1d2d`.
 Assessment fingerprint: `sha256:9dd2eded8b99293fdaf3b56b69b4512259ea5489e4b7db6f0a43cfdae9ff1d2d`.
 
