@@ -1,0 +1,39 @@
+{
+  "missing_traces": [],
+  "disconnected_ports": [],
+  "trace_overlap": [],
+  "pad_trace": [],
+  "via_trace": [],
+  "via_pad": [],
+  "via_spacing": [],
+  "contiguous": [],
+  "via_in_pad": [],
+  "hole_trace": [],
+  "width": [],
+  "ddr_constraints": [],
+  "ddr_matching": [
+    {
+      "type": "ddr_matching_error",
+      "message": "U12 byte0: skew increased by 7.176273 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U12 byte1: skew increased by 10.253230 mm from the original routed board"
+    },
+    {
+      "type": "ddr_matching_error",
+      "message": "U12 address/command: skew increased by 28.815015 mm from the original routed board"
+    }
+  ],
+  "ddr_package_matching": [],
+  "ddr_delay_matching": [
+    {
+      "type": "ddr_delay_matching_error",
+      "message": "U12 byte1 to U12 DQS1 (WP479 endpoint): delay target exceeded across the modelled package interval"
+    },
+    {
+      "type": "ddr_delay_matching_error",
+      "message": "U12 address/command to U12 clock (WP479 endpoint): delay target exceeded across the modelled package interval"
+    }
+  ]
+}
