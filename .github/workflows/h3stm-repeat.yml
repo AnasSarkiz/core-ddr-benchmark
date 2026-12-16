@@ -12,9 +12,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        circuit: [imx6, h3]
-        variant: [base, fix]
-        attempt: [1, 2, 3]
+        circuit: [h3]
+        variant: [fix, polish]
+        attempt: [1, 2]
     steps:
       - uses: actions/checkout@v4
         with: { path: harness-repo }
@@ -44,6 +44,7 @@ jobs:
           cd solver
           git log --oneline -1
           if [ "${{ matrix.variant }}" = fix ]; then git apply ../harness-repo/harness/h3stm/across-bus.patch; fi
+          if [ "${{ matrix.variant }}" = polish ]; then git apply ../harness-repo/harness/h3stm/across-bus-polish.patch; fi
           git status --short
           bun install > /dev/null 2>&1
           bun run build 2>&1 | tail -2
@@ -66,7 +67,7 @@ jobs:
           tail -60 ddr-benchmark-results/${{ matrix.circuit }}/render.log | cut -c1-300
           ls ddr-benchmark-results/${{ matrix.circuit }}
           cd ddr-benchmark-results/${{ matrix.circuit }}
-          if [ "${{ matrix.circuit }}" = h3 ] && [ "${{ matrix.variant }}" = fix ] && [ "${{ matrix.attempt }}" = 1 ]; then
+          if [ "${{ matrix.circuit }}" = h3 ] && [ "${{ matrix.variant }}" = polish ] && [ "${{ matrix.attempt }}" = 1 ]; then
             echo "=====TARBALL-BEGIN====="
             tar -czf - $(ls *.json 2>/dev/null) | base64 -w 160
             echo "=====TARBALL-END====="
