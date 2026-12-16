@@ -1,0 +1,34 @@
+name: H3 phase 2 - can the general router reach the clock termination after the bus phase
+
+on:
+  push:
+    branches: [ci/h3-stm32-bus-phase]
+    paths: ['harness/h3stm/phase2.trigger']
+
+jobs:
+  phase2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: main
+          path: core
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.3'
+      - name: Install Core
+        run: |
+          cd core
+          git log --oneline -1
+          bun install --ignore-scripts > /dev/null
+          grep '"version"' node_modules/@tscircuit/capacity-autorouter/package.json
+      - name: Route each phase-2 variant
+        run: |
+          cp harness-repo/harness/h3stm/run-phase2.ts core/
+          cd core
+          for f in ../harness-repo/harness/h3stm/p2/*.srj.json.gz; do timeout 600 bun run-phase2.ts "$f" 2>&1 | grep -E "RESULT|rror" | cut -c1-400; done
