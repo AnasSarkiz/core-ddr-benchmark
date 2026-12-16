@@ -1,0 +1,702 @@
+diff --git a/lib/copper-index.ts b/lib/copper-index.ts
+index 32fb2fe..e03d1bc 100644
+--- a/lib/copper-index.ts
++++ b/lib/copper-index.ts
+@@ -116,16 +116,25 @@ export class CopperIndex {
+     return nearest
+   }
+   some(box: Box, predicate: (c: Copper) => boolean): boolean {
+-    const visit = (node: Node): boolean => {
++    // Depth-first, left before right, as a loop: this runs for every raster
++    // edge a search checks, so it avoids a closure and recursion per query.
++    if (!this.root) return false
++    const stack = this.stack
++    let top = 0
++    stack[top++] = this.root
++    while (top) {
++      const node = stack[--top]
+       if (
+         node.minX > box.maxX ||
+         node.maxX < box.minX ||
+         node.minY > box.maxY ||
+         node.maxY < box.minY
+       )
+-        return false
+-      if (node.entries) {
+-        for (const e of node.entries) {
++        continue
++      const entries = node.entries
++      if (entries) {
++        for (let i = 0; i < entries.length; i++) {
++          const e = entries[i]
+           if (
+             e.minX > box.maxX ||
+             e.maxX < box.minX ||
+@@ -135,10 +144,12 @@ export class CopperIndex {
+             continue
+           if (predicate(e.copper)) return true
+         }
+-        return false
++        continue
+       }
+-      return visit(node.left!) || visit(node.right!)
++      stack[top++] = node.right!
++      stack[top++] = node.left!
+     }
+-    return this.root ? visit(this.root) : false
++    return false
+   }
++  private stack: Node[] = []
+ }
+diff --git a/lib/get-surface-terminal-attachments.ts b/lib/get-surface-terminal-attachments.ts
+index 4ab0feb..8f61337 100644
+--- a/lib/get-surface-terminal-attachments.ts
++++ b/lib/get-surface-terminal-attachments.ts
+@@ -31,6 +31,35 @@ export function getSurfaceTerminalAttachments({
+   reverse: boolean
+ }): Map<SurfaceGridCellId, Point[]> {
+   const attachments = new Map<SurfaceGridCellId, Point[]>()
++  for (const [cell, paths] of getSurfaceTerminalAttachmentOptions({
++    input,
++    connection,
++    anchors,
++    layer,
++    scene,
++    grid,
++    reverse,
++  }))
++    attachments.set(cell, paths[0])
++  return attachments
++}
++
++/** Every visible connector from each grid cell to its nearest supplied
++ * terminals, shortest first, so a caller can price them against copper that
++ * the hard scene doesn't hold. */
++export function getSurfaceTerminalAttachmentOptions({
++  input,
++  connection,
++  anchors,
++  layer,
++  scene,
++  grid,
++  reverse,
++}: Parameters<typeof getSurfaceTerminalAttachments>[0]): Map<
++  SurfaceGridCellId,
++  Point[][]
++> {
++  const attachments = new Map<SurfaceGridCellId, Point[][]>()
+   const { minX, minY, columns, rows, step } = grid
+   for (const anchor of anchors) {
+     const layers = getSuppliedTerminalLayers({
+@@ -51,15 +80,17 @@ export function getSurfaceTerminalAttachments({
+           x: minX + (cell % columns) * step,
+           y: minY + Math.floor(cell / columns) * step,
+         }
+-        const path = connectors(reverse ? at : anchor, reverse ? anchor : at)
++        const paths = connectors(reverse ? at : anchor, reverse ? anchor : at)
+           .sort((a, b) => length(a) - length(b))
+-          .find((candidate) => scene.pathVisible(candidate))
+-        if (
+-          path &&
+-          (!attachments.has(cell) ||
+-            length(path) < length(attachments.get(cell)!))
+-        )
+-          attachments.set(cell, path)
++          .filter((candidate) => scene.pathVisible(candidate))
++        if (!paths.length) continue
++        const known = attachments.get(cell)
++        if (!known) attachments.set(cell, paths)
++        else
++          attachments.set(
++            cell,
++            [...known, ...paths].sort((a, b) => length(a) - length(b)),
++          )
+       }
+     }
+   }
+diff --git a/lib/min-heap.ts b/lib/min-heap.ts
+index a214e53..01cddce 100644
+--- a/lib/min-heap.ts
++++ b/lib/min-heap.ts
+@@ -1,52 +1,86 @@
+ /** Stable minimum queue for A*; preserves insertion order for equal scores. */
+ export class MinHeap<T extends { f: number }> {
+-  private entries: Array<{ value: T; sequence: number }> = []
++  // Scores and insertion orders live in typed arrays beside the values, so a
++  // comparison reads two numbers instead of following two object pointers.
++  private items: T[] = []
++  private scores = new Float64Array(64)
++  private orders = new Float64Array(64)
+   private sequence = 0
+   get length() {
+-    return this.entries.length
++    return this.items.length
+   }
+   values() {
+-    return this.entries.map((e) => e.value)
++    return this.items.slice()
+   }
+-  private before(
+-    a: { value: T; sequence: number },
+-    b: { value: T; sequence: number },
+-  ) {
++  private before(a: number, b: number) {
++    const scores = this.scores
+     return (
+-      a.value.f < b.value.f ||
+-      (a.value.f === b.value.f && a.sequence < b.sequence)
++      scores[a] < scores[b] ||
++      (scores[a] === scores[b] && this.orders[a] < this.orders[b])
+     )
+   }
++  private move(from: number, to: number) {
++    this.items[to] = this.items[from]
++    this.scores[to] = this.scores[from]
++    this.orders[to] = this.orders[from]
++  }
+   push(value: T) {
+-    const entry = { value, sequence: this.sequence++ }
+-    let i = this.entries.length
+-    this.entries.push(entry)
++    let i = this.items.length
++    if (i === this.scores.length) {
++      const scores = new Float64Array(i * 2),
++        orders = new Float64Array(i * 2)
++      scores.set(this.scores)
++      orders.set(this.orders)
++      this.scores = scores
++      this.orders = orders
++    }
++    const score = value.f,
++      order = this.sequence++
++    this.items.push(value)
+     while (i > 0) {
+-      const parent = (i - 1) >> 1
+-      if (!this.before(entry, this.entries[parent])) break
+-      this.entries[i] = this.entries[parent]
++      const parent = (i - 1) >> 1,
++        parentScore = this.scores[parent]
++      if (
++        !(
++          score < parentScore ||
++          (score === parentScore && order < this.orders[parent])
++        )
++      )
++        break
++      this.move(parent, i)
+       i = parent
+     }
+-    this.entries[i] = entry
++    this.items[i] = value
++    this.scores[i] = score
++    this.orders[i] = order
+   }
+   pop(): T {
+-    const first = this.entries[0],
+-      last = this.entries.pop()!
+-    if (this.entries.length) {
++    const first = this.items[0],
++      end = this.items.length - 1,
++      last = this.items[end],
++      lastScore = this.scores[end],
++      lastOrder = this.orders[end]
++    this.items.pop()
++    if (end > 0) {
+       let i = 0
+-      while (i * 2 + 1 < this.entries.length) {
++      while (i * 2 + 1 < end) {
+         let child = i * 2 + 1
++        if (child + 1 < end && this.before(child + 1, child)) child++
++        const childScore = this.scores[child]
+         if (
+-          child + 1 < this.entries.length &&
+-          this.before(this.entries[child + 1], this.entries[child])
++          !(
++            childScore < lastScore ||
++            (childScore === lastScore && this.orders[child] < lastOrder)
++          )
+         )
+-          child++
+-        if (!this.before(this.entries[child], last)) break
+-        this.entries[i] = this.entries[child]
++          break
++        this.move(child, i)
+         i = child
+       }
+-      this.entries[i] = last
++      this.items[i] = last
++      this.scores[i] = lastScore
++      this.orders[i] = lastOrder
+     }
+-    return first.value
++    return first
+   }
+ }
+diff --git a/lib/negotiate-surface-routes.ts b/lib/negotiate-surface-routes.ts
+index e826192..ad5064d 100644
+--- a/lib/negotiate-surface-routes.ts
++++ b/lib/negotiate-surface-routes.ts
+@@ -107,6 +107,7 @@ export function* negotiateSurfaceRoutes(
+     conflicts = new CopperConflictIndex(),
+     checked = new Map<string, boolean>(),
+     searches = new Map<string, Candidate | null>(),
++    freeLengthsMm: Array<number | undefined> = targets.map(() => undefined),
+     traceIds = new WeakMap<Trace, number>(),
+     clearance =
+       native.minTraceToPadEdgeClearance ?? native.defaultObstacleMargin ?? 0.075
+@@ -314,6 +315,7 @@ export function* negotiateSurfaceRoutes(
+           }
+         : result,
+     )
++    freeLengthsMm[index] ??= routeLengthMm(value.joined)
+     remember(index, value)
+     searches.set(key, value)
+     return value
+@@ -386,11 +388,66 @@ export function* negotiateSurfaceRoutes(
+     lastFailure = new Int32Array(targets.length)
+   lastAttempt.fill(-100)
+   lastFailure.fill(-100)
+-  for (let round = 0; round < (options.maxRounds ?? 120); round++) {
++  const maxRounds = options.maxRounds ?? 120
++  // Offset of each signal across the mean signal direction, so rerouting in
++  // this order places neighbours in the order they lie across the bus.
++  const across = (() => {
++    let dx = 0,
++      dy = 0
++    for (const target of targets) {
++      const [a, b] = target.pointsToConnect
++      const ex = b.x - a.x,
++        ey = b.y - a.y,
++        size = Math.hypot(ex, ey) || 1
++      const sign = ex * dx + ey * dy < 0 ? -1 : 1
++      dx += (sign * ex) / size
++      dy += (sign * ey) / size
++    }
++    const size = Math.hypot(dx, dy) || 1
++    return targets.map((target) => {
++      const [a, b] = target.pointsToConnect
++      return (-(a.x + b.x) * dy + (a.y + b.y) * dx) / 2 / size
++    })
++  })()
++  // One reroute per round cannot clear more conflicts than there are rounds
++  // left, so past that point every conflicting signal is rerouted each round.
++  // A length-matched pair whose skew exceeds what its first, uncongested
++  // routes needed plus its tolerance has a detour the tuner may not absorb, so
++  // its longer member joins the reroute order and moves whenever it conflicts.
++  const pairs = (native.differentialPairs ?? []).flatMap((pair) => {
++    const members = pair.connectionNames.map((name) =>
++      targets.findIndex((target) => target.name === name),
++    )
++    return pair.lengthTolerance === undefined ||
++      members.length !== 2 ||
++      members.some((index) => index < 0)
++      ? []
++      : [{ members: members as [number, number], toleranceMm: pair.lengthTolerance }]
++  })
++  const skewedPairMembers = () =>
++    pairs.flatMap(({ members: [first, second], toleranceMm }) => {
++      const firstFree = freeLengthsMm[first],
++        secondFree = freeLengthsMm[second]
++      if (!current[first] || !current[second]) return []
++      if (firstFree === undefined || secondFree === undefined) return []
++      const excessMm =
++        routeLengthMm(current[first]!.joined) -
++        routeLengthMm(current[second]!.joined) -
++        (firstFree - secondFree)
++      return excessMm > toleranceMm
++        ? [first]
++        : -excessMm > toleranceMm
++          ? [second]
++          : []
++    })
++  let rerouteAll = false
++  for (let round = 0; round < maxRounds; round++) {
+     const active = edges(current),
+       counts = new Uint16Array(targets.length)
+     if (!active.length) return compose(current as Candidate[])
++    rerouteAll ||= active.length > maxRounds - round
+     if (
++      !rerouteAll &&
+       !triedViaPocket &&
+       new Set(active.flat()).size <= (options.maxClosureSize ?? 3)
+     ) {
+@@ -473,29 +530,51 @@ export function* negotiateSurfaceRoutes(
+       choices = [...targets.keys()]
+         .filter((index) => counts[index])
+         .sort((first, second) => lastFailure[first] - lastFailure[second])
+-    const index = choices[0]
+-    lastAttempt[index] = round
+-    const value = yield* search(
+-      index,
+-      hard,
+-      current.flatMap((value, other) =>
+-        value && other !== index ? [value.joined] : [],
+-      ),
+-      {
+-        maxVias: preferredVias(index),
+-        softPenalty: Math.min(300, 5 + round * 2),
+-        viaPenalty: 2,
+-        maxExpansions: options.maxExpansions ?? 900000,
+-      },
+-    )
+-    if (value) {
+-      const after = current.filter(
+-        (other, otherIndex) =>
+-          other && otherIndex !== index && !compatible(value, other),
+-      ).length
+-      if (after >= counts[index]) lastFailure[index] = round
+-      current[index] = value
+-    } else lastFailure[index] = round
++    const order = rerouteAll
++      ? [...targets.keys()]
++          .filter((index) => counts[index])
++          .sort((first, second) =>
++            across[first] - across[second],
++          )
++          .concat(
++            skewedPairMembers().filter((index) => !counts[index]),
++          )
++      : [choices[0]]
++    for (const index of order) {
++      if (
++        rerouteAll &&
++        !current.some(
++          (other, otherIndex) =>
++            other &&
++            otherIndex !== index &&
++            !compatible(current[index]!, other),
++        )
++      )
++        continue
++      lastAttempt[index] = round
++      const value = yield* search(
++        index,
++        hard,
++        current.flatMap((value, other) =>
++          value && other !== index ? [value.joined] : [],
++        ),
++        {
++          maxVias: preferredVias(index),
++          softPenalty: Math.min(300, 5 + round * 2),
++          viaPenalty: 2,
++          maxExpansions: options.maxExpansions ?? 900000,
++          priceConnectors: rerouteAll,
++        },
++      )
++      if (value) {
++        const after = current.filter(
++          (other, otherIndex) =>
++            other && otherIndex !== index && !compatible(value, other),
++        ).length
++        if (after >= counts[index]) lastFailure[index] = round
++        current[index] = value
++      } else lastFailure[index] = round
++    }
+     if (round % 3 === 0) {
+       selected = select()
+       if (selected) return compose(selected)
+@@ -757,3 +836,13 @@ function* orientations(
+     yield Array.from({ length: size }, (_, index) => !!(mask & (1 << index)))
+   }
+ }
++
++function routeLengthMm(trace: Trace): number {
++  let lengthMm = 0
++  for (let at = 1; at < trace.route.length; at++)
++    lengthMm += Math.hypot(
++      trace.route[at].x - trace.route[at - 1].x,
++      trace.route[at].y - trace.route[at - 1].y,
++    )
++  return lengthMm
++}
+diff --git a/lib/route-surface-bridge.ts b/lib/route-surface-bridge.ts
+index cec2c23..64b53e1 100644
+--- a/lib/route-surface-bridge.ts
++++ b/lib/route-surface-bridge.ts
+@@ -1,5 +1,8 @@
+ import { getConnectedCopperTerminals } from "./get-connected-copper-terminals"
+-import { getSurfaceTerminalAttachments } from "./get-surface-terminal-attachments"
++import {
++  getSurfaceTerminalAttachmentOptions,
++  getSurfaceTerminalAttachments,
++} from "./get-surface-terminal-attachments"
+ import { effectiveCarrierLayers } from "./effective-carrier-layers"
+ import { CopperIndex } from "./copper-index"
+ import { CopperConflictIndex } from "./copper-conflict-index"
+@@ -41,6 +44,11 @@ export interface SurfaceBridgeOptions {
+   /** Negotiated copper contributes cost while input.traces remain hard. */
+   softTraces?: Trace[]
+   softPenalty?: number
++  /**
++   * Price the pad connectors against soft copper as grid edges are priced, so
++   * negotiation can move a conflict that sits on a pad approach.
++   */
++  priceConnectors?: boolean
+   viaPenalty?: number
+   /** Manufactured transition budget, either two (default) or four vias. */
+   maxVias?: number
+@@ -63,6 +71,8 @@ interface Label {
+   parent?: Label
+   attachment?: Point[]
+   via?: boolean
++  /** The priced end connector; popping this label finishes the path. */
++  goal?: Point[]
+ }
+ 
+ /** A single inner carrier uses the native pad layer only for local escapes. */
+@@ -431,28 +441,29 @@ export function* routeSurfaceBridge(
+       ? [new Uint8Array(size * 8), new Uint8Array(size * 8)]
+       : [],
+     softLands = hasSoft ? new Uint8Array(size) : undefined
+-  const edgeCostFactor = (
+-    layer: number,
+-    cell: number,
+-    direction: number,
+-    next: number,
+-  ) => {
+-    const history = options.history
+-    const at = point(next)
+-    const historyX = history
+-      ? Math.round((at.x - history.bounds.minX) / history.step)
+-      : -1
+-    const historyY = history
+-      ? Math.round((at.y - history.bounds.minY) / history.step)
+-      : -1
+-    const historyColumns = history
++  // History grid geometry is fixed for the whole search.
++  const history = options.history,
++    historyColumns = history
+       ? Math.ceil((history.bounds.maxX - history.bounds.minX) / history.step) +
+         1
+-      : 0
+-    const historyRows = history
++      : 0,
++    historyRows = history
+       ? Math.ceil((history.bounds.maxY - history.bounds.minY) / history.step) +
+         1
+       : 0
++  const historicCost = (layer: number, next: number) => {
++    const historyX = history
++      ? Math.round(
++          (minX + (next % columns) * step - history.bounds.minX) /
++            history.step,
++        )
++      : -1
++    const historyY = history
++      ? Math.round(
++          (minY + Math.floor(next / columns) * step - history.bounds.minY) /
++            history.step,
++        )
++      : -1
+     const historic =
+       history &&
+       historyX >= 0 &&
+@@ -461,6 +472,15 @@ export function* routeSurfaceBridge(
+       historyY < historyRows
+         ? (history.values[layer]?.[historyX + historyY * historyColumns] ?? 0)
+         : 0
++    return historic
++  }
++  const edgeCostFactor = (
++    layer: number,
++    cell: number,
++    direction: number,
++    next: number,
++    historic: number,
++  ) => {
+     if (!hasSoft || !softPenalty) return 1 + historic
+     const index = cell * 8 + direction,
+       cache = softEdges[layer]
+@@ -492,17 +512,40 @@ export function* routeSurfaceBridge(
+     getConnectedCopperTerminals({ input, connection, terminal }),
+   )
+   const grid = { minX, minY, columns, rows, step }
+-  const attachments = anchors.map((terminalAnchors, end) =>
++  // Priced connectors keep every visible shape, because the cheapest one
++  // depends on other nets' copper, which the hard scene doesn't hold.
++  const priced = !!options.priceConnectors && hasSoft && !!softPenalty
++  const attachmentOptions = anchors.map((terminalAnchors, end) =>
+     layers.map((layer, plane) =>
+-      getSurfaceTerminalAttachments({
+-        input,
+-        connection,
+-        anchors: terminalAnchors,
+-        layer,
+-        scene: scenes[plane],
+-        grid,
+-        reverse: end === 1,
+-      }),
++      priced
++        ? getSurfaceTerminalAttachmentOptions({
++            input,
++            connection,
++            anchors: terminalAnchors,
++            layer,
++            scene: scenes[plane],
++            grid,
++            reverse: end === 1,
++          })
++        : new Map(
++            [
++              ...getSurfaceTerminalAttachments({
++                input,
++                connection,
++                anchors: terminalAnchors,
++                layer,
++                scene: scenes[plane],
++                grid,
++                reverse: end === 1,
++              }),
++            ].map(([cell, path]) => [cell, [path]]),
++          ),
++    ),
++  )
++  const attachments = attachmentOptions.map((planes) =>
++    planes.map(
++      (byCell) =>
++        new Map([...byCell].map(([cell, paths]) => [cell, paths[0]])),
+     ),
+   )
+   if (
+@@ -523,14 +566,37 @@ export function* routeSurfaceBridge(
+       phase++
+     return phase * size + cell
+   }
++  const pathCost = (path: Point[], plane: number) => {
++    let cost = 0
++    for (let at = 1; at < path.length; at++) {
++      const span = distance(path[at - 1], path[at])
++      cost += softScenes[plane].visible(path[at - 1], path[at])
++        ? span
++        : span * (1 + softPenalty)
++    }
++    return cost
++  }
++  /** The cheapest visible connector at a cell, priced against soft copper. */
++  const cheapestConnector = (end: number, plane: number, cell: number) => {
++    const paths = attachmentOptions[end][plane].get(cell)!
++    if (!priced) return { path: paths[0], cost: length(paths[0]) }
++    let best = { path: paths[0], cost: pathCost(paths[0], plane) }
++    for (const path of paths.slice(1)) {
++      if (length(path) >= best.cost) break
++      const cost = pathCost(path, plane)
++      if (cost < best.cost) best = { path, cost }
++    }
++    return best
++  }
+   const queue = new MinHeap<Label>(),
+     costs = new Float64Array(size * maxVias * 2)
+   costs.fill(Infinity)
+   // An owned barrel can enter the carrier without manufacturing a new via.
+   for (const plane of [0, 1])
+-    for (const [cell, attachment] of attachments[0][plane]) {
+-      const g = length(attachment)
+-      if (g > maxLength + 1e-8) continue
++    for (const cell of attachments[0][plane].keys()) {
++      const { path: attachment, cost: g } = cheapestConnector(0, plane, cell)
++      const routeLength = length(attachment)
++      if (routeLength > maxLength + 1e-8) continue
+       const id = labelId(plane, cell)
+       costs[id] = g
+       queue.push({
+@@ -538,7 +604,7 @@ export function* routeSurfaceBridge(
+         cell,
+         count: plane,
+         g,
+-        routeLength: g,
++        routeLength,
+         f: g + distance(point(cell), pads[1]),
+         attachment,
+       })
+@@ -546,15 +612,24 @@ export function* routeSurfaceBridge(
+   let expanded = 0
+   while (queue.length && expanded < (options.maxExpansions ?? 1_500_000)) {
+     const current = queue.pop()
+-    if (current.g > costs[current.id] + 1e-9) continue
++    if (!current.goal && current.g > costs[current.id] + 1e-9) continue
+     if (++expanded % 64 === 0) yield
+-    if (
+-      carrierLayers.includes(current.count === 0 ? surface : bridge) &&
+-      attachments[1][current.count % 2].has(current.cell)
+-    ) {
++    const found =
++      !current.goal &&
++      carrierLayers.includes(current.count === 0 ? surface : bridge)
++        ? attachments[1][current.count % 2].get(current.cell)
++        : undefined
++    // A priced end connector waits in the queue at its full cost.
++    if (found && priced) {
++      const end = cheapestConnector(1, current.count % 2, current.cell)
++      const g = current.g + end.cost
++      queue.push({ ...current, g, f: g, goal: end.path })
++    }
++    const goal = current.goal ?? (priced ? undefined : found)
++    if (goal) {
+       const result = materialize(
+         current,
+-        attachments[1][current.count % 2].get(current.cell)!,
++        goal,
+         point,
+         input,
+         connection,
+@@ -572,6 +647,7 @@ export function* routeSurfaceBridge(
+           maxLength + 1e-8
+       )
+         return result
++      if (current.goal) continue
+     }
+     const x = current.cell % columns,
+       y = Math.floor(current.cell / columns),
+@@ -584,13 +660,20 @@ export function* routeSurfaceBridge(
+       const cell = nx + ny * columns,
+         id = labelId(current.count, cell, current.firstVia),
+         span = step * (dx && dy ? Math.SQRT2 : 1),
+-        routeLength = current.routeLength + span,
+-        g =
+-          current.g +
+-          span * edgeCostFactor(layer, current.cell, direction, cell)
++        routeLength = current.routeLength + span
+       if (
+         routeLength > maxLength + 1e-8 ||
+-        !withinEscape(cell, current.count) ||
++        !withinEscape(cell, current.count)
++      )
++        continue
++      // Soft copper only ever raises an edge's cost, so an edge that can't
++      // improve this label even at its unblocked cost skips the soft check.
++      const historic = historicCost(layer, cell)
++      if (current.g + span * (1 + historic) >= costs[id] - 1e-9) continue
++      const g =
++        current.g +
++        span * edgeCostFactor(layer, current.cell, direction, cell, historic)
++      if (
+         g >= costs[id] - 1e-9 ||
+         !edgeVisible(layer, current.cell, direction, cell)
+       )
+diff --git a/lib/vector-scene.ts b/lib/vector-scene.ts
+index a6fa0f7..9888d4b 100644
+--- a/lib/vector-scene.ts
++++ b/lib/vector-scene.ts
+@@ -400,16 +400,12 @@ export class VectorScene {
+   visible(a: Point, b: Point) {
+     const m = this.width / 2 + (this.input.minBoardEdgeClearance ?? 0),
+       r = this.input.bounds
+-    if (
+-      [a, b].some(
+-        (p) =>
+-          p.x < r.minX + m - 1e-9 ||
+-          p.x > r.maxX - m + 1e-9 ||
+-          p.y < r.minY + m - 1e-9 ||
+-          p.y > r.maxY - m + 1e-9,
+-      )
+-    )
+-      return false
++    const outside = (p: Point) =>
++      p.x < r.minX + m - 1e-9 ||
++      p.x > r.maxX - m + 1e-9 ||
++      p.y < r.minY + m - 1e-9 ||
++      p.y > r.maxY - m + 1e-9
++    if (outside(a) || outside(b)) return false
+     if (this.input.outline?.length && !this.boardEdgeIsClear(a, b)) return false
+     const minX = Math.min(a.x, b.x) - this.margin,
+       maxX = Math.max(a.x, b.x) + this.margin,
