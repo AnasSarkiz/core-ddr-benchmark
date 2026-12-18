@@ -1,0 +1,1202 @@
+{
+  "requestedNets": 53,
+  "connectedNets": 53,
+  "unconnectedNets": [],
+  "pcbTraces": 66,
+  "vias": 121,
+  "wireLengthMm": 2062.770321822272,
+  "findings": {
+    "missing_traces": 0,
+    "disconnected_ports": 0,
+    "trace_overlap": 0,
+    "pad_trace": 0,
+    "via_trace": 0,
+    "via_pad": 0,
+    "via_spacing": 0,
+    "contiguous": 0,
+    "via_in_pad": 0,
+    "hole_trace": 0,
+    "width": 0,
+    "ddr_constraints": 4,
+    "ddr_matching": 2,
+    "ddr_package_matching": 0,
+    "ddr_delay_matching": 0
+  },
+  "geometryErrors": [],
+  "validationMs": 11802.931303000001,
+  "ddrSkew": {
+    "U9 byte0": {
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA0": 32.5203328805776,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA4": 32.52033288057753,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA7": 32.52033288057751,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA3": 32.520332880577534,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA1": 32.520332880577584,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA5": 33.15533188057739,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA6": 32.52033288057764,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA2": 32.52033288057757,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DML": 32.520332880577584,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P": 32.75396262393424,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N": 32.520332880577385
+      },
+      "minLengthMm": 32.520332880577385,
+      "maxLengthMm": 33.15533188057739,
+      "skewMm": 0.6349990000000076,
+      "maxSkewMm": 0.5,
+      "limitBasis": "length_window",
+      "limitSeverity": "ignore",
+      "referenceSkewMm": 4.388018000000002,
+      "referenceDeltaMm": -3.7530189999999948,
+      "matchingStatus": "preserved"
+    },
+    "U9 DQS0": {
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P": 32.75396262393424,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N": 32.520332880577385
+      },
+      "minLengthMm": 32.520332880577385,
+      "maxLengthMm": 32.75396262393424,
+      "skewMm": 0.2336297433568575,
+      "maxSkewMm": 0.1,
+      "limitBasis": "explicit",
+      "limitSeverity": "warning",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 0.11658700000000266,
+      "referenceDeltaMm": 0.11704274335685483,
+      "matchingStatus": "regressed"
+    },
+    "U9 byte1": {
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA8": 35.400332880577544,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA9": 35.40033288057686,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA10": 35.40033288057757,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA11": 35.400332880577565,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA12": 35.40033288057771,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA13": 35.40033288057769,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA14": 35.305842963670344,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA15": 35.40033288057772,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DMU": 35.40033288057759,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P": 35.42604635920195,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N": 35.40033288057738
+      },
+      "minLengthMm": 35.305842963670344,
+      "maxLengthMm": 35.42604635920195,
+      "skewMm": 0.12020339553160397,
+      "maxSkewMm": 0.5,
+      "limitBasis": "length_window",
+      "limitSeverity": "ignore",
+      "referenceSkewMm": 4.7688559999999995,
+      "referenceDeltaMm": -4.648652604468396,
+      "matchingStatus": "preserved"
+    },
+    "U9 DQS1": {
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P": 35.42604635920195,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N": 35.40033288057738
+      },
+      "minLengthMm": 35.40033288057738,
+      "maxLengthMm": 35.42604635920195,
+      "skewMm": 0.025713478624567188,
+      "maxSkewMm": 0.254,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 2.1804190000000006,
+      "referenceDeltaMm": -2.1547055213754334,
+      "matchingStatus": "preserved"
+    },
+    "U9 clock": {
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P": 26.749310818978607,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N": 26.866155146845657
+      },
+      "minLengthMm": 26.749310818978607,
+      "maxLengthMm": 26.866155146845657,
+      "skewMm": 0.11684432786704946,
+      "maxSkewMm": 0.127,
+      "limitBasis": "explicit",
+      "limitSeverity": "error",
+      "limitOrigin": "reference",
+      "referenceSkewMm": 3.1450439999999986,
+      "referenceDeltaMm": -3.028199672132949,
+      "matchingStatus": "preserved"
+    },
+    "U9 address/command": {
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/CPU/DRAM_A0": 40.06878922129643,
+        "/i.MX6ULL MAIN/CPU/DRAM_A1": 40.06878922040673,
+        "/i.MX6ULL MAIN/CPU/DRAM_A10": 40.06878922069646,
+        "/i.MX6ULL MAIN/CPU/DRAM_A11": 40.06878922037694,
+        "/i.MX6ULL MAIN/CPU/DRAM_A12": 40.068789220296665,
+        "/i.MX6ULL MAIN/CPU/DRAM_A13": 40.068789220309526,
+        "/i.MX6ULL MAIN/CPU/DRAM_A14": 39.43379021034918,
+        "/i.MX6ULL MAIN/CPU/DRAM_A15": 40.068789220291805,
+        "/i.MX6ULL MAIN/CPU/DRAM_A2": 40.06878921949644,
+        "/i.MX6ULL MAIN/CPU/DRAM_A3": 40.068789219496395,
+        "/i.MX6ULL MAIN/CPU/DRAM_A4": 40.06878922032652,
+        "/i.MX6ULL MAIN/CPU/DRAM_A5": 40.068789219496466,
+        "/i.MX6ULL MAIN/CPU/DRAM_A6": 40.06878922040677,
+        "/i.MX6ULL MAIN/CPU/DRAM_A7": 39.912432666296425,
+        "/i.MX6ULL MAIN/CPU/DRAM_A8": 40.06878922029675,
+        "/i.MX6ULL MAIN/CPU/DRAM_A9": 40.06878921949644,
+        "/i.MX6ULL MAIN/CPU/DRAM_BA0": 40.06878922129637,
+        "/i.MX6ULL MAIN/CPU/DRAM_BA1": 40.068789220296736,
+        "/i.MX6ULL MAIN/CPU/DRAM_BA2": 40.06878922169642,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN0": 44.86894030413577,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN1": 46.13893930412663,
+        "/i.MX6ULL MAIN/CPU/DRAM_ODT0": 45.59842922109057,
+        "/i.MX6ULL MAIN/CPU/DRAM_ODT1": 45.5984292210908,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CAS}": 40.068789221296406,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CS0}": 45.59842922109061,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CS1}": 45.59842922109074,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_RAS}": 40.068789220747625,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_WE}": 40.06878921912582
+      },
+      "minLengthMm": 39.43379021034918,
+      "maxLengthMm": 46.13893930412663,
+      "skewMm": 6.70514909377745,
+      "maxSkewMm": 1,
+      "limitBasis": "length_window",
+      "limitSeverity": "ignore",
+      "referenceSkewMm": 6.479536000000003,
+      "referenceDeltaMm": 0.2256130937774472,
+      "matchingStatus": "regressed"
+    }
+  },
+  "ddrConstraints": [
+    {
+      "name": "Length DDR BANK 0",
+      "nets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA0",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA1",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA2",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA3",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA4",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA5",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA6",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA7",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DML",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P"
+      ],
+      "sourcePath": "kicad/iMX6 Demo Board.kicad_dru",
+      "severity": "ignore",
+      "minLength": 44,
+      "maxLength": 44.5,
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA0": 32.5203328805776,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA1": 32.520332880577584,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA2": 32.52033288057757,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA3": 32.520332880577534,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA4": 32.52033288057753,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA5": 33.15533188057739,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA6": 32.52033288057764,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA7": 32.52033288057751,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DML": 32.520332880577584,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N": 32.520332880577385,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P": 32.75396262393424
+      },
+      "actualMinMm": 32.520332880577385,
+      "actualMaxMm": 33.15533188057739,
+      "actualSkewMm": 0.6349990000000076,
+      "marginMm": -11.479667119422615,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P"
+      ],
+      "status": "exceeded"
+    },
+    {
+      "name": "Length DDR BANK 1",
+      "nets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA10",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA11",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA12",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA13",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA14",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA15",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA8",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA9",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DMU",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P"
+      ],
+      "sourcePath": "kicad/iMX6 Demo Board.kicad_dru",
+      "severity": "ignore",
+      "minLength": 36.5,
+      "maxLength": 37,
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA10": 35.40033288057757,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA11": 35.400332880577565,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA12": 35.40033288057771,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA13": 35.40033288057769,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA14": 35.305842963670344,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA15": 35.40033288057772,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA8": 35.400332880577544,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA9": 35.40033288057686,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DMU": 35.40033288057759,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N": 35.40033288057738,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P": 35.42604635920195
+      },
+      "actualMinMm": 35.305842963670344,
+      "actualMaxMm": 35.42604635920195,
+      "actualSkewMm": 0.12020339553160397,
+      "marginMm": -1.1941570363296563,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA8",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P"
+      ],
+      "status": "exceeded"
+    },
+    {
+      "name": "Length DDR ACC",
+      "nets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_A0",
+        "/i.MX6ULL MAIN/CPU/DRAM_A1",
+        "/i.MX6ULL MAIN/CPU/DRAM_A10",
+        "/i.MX6ULL MAIN/CPU/DRAM_A11",
+        "/i.MX6ULL MAIN/CPU/DRAM_A12",
+        "/i.MX6ULL MAIN/CPU/DRAM_A13",
+        "/i.MX6ULL MAIN/CPU/DRAM_A14",
+        "/i.MX6ULL MAIN/CPU/DRAM_A15",
+        "/i.MX6ULL MAIN/CPU/DRAM_A2",
+        "/i.MX6ULL MAIN/CPU/DRAM_A3",
+        "/i.MX6ULL MAIN/CPU/DRAM_A4",
+        "/i.MX6ULL MAIN/CPU/DRAM_A5",
+        "/i.MX6ULL MAIN/CPU/DRAM_A6",
+        "/i.MX6ULL MAIN/CPU/DRAM_A7",
+        "/i.MX6ULL MAIN/CPU/DRAM_A8",
+        "/i.MX6ULL MAIN/CPU/DRAM_A9",
+        "/i.MX6ULL MAIN/CPU/DRAM_BA0",
+        "/i.MX6ULL MAIN/CPU/DRAM_BA1",
+        "/i.MX6ULL MAIN/CPU/DRAM_BA2",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN0",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN1",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_ODT0",
+        "/i.MX6ULL MAIN/CPU/DRAM_ODT1",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CAS}",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CS0}",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CS1}",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_RAS}",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_WE}"
+      ],
+      "sourcePath": "kicad/iMX6 Demo Board.kicad_dru",
+      "severity": "ignore",
+      "minLength": 45,
+      "maxLength": 46,
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/CPU/DRAM_A0": 40.06878922129643,
+        "/i.MX6ULL MAIN/CPU/DRAM_A1": 40.06878922040673,
+        "/i.MX6ULL MAIN/CPU/DRAM_A10": 40.06878922069646,
+        "/i.MX6ULL MAIN/CPU/DRAM_A11": 40.06878922037694,
+        "/i.MX6ULL MAIN/CPU/DRAM_A12": 40.068789220296665,
+        "/i.MX6ULL MAIN/CPU/DRAM_A13": 40.068789220309526,
+        "/i.MX6ULL MAIN/CPU/DRAM_A14": 39.43379021034918,
+        "/i.MX6ULL MAIN/CPU/DRAM_A15": 40.068789220291805,
+        "/i.MX6ULL MAIN/CPU/DRAM_A2": 40.06878921949644,
+        "/i.MX6ULL MAIN/CPU/DRAM_A3": 40.068789219496395,
+        "/i.MX6ULL MAIN/CPU/DRAM_A4": 40.06878922032652,
+        "/i.MX6ULL MAIN/CPU/DRAM_A5": 40.068789219496466,
+        "/i.MX6ULL MAIN/CPU/DRAM_A6": 40.06878922040677,
+        "/i.MX6ULL MAIN/CPU/DRAM_A7": 39.912432666296425,
+        "/i.MX6ULL MAIN/CPU/DRAM_A8": 40.06878922029675,
+        "/i.MX6ULL MAIN/CPU/DRAM_A9": 40.06878921949644,
+        "/i.MX6ULL MAIN/CPU/DRAM_BA0": 40.06878922129637,
+        "/i.MX6ULL MAIN/CPU/DRAM_BA1": 40.068789220296736,
+        "/i.MX6ULL MAIN/CPU/DRAM_BA2": 40.06878922169642,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN0": 44.86894030413577,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN1": 46.13893930412663,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N": 26.866155146845657,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P": 26.749310818978607,
+        "/i.MX6ULL MAIN/CPU/DRAM_ODT0": 45.59842922109057,
+        "/i.MX6ULL MAIN/CPU/DRAM_ODT1": 45.5984292210908,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CAS}": 40.068789221296406,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CS0}": 45.59842922109061,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CS1}": 45.59842922109074,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_RAS}": 40.068789220747625,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_WE}": 40.06878921912582
+      },
+      "actualMinMm": 26.749310818978607,
+      "actualMaxMm": 46.13893930412663,
+      "actualSkewMm": 19.389628485148023,
+      "marginMm": -18.250689181021393,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_A0",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN0",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN1",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P"
+      ],
+      "status": "exceeded"
+    },
+    {
+      "name": "Diff Pair Skew",
+      "nets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N"
+      ],
+      "sourcePath": "kicad/iMX6 Demo Board.kicad_dru",
+      "severity": "warning",
+      "maxLengthSkew": 0.1,
+      "sourceCondition": "A.inDiffPair('DRAM_DQSL')",
+      "appliedCondition": "A.inDiffPair('/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL')",
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P": 32.75396262393424,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N": 32.520332880577385
+      },
+      "actualMinMm": 32.520332880577385,
+      "actualMaxMm": 32.75396262393424,
+      "actualSkewMm": 0.2336297433568575,
+      "marginMm": -0.13362974335685748,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N"
+      ],
+      "status": "exceeded"
+    },
+    {
+      "name": "U9 clock (NXP)",
+      "nets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+      ],
+      "memoryRef": "U9",
+      "sourcePath": "IMX6ULLHDG Rev 0 Table 21 page 23",
+      "sourceUrl": "https://manuals.plus/m/363c0e56b9f86b62dfc0829ff6f9baf299076b3c6ccfc6a1dbf065da1b9dcd23.pdf#page=23",
+      "sourceSha256": "05f66fd4940f17fcf36db64f6e46026202cf7a7c4e883f3cf6e2ff27927287c4",
+      "severity": "error",
+      "maxLengthSkew": 0.127,
+      "maxLength": 50.8,
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P": 26.749310818978607,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N": 26.866155146845657
+      },
+      "actualMinMm": 26.749310818978607,
+      "actualMaxMm": 26.866155146845657,
+      "actualSkewMm": 0.11684432786704946,
+      "marginMm": 0.010155672132950544,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+      ],
+      "status": "met"
+    },
+    {
+      "name": "U9 byte0 spread (NXP)",
+      "nets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA0",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA4",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA7",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA3",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA1",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA5",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA6",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA2",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DML",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N"
+      ],
+      "memoryRef": "U9",
+      "sourcePath": "IMX6ULLHDG Rev 0 Table 21 page 23",
+      "sourceUrl": "https://manuals.plus/m/363c0e56b9f86b62dfc0829ff6f9baf299076b3c6ccfc6a1dbf065da1b9dcd23.pdf#page=23",
+      "sourceSha256": "05f66fd4940f17fcf36db64f6e46026202cf7a7c4e883f3cf6e2ff27927287c4",
+      "severity": "error",
+      "maxLengthSkew": 0.635,
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA0": 32.5203328805776,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA4": 32.52033288057753,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA7": 32.52033288057751,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA3": 32.520332880577534,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA1": 32.520332880577584,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA5": 33.15533188057739,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA6": 32.52033288057764,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA2": 32.52033288057757,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DML": 32.520332880577584,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P": 32.75396262393424,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N": 32.520332880577385
+      },
+      "actualMinMm": 32.520332880577385,
+      "actualMaxMm": 33.15533188057739,
+      "actualSkewMm": 0.6349990000000076,
+      "marginMm": 9.999999923682168e-7,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N"
+      ],
+      "status": "met"
+    },
+    {
+      "name": "U9 DQS0 pair (NXP)",
+      "nets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N"
+      ],
+      "memoryRef": "U9",
+      "sourcePath": "IMX6ULLHDG Rev 0 Table 21 page 23",
+      "sourceUrl": "https://manuals.plus/m/363c0e56b9f86b62dfc0829ff6f9baf299076b3c6ccfc6a1dbf065da1b9dcd23.pdf#page=23",
+      "sourceSha256": "05f66fd4940f17fcf36db64f6e46026202cf7a7c4e883f3cf6e2ff27927287c4",
+      "severity": "error",
+      "maxLengthSkew": 0.254,
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P": 32.75396262393424,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N": 32.520332880577385
+      },
+      "actualMinMm": 32.520332880577385,
+      "actualMaxMm": 32.75396262393424,
+      "actualSkewMm": 0.2336297433568575,
+      "marginMm": 0.020370256643142515,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N"
+      ],
+      "status": "met"
+    },
+    {
+      "name": "U9 byte0 no longer than CK (NXP)",
+      "nets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA0",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA4",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA7",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA3",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA1",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA5",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA6",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA2",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DML",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+      ],
+      "memoryRef": "U9",
+      "sourcePath": "IMX6ULLHDG Rev 0 Table 21 page 23",
+      "sourceUrl": "https://manuals.plus/m/363c0e56b9f86b62dfc0829ff6f9baf299076b3c6ccfc6a1dbf065da1b9dcd23.pdf#page=23",
+      "sourceSha256": "05f66fd4940f17fcf36db64f6e46026202cf7a7c4e883f3cf6e2ff27927287c4",
+      "severity": "error",
+      "lengthReference": "shortest",
+      "referenceNets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+      ],
+      "maxLength": 0,
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA0": 32.5203328805776,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA4": 32.52033288057753,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA7": 32.52033288057751,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA3": 32.520332880577534,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA1": 32.520332880577584,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA5": 33.15533188057739,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA6": 32.52033288057764,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA2": 32.52033288057757,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DML": 32.520332880577584,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P": 32.75396262393424,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N": 32.520332880577385,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P": 26.749310818978607,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N": 26.866155146845657
+      },
+      "actualMinMm": 5.771022061598778,
+      "actualMaxMm": 6.406021061598786,
+      "actualSkewMm": 0.6349990000000076,
+      "marginMm": -6.406021061598786,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+      ],
+      "status": "exceeded"
+    },
+    {
+      "name": "U9 byte1 spread (NXP)",
+      "nets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA8",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA9",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA10",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA11",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA12",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA13",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA14",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA15",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DMU",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N"
+      ],
+      "memoryRef": "U9",
+      "sourcePath": "IMX6ULLHDG Rev 0 Table 21 page 23",
+      "sourceUrl": "https://manuals.plus/m/363c0e56b9f86b62dfc0829ff6f9baf299076b3c6ccfc6a1dbf065da1b9dcd23.pdf#page=23",
+      "sourceSha256": "05f66fd4940f17fcf36db64f6e46026202cf7a7c4e883f3cf6e2ff27927287c4",
+      "severity": "error",
+      "maxLengthSkew": 0.635,
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA8": 35.400332880577544,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA9": 35.40033288057686,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA10": 35.40033288057757,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA11": 35.400332880577565,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA12": 35.40033288057771,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA13": 35.40033288057769,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA14": 35.305842963670344,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA15": 35.40033288057772,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DMU": 35.40033288057759,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P": 35.42604635920195,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N": 35.40033288057738
+      },
+      "actualMinMm": 35.305842963670344,
+      "actualMaxMm": 35.42604635920195,
+      "actualSkewMm": 0.12020339553160397,
+      "marginMm": 0.514796604468396,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA8",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N"
+      ],
+      "status": "met"
+    },
+    {
+      "name": "U9 DQS1 pair (NXP)",
+      "nets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N"
+      ],
+      "memoryRef": "U9",
+      "sourcePath": "IMX6ULLHDG Rev 0 Table 21 page 23",
+      "sourceUrl": "https://manuals.plus/m/363c0e56b9f86b62dfc0829ff6f9baf299076b3c6ccfc6a1dbf065da1b9dcd23.pdf#page=23",
+      "sourceSha256": "05f66fd4940f17fcf36db64f6e46026202cf7a7c4e883f3cf6e2ff27927287c4",
+      "severity": "error",
+      "maxLengthSkew": 0.254,
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P": 35.42604635920195,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N": 35.40033288057738
+      },
+      "actualMinMm": 35.40033288057738,
+      "actualMaxMm": 35.42604635920195,
+      "actualSkewMm": 0.025713478624567188,
+      "marginMm": 0.22828652137543282,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N"
+      ],
+      "status": "met"
+    },
+    {
+      "name": "U9 byte1 no longer than CK (NXP)",
+      "nets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA8",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA9",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA10",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA11",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA12",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA13",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA14",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA15",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DMU",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+      ],
+      "memoryRef": "U9",
+      "sourcePath": "IMX6ULLHDG Rev 0 Table 21 page 23",
+      "sourceUrl": "https://manuals.plus/m/363c0e56b9f86b62dfc0829ff6f9baf299076b3c6ccfc6a1dbf065da1b9dcd23.pdf#page=23",
+      "sourceSha256": "05f66fd4940f17fcf36db64f6e46026202cf7a7c4e883f3cf6e2ff27927287c4",
+      "severity": "error",
+      "lengthReference": "shortest",
+      "referenceNets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+      ],
+      "maxLength": 0,
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA8": 35.400332880577544,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA9": 35.40033288057686,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA10": 35.40033288057757,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA11": 35.400332880577565,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA12": 35.40033288057771,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA13": 35.40033288057769,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA14": 35.305842963670344,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA15": 35.40033288057772,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DMU": 35.40033288057759,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P": 35.42604635920195,
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N": 35.40033288057738,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P": 26.749310818978607,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N": 26.866155146845657
+      },
+      "actualMinMm": 8.556532144691737,
+      "actualMaxMm": 8.67673554022334,
+      "actualSkewMm": 0.12020339553160397,
+      "marginMm": -8.67673554022334,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA8",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P",
+        "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+      ],
+      "status": "exceeded"
+    },
+    {
+      "name": "U9 address/command spread (NXP)",
+      "nets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_A0",
+        "/i.MX6ULL MAIN/CPU/DRAM_A1",
+        "/i.MX6ULL MAIN/CPU/DRAM_A10",
+        "/i.MX6ULL MAIN/CPU/DRAM_A11",
+        "/i.MX6ULL MAIN/CPU/DRAM_A12",
+        "/i.MX6ULL MAIN/CPU/DRAM_A13",
+        "/i.MX6ULL MAIN/CPU/DRAM_A14",
+        "/i.MX6ULL MAIN/CPU/DRAM_A15",
+        "/i.MX6ULL MAIN/CPU/DRAM_A2",
+        "/i.MX6ULL MAIN/CPU/DRAM_A3",
+        "/i.MX6ULL MAIN/CPU/DRAM_A4",
+        "/i.MX6ULL MAIN/CPU/DRAM_A5",
+        "/i.MX6ULL MAIN/CPU/DRAM_A6",
+        "/i.MX6ULL MAIN/CPU/DRAM_A7",
+        "/i.MX6ULL MAIN/CPU/DRAM_A8",
+        "/i.MX6ULL MAIN/CPU/DRAM_A9",
+        "/i.MX6ULL MAIN/CPU/DRAM_BA0",
+        "/i.MX6ULL MAIN/CPU/DRAM_BA1",
+        "/i.MX6ULL MAIN/CPU/DRAM_BA2",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CAS}",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_RAS}",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_WE}"
+      ],
+      "memoryRef": "U9",
+      "sourcePath": "IMX6ULLHDG Rev 0 Table 21 page 23",
+      "sourceUrl": "https://manuals.plus/m/363c0e56b9f86b62dfc0829ff6f9baf299076b3c6ccfc6a1dbf065da1b9dcd23.pdf#page=23",
+      "sourceSha256": "05f66fd4940f17fcf36db64f6e46026202cf7a7c4e883f3cf6e2ff27927287c4",
+      "severity": "error",
+      "maxLengthSkew": 0.635,
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/CPU/DRAM_A0": 40.06878922129643,
+        "/i.MX6ULL MAIN/CPU/DRAM_A1": 40.06878922040673,
+        "/i.MX6ULL MAIN/CPU/DRAM_A10": 40.06878922069646,
+        "/i.MX6ULL MAIN/CPU/DRAM_A11": 40.06878922037694,
+        "/i.MX6ULL MAIN/CPU/DRAM_A12": 40.068789220296665,
+        "/i.MX6ULL MAIN/CPU/DRAM_A13": 40.068789220309526,
+        "/i.MX6ULL MAIN/CPU/DRAM_A14": 39.43379021034918,
+        "/i.MX6ULL MAIN/CPU/DRAM_A15": 40.068789220291805,
+        "/i.MX6ULL MAIN/CPU/DRAM_A2": 40.06878921949644,
+        "/i.MX6ULL MAIN/CPU/DRAM_A3": 40.068789219496395,
+        "/i.MX6ULL MAIN/CPU/DRAM_A4": 40.06878922032652,
+        "/i.MX6ULL MAIN/CPU/DRAM_A5": 40.068789219496466,
+        "/i.MX6ULL MAIN/CPU/DRAM_A6": 40.06878922040677,
+        "/i.MX6ULL MAIN/CPU/DRAM_A7": 39.912432666296425,
+        "/i.MX6ULL MAIN/CPU/DRAM_A8": 40.06878922029675,
+        "/i.MX6ULL MAIN/CPU/DRAM_A9": 40.06878921949644,
+        "/i.MX6ULL MAIN/CPU/DRAM_BA0": 40.06878922129637,
+        "/i.MX6ULL MAIN/CPU/DRAM_BA1": 40.068789220296736,
+        "/i.MX6ULL MAIN/CPU/DRAM_BA2": 40.06878922169642,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CAS}": 40.068789221296406,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_RAS}": 40.068789220747625,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_WE}": 40.06878921912582
+      },
+      "actualMinMm": 39.43379021034918,
+      "actualMaxMm": 40.06878922169642,
+      "actualSkewMm": 0.6349990113472401,
+      "marginMm": 9.886527598812478e-7,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_A0"
+      ],
+      "status": "met"
+    },
+    {
+      "name": "U9 address/command to shortest CK (NXP)",
+      "nets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_A0",
+        "/i.MX6ULL MAIN/CPU/DRAM_A1",
+        "/i.MX6ULL MAIN/CPU/DRAM_A10",
+        "/i.MX6ULL MAIN/CPU/DRAM_A11",
+        "/i.MX6ULL MAIN/CPU/DRAM_A12",
+        "/i.MX6ULL MAIN/CPU/DRAM_A13",
+        "/i.MX6ULL MAIN/CPU/DRAM_A14",
+        "/i.MX6ULL MAIN/CPU/DRAM_A15",
+        "/i.MX6ULL MAIN/CPU/DRAM_A2",
+        "/i.MX6ULL MAIN/CPU/DRAM_A3",
+        "/i.MX6ULL MAIN/CPU/DRAM_A4",
+        "/i.MX6ULL MAIN/CPU/DRAM_A5",
+        "/i.MX6ULL MAIN/CPU/DRAM_A6",
+        "/i.MX6ULL MAIN/CPU/DRAM_A7",
+        "/i.MX6ULL MAIN/CPU/DRAM_A8",
+        "/i.MX6ULL MAIN/CPU/DRAM_A9",
+        "/i.MX6ULL MAIN/CPU/DRAM_BA0",
+        "/i.MX6ULL MAIN/CPU/DRAM_BA1",
+        "/i.MX6ULL MAIN/CPU/DRAM_BA2",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CAS}",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_RAS}",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_WE}",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+      ],
+      "memoryRef": "U9",
+      "sourcePath": "IMX6ULLHDG Rev 0 Table 21 page 23",
+      "sourceUrl": "https://manuals.plus/m/363c0e56b9f86b62dfc0829ff6f9baf299076b3c6ccfc6a1dbf065da1b9dcd23.pdf#page=23",
+      "sourceSha256": "05f66fd4940f17fcf36db64f6e46026202cf7a7c4e883f3cf6e2ff27927287c4",
+      "severity": "error",
+      "lengthReference": "shortest",
+      "referenceNets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+      ],
+      "minLength": -5.08,
+      "maxLength": 0,
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/CPU/DRAM_A0": 40.06878922129643,
+        "/i.MX6ULL MAIN/CPU/DRAM_A1": 40.06878922040673,
+        "/i.MX6ULL MAIN/CPU/DRAM_A10": 40.06878922069646,
+        "/i.MX6ULL MAIN/CPU/DRAM_A11": 40.06878922037694,
+        "/i.MX6ULL MAIN/CPU/DRAM_A12": 40.068789220296665,
+        "/i.MX6ULL MAIN/CPU/DRAM_A13": 40.068789220309526,
+        "/i.MX6ULL MAIN/CPU/DRAM_A14": 39.43379021034918,
+        "/i.MX6ULL MAIN/CPU/DRAM_A15": 40.068789220291805,
+        "/i.MX6ULL MAIN/CPU/DRAM_A2": 40.06878921949644,
+        "/i.MX6ULL MAIN/CPU/DRAM_A3": 40.068789219496395,
+        "/i.MX6ULL MAIN/CPU/DRAM_A4": 40.06878922032652,
+        "/i.MX6ULL MAIN/CPU/DRAM_A5": 40.068789219496466,
+        "/i.MX6ULL MAIN/CPU/DRAM_A6": 40.06878922040677,
+        "/i.MX6ULL MAIN/CPU/DRAM_A7": 39.912432666296425,
+        "/i.MX6ULL MAIN/CPU/DRAM_A8": 40.06878922029675,
+        "/i.MX6ULL MAIN/CPU/DRAM_A9": 40.06878921949644,
+        "/i.MX6ULL MAIN/CPU/DRAM_BA0": 40.06878922129637,
+        "/i.MX6ULL MAIN/CPU/DRAM_BA1": 40.068789220296736,
+        "/i.MX6ULL MAIN/CPU/DRAM_BA2": 40.06878922169642,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CAS}": 40.068789221296406,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_RAS}": 40.068789220747625,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_WE}": 40.06878921912582,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P": 26.749310818978607,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N": 26.866155146845657
+      },
+      "actualMinMm": 12.684479391370573,
+      "actualMaxMm": 13.319478402717813,
+      "actualSkewMm": 0.6349990113472401,
+      "marginMm": -13.319478402717813,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_A0",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+      ],
+      "status": "exceeded"
+    },
+    {
+      "name": "U9 control spread (NXP)",
+      "nets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN0",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN1",
+        "/i.MX6ULL MAIN/CPU/DRAM_ODT0",
+        "/i.MX6ULL MAIN/CPU/DRAM_ODT1",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CS0}",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CS1}"
+      ],
+      "memoryRef": "U9",
+      "sourcePath": "IMX6ULLHDG Rev 0 Table 21 page 23",
+      "sourceUrl": "https://manuals.plus/m/363c0e56b9f86b62dfc0829ff6f9baf299076b3c6ccfc6a1dbf065da1b9dcd23.pdf#page=23",
+      "sourceSha256": "05f66fd4940f17fcf36db64f6e46026202cf7a7c4e883f3cf6e2ff27927287c4",
+      "severity": "error",
+      "maxLengthSkew": 1.27,
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN0": 44.86894030413577,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN1": 46.13893930412663,
+        "/i.MX6ULL MAIN/CPU/DRAM_ODT0": 45.59842922109057,
+        "/i.MX6ULL MAIN/CPU/DRAM_ODT1": 45.5984292210908,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CS0}": 45.59842922109061,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CS1}": 45.59842922109074
+      },
+      "actualMinMm": 44.86894030413577,
+      "actualMaxMm": 46.13893930412663,
+      "actualSkewMm": 1.269998999990861,
+      "marginMm": 0.0000010000091390516275,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN0",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN1"
+      ],
+      "status": "met"
+    },
+    {
+      "name": "U9 control to shortest CK (NXP)",
+      "nets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN0",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN1",
+        "/i.MX6ULL MAIN/CPU/DRAM_ODT0",
+        "/i.MX6ULL MAIN/CPU/DRAM_ODT1",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CS0}",
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CS1}",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+      ],
+      "memoryRef": "U9",
+      "sourcePath": "IMX6ULLHDG Rev 0 Table 21 page 23",
+      "sourceUrl": "https://manuals.plus/m/363c0e56b9f86b62dfc0829ff6f9baf299076b3c6ccfc6a1dbf065da1b9dcd23.pdf#page=23",
+      "sourceSha256": "05f66fd4940f17fcf36db64f6e46026202cf7a7c4e883f3cf6e2ff27927287c4",
+      "severity": "error",
+      "lengthReference": "shortest",
+      "referenceNets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+      ],
+      "minLength": -5.08,
+      "maxLength": 0,
+      "assessmentOnly": true,
+      "lengthsMm": {
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN0": 44.86894030413577,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN1": 46.13893930412663,
+        "/i.MX6ULL MAIN/CPU/DRAM_ODT0": 45.59842922109057,
+        "/i.MX6ULL MAIN/CPU/DRAM_ODT1": 45.5984292210908,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CS0}": 45.59842922109061,
+        "/i.MX6ULL MAIN/CPU/~{DRAM_CS1}": 45.59842922109074,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P": 26.749310818978607,
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N": 26.866155146845657
+      },
+      "actualMinMm": 18.119629485157162,
+      "actualMaxMm": 19.389628485148023,
+      "actualSkewMm": 1.269998999990861,
+      "marginMm": -19.389628485148023,
+      "routerSkippedNets": [
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN0",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN1",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+        "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+      ],
+      "status": "exceeded"
+    }
+  ],
+  "ddrConstraintNotes": [
+    "Saved KiCad tuning-pattern targets are interactive tool settings, not whole-net DRC constraints. Formal project rules and independently documented matching requirements are extracted separately.",
+    "NXP IMX6ULLHDG Rev 0 Table 21 byte-group strategy: 2 inch clock maximum; 5 mil CK pair, 10 mil DQS pair, 25 mil byte/address and 50 mil control matching. Use a conservative full-spread interpretation of the ± matching figures. Address/control must be 0–200 mil shorter than the shortest CK; bytes must not exceed it. The alternative all-signals-to-clock strategy is not combined with this one."
+  ],
+  "ddrLaneAudit": {
+    "lanes": [
+      {
+        "group": "U9 byte0",
+        "signals": [
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA0",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA4",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA7",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA3",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA1",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA5",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA6",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA2",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DML",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "Length DDR BANK 0",
+            "basis": "reference",
+            "severity": "ignore",
+            "minLength": 44,
+            "maxLength": 44.5,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 byte0 spread (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.635,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 byte0 no longer than CK (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxLength": 0,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U9 DQS0",
+        "signals": [
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_P",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSL_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "Length DDR BANK 0",
+            "basis": "reference",
+            "severity": "ignore",
+            "minLength": 44,
+            "maxLength": 44.5,
+            "unit": "mm"
+          },
+          {
+            "name": "Diff Pair Skew",
+            "basis": "reference",
+            "severity": "warning",
+            "maxSkew": 0.1,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 byte0 spread (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.635,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 DQS0 pair (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.254,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 byte0 no longer than CK (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxLength": 0,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U9 byte1",
+        "signals": [
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA8",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA9",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA10",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA11",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA12",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA13",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA14",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DATA15",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DMU",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N"
+        ],
+        "requirement": "DQ and DM to their own byte's DQS",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "Length DDR BANK 1",
+            "basis": "reference",
+            "severity": "ignore",
+            "minLength": 36.5,
+            "maxLength": 37,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 byte1 spread (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.635,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 byte1 no longer than CK (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxLength": 0,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U9 DQS1",
+        "signals": [
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_P",
+          "/i.MX6ULL MAIN/RAM DDR3/DRAM_DQSU_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "Length DDR BANK 1",
+            "basis": "reference",
+            "severity": "ignore",
+            "minLength": 36.5,
+            "maxLength": 37,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 byte1 spread (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.635,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 DQS1 pair (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.254,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 byte1 no longer than CK (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxLength": 0,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U9 clock",
+        "signals": [
+          "/i.MX6ULL MAIN/CPU/DRAM_CLK_P",
+          "/i.MX6ULL MAIN/CPU/DRAM_CLK_N"
+        ],
+        "requirement": "Differential P/N matching",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "Length DDR ACC",
+            "basis": "reference",
+            "severity": "ignore",
+            "minLength": 45,
+            "maxLength": 46,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 clock (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.127,
+            "maxLength": 50.8,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 byte0 no longer than CK (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxLength": 0,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 byte1 no longer than CK (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxLength": 0,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 address/command to shortest CK (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": -5.08,
+            "maxLength": 0,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 control to shortest CK (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": -5.08,
+            "maxLength": 0,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      },
+      {
+        "group": "U9 address/command",
+        "signals": [
+          "/i.MX6ULL MAIN/CPU/DRAM_A0",
+          "/i.MX6ULL MAIN/CPU/DRAM_A1",
+          "/i.MX6ULL MAIN/CPU/DRAM_A10",
+          "/i.MX6ULL MAIN/CPU/DRAM_A11",
+          "/i.MX6ULL MAIN/CPU/DRAM_A12",
+          "/i.MX6ULL MAIN/CPU/DRAM_A13",
+          "/i.MX6ULL MAIN/CPU/DRAM_A14",
+          "/i.MX6ULL MAIN/CPU/DRAM_A15",
+          "/i.MX6ULL MAIN/CPU/DRAM_A2",
+          "/i.MX6ULL MAIN/CPU/DRAM_A3",
+          "/i.MX6ULL MAIN/CPU/DRAM_A4",
+          "/i.MX6ULL MAIN/CPU/DRAM_A5",
+          "/i.MX6ULL MAIN/CPU/DRAM_A6",
+          "/i.MX6ULL MAIN/CPU/DRAM_A7",
+          "/i.MX6ULL MAIN/CPU/DRAM_A8",
+          "/i.MX6ULL MAIN/CPU/DRAM_A9",
+          "/i.MX6ULL MAIN/CPU/DRAM_BA0",
+          "/i.MX6ULL MAIN/CPU/DRAM_BA1",
+          "/i.MX6ULL MAIN/CPU/DRAM_BA2",
+          "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN0",
+          "/i.MX6ULL MAIN/CPU/DRAM_CLK_EN1",
+          "/i.MX6ULL MAIN/CPU/DRAM_ODT0",
+          "/i.MX6ULL MAIN/CPU/DRAM_ODT1",
+          "/i.MX6ULL MAIN/CPU/~{DRAM_CAS}",
+          "/i.MX6ULL MAIN/CPU/~{DRAM_CS0}",
+          "/i.MX6ULL MAIN/CPU/~{DRAM_CS1}",
+          "/i.MX6ULL MAIN/CPU/~{DRAM_RAS}",
+          "/i.MX6ULL MAIN/CPU/~{DRAM_WE}"
+        ],
+        "requirement": "Address/control to associated CK",
+        "decision": "matching_required",
+        "checks": [
+          {
+            "name": "Length DDR ACC",
+            "basis": "reference",
+            "severity": "ignore",
+            "minLength": 45,
+            "maxLength": 46,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 address/command spread (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 0.635,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 address/command to shortest CK (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": -5.08,
+            "maxLength": 0,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 control spread (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "maxSkew": 1.27,
+            "unit": "mm"
+          },
+          {
+            "name": "U9 control to shortest CK (NXP)",
+            "basis": "reference",
+            "severity": "error",
+            "minLength": -5.08,
+            "maxLength": 0,
+            "unit": "mm"
+          }
+        ],
+        "uncoveredSignals": []
+      }
+    ],
+    "relationships": [
+      {
+        "memory": "U9",
+        "relationship": "Between byte strobes",
+        "decision": "No additional cross-byte equalization target; bytes retain their independent matching goals."
+      },
+      {
+        "memory": "U9",
+        "relationship": "DQS to clock",
+        "decision": "NXP byte-group strategy: each byte, including DQS, must not exceed shortest CK; no symmetric DQS-to-CK cap."
+      }
+    ],
+    "excludedSignals": [
+      {
+        "signal": "/i.MX6ULL MAIN/RAM DDR3/~{DRAM_RESET}",
+        "decision": "Asynchronous RESET: no new lane-skew limit; retain only any explicit original-project rule",
+        "originalChecks": []
+      }
+    ]
+  }
+}
