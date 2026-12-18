@@ -34,7 +34,7 @@ jobs:
           path: core
           persist-credentials: false
       - uses: actions/checkout@v4
-                with:
+        with:
           repository: tscircuit/bus-lanes-solver
           ref: ${{ steps.cfg.outputs.bus }}
           path: bl
