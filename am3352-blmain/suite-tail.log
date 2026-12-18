@@ -1,0 +1,44 @@
+PASS control RAM=(0,-27) 47/47 signals 33.300s DRC + matching passed
+  envelope=412.370 -> 376.473mm² reduction=8.70% optimization=14.568s
+  copper=1521.364mm max/mean detour=2.225/1.530 turns=633 short_jogs=169 acute=0 signal_area=376.473mm² all_copper_area=606.543mm² middle_offset=6.757mm
+  middle_envelope=451.999mm² free_inside=161.581mm² (clearance-aware grid)
+PASS control-inner1 RAM=(0,-27) 47/47 signals 1270.831s DRC + matching passed
+  copper=1725.675mm max/mean detour=2.418/1.698 turns=583 short_jogs=109 acute=0 signal_area=802.620mm² all_copper_area=983.993mm² middle_offset=12.450mm
+  middle_envelope=562.599mm² free_inside=275.402mm² (clearance-aware grid)
+PASS right RAM=(27,0) 47/47 signals 32.184s DRC + matching passed
+  envelope=662.300 -> 662.297mm² reduction=0.00% optimization=13.955s
+  copper=1840.137mm max/mean detour=1.793/1.370 turns=633 short_jogs=151 acute=0 signal_area=662.297mm² all_copper_area=688.435mm² middle_offset=10.550mm
+  middle_envelope=701.758mm² free_inside=372.346mm² (clearance-aware grid)
+PASS left RAM=(-27,0) 47/47 signals 35.911s DRC + matching passed
+  envelope=568.859 -> 560.795mm² reduction=1.42% optimization=12.651s
+  copper=1915.051mm max/mean detour=1.999/1.509 turns=963 short_jogs=307 acute=0 signal_area=560.795mm² all_copper_area=620.600mm² middle_offset=8.511mm
+  middle_envelope=639.416mm² free_inside=197.645mm² (clearance-aware grid)
+PASS above RAM=(0,27) 47/47 signals 39.721s DRC + matching passed
+  envelope=638.400 -> 614.360mm² reduction=3.77% optimization=9.552s
+  copper=2100.815mm max/mean detour=1.593/1.355 turns=747 short_jogs=226 acute=0 signal_area=614.360mm² all_copper_area=654.732mm² middle_offset=8.300mm
+  middle_envelope=503.241mm² free_inside=166.544mm² (clearance-aware grid)
+PASS inner-layers RAM=(0,-27) 47/47 signals 49.984s DRC + matching passed
+  envelope=468.313 -> 419.080mm² reduction=10.51% optimization=16.758s
+  copper=1611.182mm max/mean detour=2.225/1.607 turns=749 short_jogs=204 acute=0 signal_area=419.080mm² all_copper_area=617.739mm² middle_offset=7.601mm
+  middle_envelope=347.093mm² free_inside=78.326mm² (clearance-aware grid)
+PASS inner-layers-right RAM=(27,0) 47/47 signals 99.401s DRC + matching passed
+  envelope=880.425 -> 788.459mm² reduction=10.45% optimization=57.293s
+  copper=2136.000mm max/mean detour=2.247/1.596 turns=726 short_jogs=202 acute=0 signal_area=788.459mm² all_copper_area=793.573mm² middle_offset=11.707mm
+  middle_envelope=630.137mm² free_inside=312.752mm² (clearance-aware grid)
+PASS inner-layers-left RAM=(-27,0) 47/47 signals 168.298s DRC + matching passed
+  envelope=983.289 -> 723.058mm² reduction=26.47% optimization=112.460s
+  copper=2057.496mm max/mean detour=2.253/1.598 turns=987 short_jogs=315 acute=0 signal_area=723.058mm² all_copper_area=726.220mm² middle_offset=10.860mm
+  middle_envelope=581.527mm² free_inside=185.429mm² (clearance-aware grid)
+PASS inner-layers-above RAM=(0,27) 47/47 signals 134.158s DRC + matching passed
+  envelope=1184.358 -> 941.052mm² reduction=20.54% optimization=63.150s
+  copper=2545.349mm max/mean detour=2.156/1.626 turns=862 short_jogs=252 acute=0 signal_area=941.052mm² all_copper_area=941.052mm² middle_offset=10.374mm
+  middle_envelope=539.633mm² free_inside=150.801mm² (clearance-aware grid)
+PASS inner-layers-complete-ca RAM=(0,-27) 47/47 signals 231.318s DRC + matching passed
+  envelope=1521.211 -> 981.139mm² reduction=35.50% optimization=150.021s
+  copper=2677.765mm max/mean detour=3.447/2.655 turns=806 short_jogs=220 acute=0 signal_area=981.139mm² all_copper_area=1332.201mm² middle_offset=17.211mm
+  middle_envelope=757.663mm² free_inside=155.956mm² (clearance-aware grid)
+PASS outer-layers RAM=(0,-27) 47/47 signals 848.498s DRC + matching passed
+  envelope=624.840 -> 600.073mm² reduction=3.96% optimization=10.333s
+  copper=1743.331mm max/mean detour=2.292/1.733 turns=1157 short_jogs=408 acute=0 signal_area=600.073mm² all_copper_area=769.319mm² middle_offset=10.245mm
+  middle_envelope=459.650mm² free_inside=113.377mm² (clearance-aware grid)
+AM3352 placements completed: 11/11; results: results.json
