@@ -1,0 +1,147 @@
+name: Exact speed-up - ten DDR boards and AM3352 suite
+
+on:
+  push:
+    branches: [ci/exact-speedup]
+    paths: ['harness/exact-speedup/run.trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [h3, a64, stmp157, a13, orangecrab, h616, glider, imx6, icepi, butterstick]
+        variant: [blmain, speed]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Config
+        id: cfg
+        run: |
+          . harness-repo/harness/exact-speedup/config.sh
+          echo "core=$CORE_REF" >> $GITHUB_OUTPUT
+          echo "bus=$BUS_MAIN_REF" >> $GITHUB_OUTPUT
+          echo "timeout=$TIMEOUT_S" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: ${{ steps.cfg.outputs.core }}
+          path: core
+          persist-credentials: false
+      - uses: actions/checkout@v4
+                with:
+          repository: tscircuit/bus-lanes-solver
+          ref: ${{ steps.cfg.outputs.bus }}
+          path: bl
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.4.3' }
+      - name: Build bus-lanes and place it in Core
+        run: |
+          cd core && (bun install > /dev/null 2>&1 || bun install) && cd ..
+          cd bl
+          git log --oneline -2
+          if [ "${{ matrix.variant }}" = speed ]; then git apply ../harness-repo/harness/exact-speedup/patch.diff && git status --short; fi
+          bun install > /dev/null 2>&1 || bun install
+          bun run build 2>&1 | tail -2
+          cp dist/index.js ../core/node_modules/@tscircuit/bus-lanes-solver/dist/index.js
+      - name: Route
+        run: |
+          cd core
+          bun run benchmark:ddr --circuit ${{ matrix.circuit }} --timeout ${{ steps.cfg.outputs.timeout }} > route.log 2>&1 || true
+          tail -5 route.log
+          grep -E "Connected nets|DRC issues|Skew checks|P50 time|Average vias" ddr-benchmark-results/report.md | sed 's/^/REPORT /'
+          bun -e 'const p=JSON.parse(await Bun.file("ddr-benchmark-results/${{ matrix.circuit }}/progress.json").text()); console.log("PHASES", p.phases.map(x=>`${x.phase}:${x.status}:${((x.durationMs??0)/1000).toFixed(1)}s`).join(" "), "| ERR", JSON.stringify(p.errors??[]).slice(0,600))' || true
+          bun -e '
+            const c=JSON.parse(await Bun.file("ddr-benchmark-results/${{ matrix.circuit }}/circuit.json").text());
+            const traces=c.filter(e=>e.type==="pcb_trace"); const vias=c.filter(e=>e.type==="pcb_via");
+            const pts=traces.flatMap(t=>t.route.map(p=>`${(p.x??0).toFixed(3)},${(p.y??0).toFixed(3)},${p.layer??p.from_layer??""}`)).sort();
+            const h=new Bun.CryptoHasher("sha256"); h.update(pts.join("|")); h.update(vias.map(v=>`${v.x.toFixed(3)},${v.y.toFixed(3)}`).sort().join("|"));
+            console.log("FINGERPRINT", traces.length, "traces", vias.length, "vias", h.digest("hex").slice(0,16));
+          ' || true
+      - name: Render the board
+        if: always()
+        run: |
+          cd core
+          cat > render.ts <<'TS'
+          import { convertCircuitJsonToPcbSvg } from "circuit-to-svg"
+          const [file, out] = process.argv.slice(2)
+          const circuit = JSON.parse(await Bun.file(file!).text())
+          await Bun.write(out!, convertCircuitJsonToPcbSvg(circuit))
+          TS
+          bun render.ts ddr-benchmark-results/${{ matrix.circuit }}/circuit.json pcb.svg || echo RENDER-FAILED
+      - name: Publish
+        if: always()
+        run: |
+          d=out/${{ matrix.circuit }}-${{ matrix.variant }}; mkdir -p $d
+          cp core/ddr-benchmark-results/report.md $d/ || true
+          cp core/pcb.svg $d/ || true
+          for f in core/ddr-benchmark-results/${{ matrix.circuit }}/phase-*.srj.json; do [ -f "$f" ] && gzip -c "$f" > $d/$(basename $f).gz; done
+          for f in progress.json assessment.json findings.json; do [ -f core/ddr-benchmark-results/${{ matrix.circuit }}/$f ] && cp core/ddr-benchmark-results/${{ matrix.circuit }}/$f $d/; done
+          gzip -c core/ddr-benchmark-results/${{ matrix.circuit }}/circuit.json > $d/circuit.json.gz || true
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5 6 7 8; do
+            if git fetch -q origin diag/exact-speedup 2>/dev/null; then git checkout -q -B d FETCH_HEAD; else git checkout -q --orphan d; git rm -rq --cached . ; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +; fi
+            rm -rf ${{ matrix.circuit }}-${{ matrix.variant }} && cp -r ../$d ${{ matrix.circuit }}-${{ matrix.variant }}
+            git add -A && git commit -qm "${{ matrix.circuit }} ${{ matrix.variant }} (run ${{ github.run_id }})" && git push -q origin HEAD:diag/exact-speedup && break; sleep $((RANDOM % 15 + 5))
+          done
+
+  am3352:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [blmain, speed]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Config
+        id: cfg
+        run: |
+          . harness-repo/harness/exact-speedup/config.sh
+          echo "bus=$BUS_MAIN_REF" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/bus-lanes-solver
+          ref: ${{ steps.cfg.outputs.bus }}
+          path: bl
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.4.3' }
+      - name: AM3352 suite
+        run: |
+          cd bl
+          if [ "${{ matrix.variant }}" = speed ]; then git apply ../harness-repo/harness/exact-speedup/patch.diff && git status --short; fi
+          bun install > /dev/null 2>&1 || bun install
+          start=$(date +%s)
+          bun scripts/benchmark.ts --output results.json --routes-directory routes --timeout-seconds 3600 > suite.log 2>&1 || true
+          echo "SUITE_SECONDS $(( $(date +%s) - start ))"
+          bun -e '
+            const r=JSON.parse(await Bun.file("results.json").text());
+            const reports=Array.isArray(r)?r:(r.reports??r.samples??[]);
+            for (const x of reports) console.log("SAMPLE", x.sample, x.status, (x.milliseconds/1000).toFixed(1)+"s")
+          ' || head -c 3000 results.json
+          for f in routes/*.json; do
+            bun -e 'const d=JSON.parse(await Bun.file(process.argv[1]).text()); const h=new Bun.CryptoHasher("sha256"); h.update(JSON.stringify(d.traces)); console.log("ROUTES", d.sample, h.digest("hex").slice(0,16))' "$f"
+          done
+      - name: Publish
+        if: always()
+        run: |
+          d=out/am3352-${{ matrix.variant }}; mkdir -p $d
+          cp bl/results.json $d/ || true
+          tail -c 20000 bl/suite.log > $d/suite-tail.log || true
+          for f in bl/routes/*.json; do [ -f "$f" ] && gzip -c "$f" > $d/$(basename $f).gz; done
+          cd harness-repo
+          git config user.name harness-bot; git config user.email harness-bot@users.noreply.github.com
+          for i in 1 2 3 4 5 6 7 8; do
+            if git fetch -q origin diag/exact-speedup 2>/dev/null; then git checkout -q -B d FETCH_HEAD; else git checkout -q --orphan d; git rm -rq --cached . ; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +; fi
+            rm -rf am3352-${{ matrix.variant }} && cp -r ../$d am3352-${{ matrix.variant }}
+            git add -A && git commit -qm "am3352 ${{ matrix.variant }} (run ${{ github.run_id }})" && git push -q origin HEAD:diag/exact-speedup && break; sleep $((RANDOM % 15 + 5))
+          done
