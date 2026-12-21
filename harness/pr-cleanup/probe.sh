@@ -23,7 +23,12 @@ if [ "$MODE" = on-main ]; then
   echo "MAIN $(git rev-parse --short origin/main) with tests from $REF $(git rev-parse --short origin/$REF)"
 else
   git checkout -q -B probe "origin/$REF"
-  if git merge -q --no-edit origin/main > merge.log 2>&1; then echo "MERGE-CLEAN"; else echo "MERGE-CONFLICT"; git diff --name-only --diff-filter=U | sed 's/^/CONFLICT /'; exit 0; fi
+  if git merge -q --no-edit origin/main > merge.log 2>&1; then echo "MERGE-CLEAN"
+  elif [ "${RESOLVED:-}" = 1 ]; then
+    for f in $(git diff --name-only --diff-filter=U); do cp "../harness-repo/harness/pr-cleanup/resolved/$f" "$f" && git add "$f" && echo "RESOLVED $f"; done
+    git commit -q --no-edit && echo MERGE-RESOLVED || { echo MERGE-CONFLICT; exit 0; }
+  else echo "MERGE-CONFLICT"; git diff --name-only --diff-filter=U | sed 's/^/CONFLICT /'; exit 0; fi
+  for t in ${EXTRA_TESTS:-}; do tests+=("$t"); done
 fi
 bun install > /dev/null 2>&1 || bun install
 if [ "$MODE" = merge ]; then bunx tsc --noEmit > tsc.log 2>&1 && echo TYPECHECK-OK || { echo TYPECHECK-FAIL; head -30 tsc.log; }; bun run format:check > /dev/null 2>&1 && echo FORMAT-OK || echo FORMAT-FAIL; fi

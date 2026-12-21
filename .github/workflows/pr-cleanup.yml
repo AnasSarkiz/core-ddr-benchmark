@@ -16,9 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: h3-drill-repro-on-main, mode: on-main, ref: repro/h3-current-via-drill-overlap, from: repro/h3-current-via-drill-overlap, base: fix/consume-pending-routing-access }
-          - { name: h3-drill-fix-on-main, mode: on-main, ref: fix/h3-current-via-drill-overlap, from: repro/h3-current-via-drill-overlap, base: fix/consume-pending-routing-access }
-          - { name: h3-pending-repro-on-main, mode: on-main, ref: repro/h3-pending-pad-escapes, from: repro/h3-pending-pad-escapes, base: main }
+          - { name: merge-345, mode: merge, ref: imx6-termination-pad-escape, from: imx6-termination-pad-escape, base: main, resolved: "1", extra: "tests/escape-site-reservations-via-in-pad.test.ts tests/glider-pending-ram-reset-escape.test.ts" }
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
@@ -31,5 +29,5 @@ jobs:
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
       - name: Probe
-        env: { EXTRA_HELPERS: "1" }
+        env: { EXTRA_HELPERS: "1", RESOLVED: "${{ matrix.resolved }}", EXTRA_TESTS: "${{ matrix.extra }}" }
         run: bash harness-repo/harness/pr-cleanup/probe.sh "${{ matrix.mode }}" "${{ matrix.ref }}" "${{ matrix.from }}" "${{ matrix.base }}"
