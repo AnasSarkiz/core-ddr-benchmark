@@ -16,26 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Does main already behave as the fix asserts? (fix tests on main)
-          - { name: h616-fix-on-main, mode: on-main, ref: h616-pair-site-probes, from: h616-pair-site-probes, base: main }
-          - { name: h616-repro-on-main, mode: on-main, ref: h616-pair-site-probes-repro, from: h616-pair-site-probes-repro, base: main }
-          - { name: stm32-fix-on-main, mode: on-main, ref: stm32mp157-vtt-tap-fix, from: stm32mp157-vtt-tap-fix, base: main }
-          - { name: stm32-repro-on-main, mode: on-main, ref: stm32mp157-vtt-tap-repro, from: stm32mp157-vtt-tap-repro, base: main }
-          - { name: imx6-fix-on-main, mode: on-main, ref: imx6-termination-pad-escape, from: imx6-termination-pad-escape-repro, base: main }
-          - { name: imx6-repro-on-main, mode: on-main, ref: imx6-termination-pad-escape-repro, from: imx6-termination-pad-escape-repro, base: main }
-          - { name: h3-pending-repro-on-main, mode: on-main, ref: repro/h3-pending-pad-escapes, from: repro/h3-pending-pad-escapes, base: main }
-          - { name: h3-pending-fix-on-main, mode: on-main, ref: fix/consume-pending-routing-access, from: repro/h3-pending-pad-escapes, base: main }
-          - { name: h3-byte0-repro-on-main, mode: on-main, ref: repro/h3-byte0-encloses-byte1-sites, from: repro/h3-byte0-encloses-byte1-sites, base: main }
           - { name: h3-drill-repro-on-main, mode: on-main, ref: repro/h3-current-via-drill-overlap, from: repro/h3-current-via-drill-overlap, base: fix/consume-pending-routing-access }
           - { name: h3-drill-fix-on-main, mode: on-main, ref: fix/h3-current-via-drill-overlap, from: repro/h3-current-via-drill-overlap, base: fix/consume-pending-routing-access }
-          # Does the branch merge with main and still pass?
-          - { name: merge-378, mode: merge, ref: exact-faster-carrier-search, from: exact-faster-carrier-search, base: main }
-          - { name: merge-368, mode: merge, ref: h616-pair-site-probes-repro, from: h616-pair-site-probes-repro, base: main }
-          - { name: merge-369, mode: merge, ref: h616-pair-site-probes, from: h616-pair-site-probes, base: main }
-          - { name: merge-362, mode: merge, ref: stm32mp157-vtt-tap-repro, from: stm32mp157-vtt-tap-repro, base: main }
-          - { name: merge-363, mode: merge, ref: stm32mp157-vtt-tap-fix, from: stm32mp157-vtt-tap-fix, base: main }
-          - { name: merge-344, mode: merge, ref: imx6-termination-pad-escape-repro, from: imx6-termination-pad-escape-repro, base: main }
-          - { name: merge-315, mode: merge, ref: refactor/later-routing-requests-as-options, from: refactor/later-routing-requests-as-options, base: main }
+          - { name: h3-pending-repro-on-main, mode: on-main, ref: repro/h3-pending-pad-escapes, from: repro/h3-pending-pad-escapes, base: main }
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
@@ -48,4 +31,5 @@ jobs:
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
       - name: Probe
+        env: { EXTRA_HELPERS: "1" }
         run: bash harness-repo/harness/pr-cleanup/probe.sh "${{ matrix.mode }}" "${{ matrix.ref }}" "${{ matrix.from }}" "${{ matrix.base }}"

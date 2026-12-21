@@ -16,6 +16,10 @@ echo "TEST FILES: ${tests[*]}"
 if [ "$MODE" = on-main ]; then
   git checkout -q origin/main
   git checkout "origin/$REF" -- "${files[@]}"
+  if [ "${EXTRA_HELPERS:-}" = 1 ]; then
+    mapfile -t helpers < <(git ls-tree -r --name-only "origin/$REF" tests/fixtures | grep -E '\.tsx?$' | while read f; do [ -e "$f" ] || echo "$f"; done)
+    [ ${#helpers[@]} -gt 0 ] && git checkout "origin/$REF" -- "${helpers[@]}" && echo "HELPERS ${helpers[*]}"
+  fi
   echo "MAIN $(git rev-parse --short origin/main) with tests from $REF $(git rev-parse --short origin/$REF)"
 else
   git checkout -q -B probe "origin/$REF"
