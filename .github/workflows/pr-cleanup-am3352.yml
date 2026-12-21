@@ -1,0 +1,46 @@
+name: PR cleanup - AM3352 suite, bus-lanes main vs #378
+
+on:
+  push:
+    branches: [ci/pr-cleanup]
+    paths: ['harness/pr-cleanup/am3352.trigger']
+
+permissions:
+  contents: read
+
+jobs:
+  am3352:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [main, pr378]
+    name: am3352 ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Config
+        id: cfg
+        run: |
+          . harness-repo/harness/pr-cleanup/bench.sh
+          echo "bus=${BUS[${{ matrix.variant }}]}" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/bus-lanes-solver, ref: "${{ steps.cfg.outputs.bus }}", path: bl, persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.4.3' }
+      - name: AM3352 suite
+        run: |
+          cd bl && git log --oneline -1
+          bun install > /dev/null 2>&1 || bun install
+          start=$(date +%s)
+          bun scripts/benchmark.ts --output results.json --routes-directory routes --timeout-seconds 3600 > suite.log 2>&1 || true
+          echo "SUITE_SECONDS $(( $(date +%s) - start ))"
+          bun -e '
+            const r=JSON.parse(await Bun.file("results.json").text());
+            const reports=Array.isArray(r)?r:(r.reports??r.samples??[]);
+            for (const x of reports) console.log("SAMPLE", x.sample, x.status, (x.milliseconds/1000).toFixed(1)+"s")
+          ' || head -c 3000 results.json
+          for f in routes/*.json; do
+            bun -e 'const d=JSON.parse(await Bun.file(process.argv[1]).text()); const h=new Bun.CryptoHasher("sha256"); h.update(JSON.stringify(d.traces)); console.log("ROUTES", d.sample, h.digest("hex").slice(0,16))' "$f"
+          done
