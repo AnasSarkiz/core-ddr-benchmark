@@ -1,0 +1,44 @@
+name: PR cleanup - AM3352 suite, main and #378 on the same runner
+
+on:
+  push:
+    branches: [ci/pr-cleanup]
+    paths: ['harness/pr-cleanup/am3352-same.trigger']
+
+permissions:
+  contents: read
+
+jobs:
+  same:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        order: ["main pr378", "pr378 main"]
+    name: same runner, ${{ matrix.order }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.4.3' }
+      - name: Both suites, one after the other
+        run: |
+          . harness-repo/harness/pr-cleanup/bench.sh
+          nproc; grep -m1 "model name" /proc/cpuinfo
+          for v in ${{ matrix.order }}; do
+            git clone -q https://github.com/tscircuit/bus-lanes-solver bl-$v && git -C bl-$v checkout -q ${BUS[$v]}
+            (cd bl-$v && (bun install > /dev/null 2>&1 || bun install))
+          done
+          for v in ${{ matrix.order }}; do
+            cd bl-$v
+            start=$(date +%s)
+            bun scripts/benchmark.ts --output results.json --routes-directory routes --timeout-seconds 3600 > suite.log 2>&1 || true
+            echo "SUITE $v $(( $(date +%s) - start ))"
+            bun -e '
+              const r=JSON.parse(await Bun.file("results.json").text());
+              const reports=Array.isArray(r)?r:(r.reports??r.samples??[]);
+              for (const x of reports) console.log("SAMPLE", process.argv[1], x.sample, x.status, (x.milliseconds/1000).toFixed(1)+"s")
+            ' $v
+            cd ..
+          done
