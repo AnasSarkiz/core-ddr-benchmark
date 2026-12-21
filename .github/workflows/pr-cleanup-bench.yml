@@ -1,0 +1,58 @@
+name: PR cleanup - ten DDR boards through Core main, bus-lanes main vs each open fix
+
+on:
+  push:
+    branches: [ci/pr-cleanup]
+    paths: ['harness/pr-cleanup/bench.trigger']
+
+permissions:
+  contents: read
+
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [h3, a64, stmp157, a13, orangecrab, h616, glider, imx6, icepi, butterstick]
+        variant: [main, pr378, pr369, pr363, pr345]
+    name: ${{ matrix.circuit }} ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness-repo }
+      - name: Config
+        id: cfg
+        run: |
+          . harness-repo/harness/pr-cleanup/bench.sh
+          echo "core=$CORE_REF" >> $GITHUB_OUTPUT
+          echo "bus=${BUS[${{ matrix.variant }}]}" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/core, ref: "${{ steps.cfg.outputs.core }}", path: core, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: tscircuit/bus-lanes-solver, ref: "${{ steps.cfg.outputs.bus }}", path: bl, persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.4.3' }
+      - name: Build bus-lanes and place it in Core
+        run: |
+          cd core && (bun install > /dev/null 2>&1 || bun install) && cd ..
+          cd bl && git log --oneline -1
+          bun install > /dev/null 2>&1 || bun install
+          bun run build 2>&1 | tail -2
+          cp dist/index.js ../core/node_modules/@tscircuit/bus-lanes-solver/dist/index.js
+      - name: Route
+        run: |
+          cd core
+          start=$(date +%s)
+          bun run benchmark:ddr --circuit ${{ matrix.circuit }} --timeout 600 > route.log 2>&1 || true
+          echo "WALL $(( $(date +%s) - start )) s"
+          tail -5 route.log
+          sed 's/^/REPORT /' ddr-benchmark-results/report.md | grep -E "Connected nets|DRC issues|Skew checks|P50 time|Average vias|Outcome|Status|Render" || true
+          bun -e 'const p=JSON.parse(await Bun.file("ddr-benchmark-results/${{ matrix.circuit }}/progress.json").text()); console.log("PHASES", p.phases.map(x=>`${x.phase}:${x.status}:${((x.durationMs??0)/1000).toFixed(1)}s`).join(" "), "| ERR", JSON.stringify(p.errors??[]).slice(0,400))' || true
+          bun -e '
+            const c=JSON.parse(await Bun.file("ddr-benchmark-results/${{ matrix.circuit }}/circuit.json").text());
+            const traces=c.filter(e=>e.type==="pcb_trace"); const vias=c.filter(e=>e.type==="pcb_via");
+            const pts=traces.flatMap(t=>t.route.map(p=>`${(p.x??0).toFixed(3)},${(p.y??0).toFixed(3)},${p.layer??p.from_layer??""}`)).sort();
+            const h=new Bun.CryptoHasher("sha256"); h.update(pts.join("|")); h.update(vias.map(v=>`${v.x.toFixed(3)},${v.y.toFixed(3)}`).sort().join("|"));
+            console.log("FINGERPRINT", traces.length, "traces", vias.length, "vias", h.digest("hex").slice(0,16));
+          ' || true
