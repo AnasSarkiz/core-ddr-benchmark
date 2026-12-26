@@ -1,0 +1,40 @@
+name: H3 and A64 through current Core main, unchanged
+
+on:
+  push:
+    branches: [ci/h3-stm32-bus-phase]
+    paths: ['harness/h3stm/main.trigger']
+
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        circuit: [h3, a64]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tscircuit/core
+          ref: main
+          path: core
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+      - name: Install Core
+        run: |
+          cd core
+          git log --oneline -1
+          bun install --ignore-scripts > /dev/null
+          grep '"version"' node_modules/@tscircuit/bus-lanes-solver/package.json node_modules/@tscircuit/capacity-autorouter/package.json
+      - name: Route
+        run: |
+          cd core
+          start=$(date +%s)
+          bun run benchmark:ddr --circuit ${{ matrix.circuit }} --timeout 300 > route.log 2>&1 || true
+          echo "WALL ${{ matrix.circuit }} $(( $(date +%s) - start )) s"
+          tail -8 route.log
+          echo "=====REPORT====="
+          cat ddr-benchmark-results/report.md | head -40
